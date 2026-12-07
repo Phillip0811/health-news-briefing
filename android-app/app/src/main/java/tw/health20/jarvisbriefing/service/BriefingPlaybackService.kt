@@ -1,0 +1,492 @@
+package tw.health20.jarvisbriefing.service
+
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.app.PendingIntent
+import android.app.Service
+import android.content.Context
+import android.content.Intent
+import android.content.pm.ServiceInfo
+import android.media.AudioAttributes
+import android.media.MediaPlayer
+import android.os.Build
+import android.os.IBinder
+import android.os.PowerManager
+import android.speech.tts.TextToSpeech
+import android.speech.tts.UtteranceProgressListener
+import android.support.v4.media.session.MediaSessionCompat
+import android.support.v4.media.session.PlaybackStateCompat
+import androidx.core.app.NotificationCompat
+import androidx.media.app.NotificationCompat.MediaStyle
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import tw.health20.jarvisbriefing.MainActivity
+import tw.health20.jarvisbriefing.R
+import tw.health20.jarvisbriefing.alarm.AlarmScheduler
+import tw.health20.jarvisbriefing.data.BriefingRepository
+import tw.health20.jarvisbriefing.data.NewsArticle
+import tw.health20.jarvisbriefing.data.PlaybackMode
+import tw.health20.jarvisbriefing.data.PlaybackUiState
+import tw.health20.jarvisbriefing.data.PrefsStore
+import java.io.File
+import java.util.Locale
+
+/**
+ * Jarvis 晨報前景播放服務：
+ * 1. 準時播放雲端 briefing.mp3；若今日未產出或無網路，退回昨日快取 MP3 或 Android 內建中文 TTS 念標題。
+ * 2. 支援主畫面點選「朗讀這則」單則播報。
+ * 3. 在鎖定畫面與通知欄顯示媒體控制通知（暫停／繼續、下一則、貪睡 10 分鐘、停止）。
+ */
+class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
+
+    private val serviceScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    private lateinit var repository: BriefingRepository
+    private lateinit var prefs: PrefsStore
+    private lateinit var mediaSession: MediaSessionCompat
+
+    private var mediaPlayer: MediaPlayer? = null
+    private var tts: TextToSpeech? = null
+    private var ttsReady = false
+    private var pendingTtsAction: (() -> Unit)? = null
+
+    private var ttsQueue: List<String> = emptyList()
+    private var ttsIndex = 0
+    private var loadJob: Job? = null
+
+    override fun onCreate() {
+        super.onCreate()
+        repository = BriefingRepository(this)
+        prefs = PrefsStore(this)
+        createNotificationChannel()
+
+        mediaSession = MediaSessionCompat(this, "JarvisBriefingSession").apply {
+            isActive = true
+        }
+        tts = TextToSpeech(this, this)
+    }
+
+    override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        when (intent?.action) {
+            ACTION_PLAY_MORNING -> {
+                startForegroundWithNotification("Jarvis 晨報啟動中…", "正在讀取今日健康新聞簡報")
+                playMorningBriefing()
+            }
+
+            ACTION_SPEAK_SINGLE -> {
+                val title = intent.getStringExtra(EXTRA_TITLE).orEmpty()
+                val summary = intent.getStringExtra(EXTRA_SUMMARY).orEmpty()
+                startForegroundWithNotification("單則新聞朗讀", title)
+                speakSingleItem(title, summary)
+            }
+
+            ACTION_TOGGLE_PAUSE -> togglePauseResume()
+            ACTION_NEXT -> playNextOrSkipForward()
+            ACTION_SNOOZE -> snoozeTenMinutes()
+            ACTION_STOP -> stopAndExit()
+        }
+        return START_NOT_STICKY
+    }
+
+    override fun onInit(status: Int) {
+        if (status == TextToSpeech.SUCCESS) {
+            val res = tts?.setLanguage(Locale.TAIWAN)
+            ttsReady = res != TextToSpeech.LANG_MISSING_DATA && res != TextToSpeech.LANG_NOT_SUPPORTED
+            if (!ttsReady) {
+                tts?.setLanguage(Locale.TRADITIONAL_CHINESE)
+                ttsReady = true
+            }
+            tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
+                override fun onStart(utteranceId: String?) {}
+                override fun onDone(utteranceId: String?) {
+                    serviceScope.launch {
+                        handleTtsUtteranceFinished()
+                    }
+                }
+
+                @Deprecated("Deprecated in Java")
+                override fun onError(utteranceId: String?) {
+                    serviceScope.launch {
+                        handleTtsUtteranceFinished()
+                    }
+                }
+            })
+            pendingTtsAction?.invoke()
+            pendingTtsAction = null
+        }
+    }
+
+    private fun playMorningBriefing() {
+        loadJob?.cancel()
+        stopPlayersOnly()
+
+        _playbackState.value = PlaybackUiState(
+            isPlaying = true,
+            isPaused = false,
+            mode = PlaybackMode.MP3,
+            currentTitle = "正在連線或載入晨報音檔…",
+            statusNote = "準備播報中"
+        )
+        updateNotification("正在載入每日晨報…", "連線 GitHub Pages 或快取中")
+
+        loadJob = serviceScope.launch {
+            val (mp3File, isYesterdayFallback) = repository.getAudioFileForTodayOrYesterday()
+            if (mp3File != null && playMp3File(mp3File)) {
+                val note = if (isYesterdayFallback) {
+                    "今日尚未更新，改播昨日快取 MP3"
+                } else {
+                    "正在播放雲端台灣中文語音簡報"
+                }
+                _playbackState.value = PlaybackUiState(
+                    isPlaying = true,
+                    isPaused = false,
+                    mode = PlaybackMode.MP3,
+                    currentTitle = "《健康2.0》每日健康新聞晨報",
+                    statusNote = note
+                )
+                updateNotification("《健康2.0》每日晨報播報中", note)
+                return@launch
+            }
+
+            // 若 MP3 無法取得或播放失敗，自動改用系統中文 TTS 念標題
+            val briefing = repository.loadTodayOrCached(forceNetwork = false)
+            if (briefing != null && briefing.articles.isNotEmpty()) {
+                val topArticles = briefing.articles.take(prefs.briefingCount)
+                startTtsQueue(
+                    briefingDate = briefing.date,
+                    solarTerm = briefing.solarTerm,
+                    weather = briefing.weatherSummary,
+                    articles = topArticles
+                )
+            } else {
+                _playbackState.value = PlaybackUiState(
+                    isPlaying = false,
+                    mode = PlaybackMode.IDLE,
+                    statusNote = "無法取得網路與快取資料，請檢查連線"
+                )
+                stopAndExit()
+            }
+        }
+    }
+
+    private fun playMp3File(file: File): Boolean {
+        return try {
+            val mp = MediaPlayer().apply {
+                setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .build()
+                )
+                setDataSource(file.absolutePath)
+                prepare()
+                runCatching {
+                    playbackParams = playbackParams.setSpeed(prefs.speechSpeed)
+                }
+                setOnCompletionListener {
+                    serviceScope.launch { stopAndExit() }
+                }
+                setOnErrorListener { _, _, _ ->
+                    serviceScope.launch { stopAndExit() }
+                    true
+                }
+                start()
+            }
+            mediaPlayer = mp
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    private fun startTtsQueue(
+        briefingDate: String,
+        solarTerm: String,
+        weather: String,
+        articles: List<NewsArticle>
+    ) {
+        val queue = buildList {
+            val opener = buildString {
+                append("製作人早安，現在改以手機內建語音為您播報 $briefingDate 的健康新聞重點。")
+                if (solarTerm.isNotBlank()) append("節氣是$solarTerm。")
+                if (weather.isNotBlank()) append("天氣預報$weather。")
+            }
+            add(opener)
+            articles.forEachIndexed { idx, art ->
+                val cleanTitle = art.titleZh
+                    .replace("ETtoday", "ET today", ignoreCase = true)
+                    .replace(Regex("https?://\\S+"), "")
+                add("第 ${idx + 1} 則，來自 ${art.source}：$cleanTitle。")
+            }
+            add("以上是今天的健康新聞晨報。")
+        }
+
+        ttsQueue = queue
+        ttsIndex = 0
+        val runBlock = {
+            speakCurrentQueueItem()
+        }
+        if (ttsReady) {
+            runBlock()
+        } else {
+            pendingTtsAction = runBlock
+        }
+    }
+
+    private fun speakSingleItem(title: String, summary: String) {
+        loadJob?.cancel()
+        stopPlayersOnly()
+
+        val text = buildString {
+            append(title.replace("ETtoday", "ET today", ignoreCase = true))
+            if (summary.isNotBlank()) {
+                append("。")
+                append(summary.replace(Regex("https?://\\S+"), ""))
+            }
+        }
+        ttsQueue = listOf(text)
+        ttsIndex = 0
+
+        val runBlock = {
+            if (ttsReady) {
+                tts?.setSpeechRate(prefs.speechSpeed)
+                tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "jarvis_single")
+                _playbackState.value = PlaybackUiState(
+                    isPlaying = true,
+                    isPaused = false,
+                    mode = PlaybackMode.TTS_SINGLE,
+                    currentTitle = title,
+                    statusNote = "手機中文語音朗讀中",
+                    queueIndex = 1,
+                    queueTotal = 1
+                )
+                updateNotification("正在朗讀單則新聞", title)
+            }
+        }
+        if (ttsReady) {
+            runBlock()
+        } else {
+            pendingTtsAction = runBlock
+        }
+    }
+
+    private fun speakCurrentQueueItem() {
+        if (ttsIndex >= ttsQueue.size) {
+            stopAndExit()
+            return
+        }
+        val text = ttsQueue[ttsIndex]
+        tts?.setSpeechRate(prefs.speechSpeed)
+        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "jarvis_q_$ttsIndex")
+
+        val total = ttsQueue.size
+        _playbackState.value = PlaybackUiState(
+            isPlaying = true,
+            isPaused = false,
+            mode = PlaybackMode.TTS_QUEUE,
+            currentTitle = text,
+            statusNote = "系統中文語音備援播報（${ttsIndex + 1}/$total）",
+            queueIndex = ttsIndex + 1,
+            queueTotal = total
+        )
+        updateNotification("系統語音播報中（${ttsIndex + 1}/$total）", text)
+    }
+
+    private fun handleTtsUtteranceFinished() {
+        val state = _playbackState.value
+        if (!state.isPlaying || state.isPaused) return
+
+        if (state.mode == PlaybackMode.TTS_SINGLE) {
+            stopAndExit()
+        } else if (state.mode == PlaybackMode.TTS_QUEUE) {
+            ttsIndex += 1
+            speakCurrentQueueItem()
+        }
+    }
+
+    private fun togglePauseResume() {
+        val state = _playbackState.value
+        if (state.mode == PlaybackMode.MP3) {
+            val mp = mediaPlayer ?: return
+            if (mp.isPlaying) {
+                mp.pause()
+                _playbackState.value = state.copy(isPaused = true, statusNote = "已暫停")
+                updateNotification("《健康2.0》晨報（已暫停）", state.currentTitle)
+            } else {
+                mp.start()
+                _playbackState.value = state.copy(isPaused = false, statusNote = "繼續播報中")
+                updateNotification("《健康2.0》每日晨報播報中", state.currentTitle)
+            }
+        } else if (state.mode == PlaybackMode.TTS_QUEUE || state.mode == PlaybackMode.TTS_SINGLE) {
+            if (!state.isPaused) {
+                tts?.stop()
+                _playbackState.value = state.copy(isPaused = true, statusNote = "語音已暫停")
+                updateNotification("系統語音（已暫停）", state.currentTitle)
+            } else {
+                _playbackState.value = state.copy(isPaused = false)
+                speakCurrentQueueItem()
+            }
+        }
+    }
+
+    private fun playNextOrSkipForward() {
+        val state = _playbackState.value
+        if (state.mode == PlaybackMode.MP3) {
+            val mp = mediaPlayer ?: return
+            val target = (mp.currentPosition + 15_000).coerceAtMost(mp.duration)
+            mp.seekTo(target)
+        } else if (state.mode == PlaybackMode.TTS_QUEUE) {
+            tts?.stop()
+            ttsIndex += 1
+            speakCurrentQueueItem()
+        }
+    }
+
+    private fun snoozeTenMinutes() {
+        AlarmScheduler.scheduleSnooze10Min(this)
+        _playbackState.value = PlaybackUiState(
+            isPlaying = false,
+            mode = PlaybackMode.IDLE,
+            statusNote = "已設定貪睡 10 分鐘後再播報"
+        )
+        stopAndExit()
+    }
+
+    private fun stopPlayersOnly() {
+        mediaPlayer?.run {
+            runCatching { if (isPlaying) stop() }
+            runCatching { release() }
+        }
+        mediaPlayer = null
+        tts?.stop()
+    }
+
+    private fun stopAndExit() {
+        loadJob?.cancel()
+        stopPlayersOnly()
+        _playbackState.value = PlaybackUiState(
+            isPlaying = false,
+            isPaused = false,
+            mode = PlaybackMode.IDLE,
+            statusNote = "播報結束"
+        )
+        stopForeground(STOP_FOREGROUND_REMOVE)
+        stopSelf()
+    }
+
+    private fun startForegroundWithNotification(title: String, content: String) {
+        val notif = buildMediaNotification(title, content)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            startForeground(NOTIF_ID, notif, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK)
+        } else {
+            startForeground(NOTIF_ID, notif)
+        }
+    }
+
+    private fun updateNotification(title: String, content: String) {
+        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        nm.notify(NOTIF_ID, buildMediaNotification(title, content))
+    }
+
+    private fun buildMediaNotification(title: String, content: String): Notification {
+        val isPaused = _playbackState.value.isPaused
+        mediaSession.setPlaybackState(
+            PlaybackStateCompat.Builder()
+                .setState(
+                    if (isPaused) PlaybackStateCompat.STATE_PAUSED else PlaybackStateCompat.STATE_PLAYING,
+                    0L,
+                    prefs.speechSpeed
+                )
+                .build()
+        )
+
+        val openAppIntent = PendingIntent.getActivity(
+            this,
+            200,
+            Intent(this, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
+        val pauseOrResumeLabel = if (isPaused) "繼續" else "暫停"
+        val pauseIcon = if (isPaused) android.R.drawable.ic_media_play else android.R.drawable.ic_media_pause
+
+        return NotificationCompat.Builder(this, CHANNEL_ID)
+            .setSmallIcon(R.drawable.ic_briefing_notif)
+            .setContentTitle(title)
+            .setContentText(content)
+            .setContentIntent(openAppIntent)
+            .setOngoing(!isPaused)
+            .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            .addAction(pauseIcon, pauseOrResumeLabel, serviceActionPendingIntent(ACTION_TOGGLE_PAUSE, 201))
+            .addAction(android.R.drawable.ic_media_next, "下一則", serviceActionPendingIntent(ACTION_NEXT, 202))
+            .addAction(android.R.drawable.ic_lock_idle_alarm, "貪睡10分", serviceActionPendingIntent(ACTION_SNOOZE, 203))
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "停止", serviceActionPendingIntent(ACTION_STOP, 204))
+            .setStyle(
+                MediaStyle()
+                    .setMediaSession(mediaSession.sessionToken)
+                    .setShowActionsInCompactView(0, 1, 3)
+            )
+            .build()
+    }
+
+    private fun serviceActionPendingIntent(action: String, requestCode: Int): PendingIntent {
+        val intent = Intent(this, BriefingPlaybackService::class.java).apply {
+            this.action = action
+        }
+        return PendingIntent.getService(
+            this,
+            requestCode,
+            intent,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+    }
+
+    private fun createNotificationChannel() {
+        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        val channel = NotificationChannel(
+            CHANNEL_ID,
+            "Jarvis 晨間健康簡報播放",
+            NotificationManager.IMPORTANCE_LOW
+        ).apply {
+            description = "顯示晨報語音播報控制按鈕（暫停、下一則、貪睡、停止）"
+        }
+        nm.createNotificationChannel(channel)
+    }
+
+    override fun onDestroy() {
+        loadJob?.cancel()
+        stopPlayersOnly()
+        tts?.shutdown()
+        mediaSession.release()
+        serviceScope.cancel()
+        super.onDestroy()
+    }
+
+    override fun onBind(intent: Intent?): IBinder? = null
+
+    companion object {
+        const val ACTION_PLAY_MORNING = "tw.health20.jarvisbriefing.PLAY_MORNING"
+        const val ACTION_SPEAK_SINGLE = "tw.health20.jarvisbriefing.SPEAK_SINGLE"
+        const val ACTION_TOGGLE_PAUSE = "tw.health20.jarvisbriefing.TOGGLE_PAUSE"
+        const val ACTION_NEXT = "tw.health20.jarvisbriefing.NEXT"
+        const val ACTION_SNOOZE = "tw.health20.jarvisbriefing.SNOOZE"
+        const val ACTION_STOP = "tw.health20.jarvisbriefing.STOP"
+
+        const val EXTRA_TITLE = "extra_title"
+        const val EXTRA_SUMMARY = "extra_summary"
+
+        private const val CHANNEL_ID = "jarvis_briefing_channel"
+        private const val NOTIF_ID = 7015
+
+        private val _playbackState = MutableStateFlow(PlaybackUiState())
+        val playbackState: StateFlow<PlaybackUiState> = _playbackState.asStateFlow()
+    }
+}

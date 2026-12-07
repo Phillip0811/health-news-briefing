@@ -1,0 +1,42 @@
+name: 編譯 Android 晨報 App (APK)
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "android-app/**"
+      - ".github/workflows/build_android_apk.yml"
+  # 提供 GitHub Actions 手動立即編譯按鈕
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: 1. 取得專案程式碼
+        uses: actions/checkout@v4
+
+      - name: 2. 安裝 Java 17 (Temurin)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: 3. 安裝 Gradle 8.7（免內建 wrapper 執行檔）
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: 4. 編譯 Debug 版 APK
+        working-directory: android-app
+        run: gradle assembleDebug --no-daemon
+
+      - name: 5. 上傳可安裝的 APK 成品
+        uses: actions/upload-artifact@v4
+        with:
+          name: JarvisHealthBriefing-debug-apk
+          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 30

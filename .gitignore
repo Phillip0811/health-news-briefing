@@ -14,3 +14,9 @@ data/raw_news.json
 
 # 本機 Windows 雙擊上傳按鈕（不需上傳到 GitHub）
 upload_to_github.bat
+
+# Android Studio / Gradle 本機編譯暫存檔
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
