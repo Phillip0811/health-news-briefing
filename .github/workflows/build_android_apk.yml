@@ -67,16 +67,21 @@ jobs:
       - name: 5. 編譯並驗證 Release 正式版 APK
         working-directory: android-app
         run: |
+          echo "=== 開始編譯 Release APK ==="
           gradle assembleRelease --no-daemon
+
           VER=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
           OUT_APK="app/build/outputs/apk/release/JianRenBriefing-v${VER}-release.apk"
           cp app/build/outputs/apk/release/app-release.apk "$OUT_APK"
 
+          echo "=== 驗證 APK 簽章 ==="
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
           if [ -n "$APKSIGNER" ]; then
             "$APKSIGNER" verify --print-certs "$OUT_APK"
           fi
-          unzip -l "$OUT_APK" | grep -E "yamanote_intro|app_logo"
+
+          echo "=== 驗證音檔與 LOGO 資源已保留（Release 版 AGP 會自動縮短檔名，檢查 .mp3 與 .jpg）==="
+          unzip -l "$OUT_APK" | grep -iE '\.(mp3|jpg)$'
           ls -lh "$OUT_APK"
 
       - name: 6. 上傳 Release 正式版 APK 成品
