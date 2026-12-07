@@ -1,9 +1,23 @@
 // App 模組設定檔（Kotlin + Jetpack Compose，無額外註解處理器）
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
+
+// 讀取本機 keystore.properties（若有）或 CI 環境變數，供 Release 簽章使用
+val keystoreProps = Properties().apply {
+    val propsFile = rootProject.file("keystore.properties")
+    if (propsFile.exists()) {
+        propsFile.inputStream().use { load(it) }
+    }
+}
+val releaseKeystorePath = (keystoreProps.getProperty("storeFile") ?: System.getenv("KEYSTORE_FILE") ?: "").trim()
+val releaseKeystorePassword = keystoreProps.getProperty("storePassword") ?: System.getenv("KEYSTORE_PASSWORD") ?: ""
+val releaseKeyAlias = keystoreProps.getProperty("keyAlias") ?: System.getenv("KEY_ALIAS") ?: ""
+val releaseKeyPassword = keystoreProps.getProperty("keyPassword") ?: System.getenv("KEY_PASSWORD") ?: ""
 
 android {
     namespace = "tw.health20.jarvisbriefing"
@@ -17,13 +31,34 @@ android {
         versionName = "1.0.3"
     }
 
+    signingConfigs {
+        create("release") {
+            if (releaseKeystorePath.isNotEmpty()) {
+                val ksFile = file(releaseKeystorePath)
+                if (ksFile.exists()) {
+                    storeFile = ksFile
+                    storePassword = releaseKeystorePassword
+                    keyAlias = releaseKeyAlias
+                    keyPassword = releaseKeyPassword
+                }
+            }
+        }
+    }
+
     buildTypes {
         release {
-            isMinifyEnabled = false
+            // 正式版開啟程式碼與資源最佳化壓縮，並關閉偵錯模式
+            isMinifyEnabled = true
+            isShrinkResources = true
+            isDebuggable = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            val releaseSigning = signingConfigs.getByName("release")
+            if (releaseSigning.storeFile != null) {
+                signingConfig = releaseSigning
+            }
         }
     }
 

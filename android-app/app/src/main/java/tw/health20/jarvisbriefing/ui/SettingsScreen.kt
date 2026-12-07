@@ -519,6 +519,7 @@ fun SettingsScreen(
             text = {
                 Text(
                     text = "● v1.0.3（目前版本）\n" +
+                        "・正式改採 Release 最佳化編譯與簽章打包（體積精簡、效能更佳）\n" +
                         "・桌面 Widget「健人晨報：一鍵播報」改為精簡 2×1 尺寸\n" +
                         "・支援日本健康媒體（日翻繁中＋日漢並陳）\n" +
                         "・大幅擴充台灣 TVBS 健康2.0、中港媒體、食藥署紅綠燈、名醫/中醫專搜與國際四大醫學期刊\n\n" +
@@ -620,7 +621,7 @@ private fun AboutSectionCard(
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "查看各版本更新項目與功能歷程\n（Android arm64 / Debug 版）",
+                        text = "查看各版本更新項目與功能歷程\n（Android Release 正式版）",
                         color = palette.textMuted,
                         fontSize = 14.sp,
                         lineHeight = 20.sp

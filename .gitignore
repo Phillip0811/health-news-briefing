@@ -22,3 +22,8 @@ android-app/app/build/
 android-app/local.properties
 android-app/.idea/
 android-app/.kotlin/
+
+# Android 正式版簽章金鑰（絕對不可上傳至公開倉庫）
+*.jks
+*.keystore
+android-app/keystore.properties

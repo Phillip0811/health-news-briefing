@@ -1,4 +1,4 @@
-name: 編譯 Android 晨報 App (APK)
+name: 編譯 Android 晨報 App (Release APK)
 
 on:
   push:
@@ -30,13 +30,58 @@ jobs:
         with:
           gradle-version: "8.7"
 
-      - name: 4. 編譯 Debug 版 APK
-        working-directory: android-app
-        run: gradle assembleDebug --no-daemon
+      - name: 4. 準備 Release 簽章金鑰
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEYSTORE_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          KEYSTORE_PATH="$RUNNER_TEMP/release.jks"
+          if [ -n "$ANDROID_KEYSTORE_BASE64" ]; then
+            echo "$ANDROID_KEYSTORE_BASE64" | base64 -d > "$KEYSTORE_PATH"
+            echo "KEYSTORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$ANDROID_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=$ANDROID_KEYSTORE_ALIAS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$ANDROID_KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "已使用 GitHub Secrets 內的永久 Release 簽章金鑰。"
+          else
+            GEN_PASS=$(openssl rand -hex 16)
+            keytool -genkeypair -v \
+              -keystore "$KEYSTORE_PATH" \
+              -storetype PKCS12 \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -alias jianren \
+              -storepass "$GEN_PASS" \
+              -keypass "$GEN_PASS" \
+              -dname "CN=JianRenBriefing, OU=Health20, O=PhillipHsu, L=Taipei, C=TW"
+            echo "KEYSTORE_FILE=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+            echo "KEYSTORE_PASSWORD=$GEN_PASS" >> "$GITHUB_ENV"
+            echo "KEY_ALIAS=jianren" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$GEN_PASS" >> "$GITHUB_ENV"
+            echo "::notice::目前未設定永久金鑰 Secrets，已自動產生本次 Release 專用簽章金鑰進行打包。"
+          fi
 
-      - name: 5. 上傳可安裝的 APK 成品
+      - name: 5. 編譯並驗證 Release 正式版 APK
+        working-directory: android-app
+        run: |
+          gradle assembleRelease --no-daemon
+          VER=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
+          OUT_APK="app/build/outputs/apk/release/JianRenBriefing-v${VER}-release.apk"
+          cp app/build/outputs/apk/release/app-release.apk "$OUT_APK"
+
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n 1)
+          if [ -n "$APKSIGNER" ]; then
+            "$APKSIGNER" verify --print-certs "$OUT_APK"
+          fi
+          unzip -l "$OUT_APK" | grep -E "yamanote_intro|app_logo"
+          ls -lh "$OUT_APK"
+
+      - name: 6. 上傳 Release 正式版 APK 成品
         uses: actions/upload-artifact@v4
         with:
-          name: JianRenBriefing-debug-apk
-          path: android-app/app/build/outputs/apk/debug/app-debug.apk
+          name: JianRenBriefing-release-apk
+          path: android-app/app/build/outputs/apk/release/JianRenBriefing-*-release.apk
           retention-days: 30
