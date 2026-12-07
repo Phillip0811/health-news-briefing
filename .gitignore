@@ -11,3 +11,6 @@ Thumbs.db
 
 # 每次抓取都會重新產生的暫存原始資料（history.json 與 translation_cache.json 需保留追蹤）
 data/raw_news.json
+
+# 本機 Windows 雙擊上傳按鈕（不需上傳到 GitHub）
+upload_to_github.bat
