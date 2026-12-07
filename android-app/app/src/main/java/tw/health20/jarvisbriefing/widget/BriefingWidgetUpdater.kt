@@ -45,11 +45,12 @@ object BriefingWidgetUpdater {
 
     fun buildQuickViews(context: Context, briefing: DailyBriefing?): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_quick_briefing)
+        // 2x1 精簡小工具空間有限，顯示簡潔日期或「一鍵播報」避免文字截斷
         val subtitle = if (briefing != null) {
-            val term = if (briefing.solarTerm.isNotBlank()) " · ${briefing.solarTerm}" else ""
-            "${briefing.date.takeLast(5)} (${briefing.weekday})$term"
+            val dayShort = briefing.weekday.takeLast(1)
+            if (dayShort.isNotBlank()) "${briefing.date.takeLast(5)} ($dayShort)" else briefing.date.takeLast(5)
         } else {
-            "點擊播報今日健康重點"
+            "一鍵播報"
         }
         views.setTextViewText(R.id.widget_quick_subtitle, subtitle)
 
@@ -60,10 +61,6 @@ object BriefingWidgetUpdater {
         views.setOnClickPendingIntent(
             R.id.widget_quick_play_btn,
             servicePendingIntent(context, BriefingPlaybackService.ACTION_PLAY_MORNING, 302, foreground = true)
-        )
-        views.setOnClickPendingIntent(
-            R.id.widget_quick_stop_btn,
-            servicePendingIntent(context, BriefingPlaybackService.ACTION_STOP, 303, foreground = false)
         )
         return views
     }

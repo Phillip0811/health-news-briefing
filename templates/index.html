@@ -592,7 +592,7 @@
             {{ item.title_zh }}
           </a>
 
-          {% if item.lang == "en" and item.title_original and item.title_original != item.title_zh %}
+          {% if item.lang in ["en", "ja"] and item.title_original and item.title_original != item.title_zh %}
           <a class="news-title-en" href="{{ item.link }}" target="_blank" rel="noopener noreferrer">
             {{ item.title_original }}
           </a>

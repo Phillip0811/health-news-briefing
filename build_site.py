@@ -563,7 +563,7 @@ def score_article(
             str(k).strip().lower() for k in cap_cfg.get("everyday_relatable_keywords", []) if str(k).strip()
         ]
 
-        is_academic = (source_name in academic_sources) or any(k in title_text for k in academic_kws)
+        is_academic = any(s in source_name for s in academic_sources) or any(k in title_text for k in academic_kws)
         is_everyday_relatable = any(k in combined_text for k in relatable_kws)
 
         if is_academic and not is_everyday_relatable and stars > max_stars:

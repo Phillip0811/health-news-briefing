@@ -36,6 +36,15 @@ exclude_keywords:
   - 擴大健保給付
   - 罕見血液疾病pnh
   - 健保擴大pnh
+  - 星座運勢
+  - 生肖運勢
+  - 財運很旺
+  - 財運爆發
+  - 紫微
+  - 命理
+  - 塔羅
+  - 一週天氣
+  - 手遊平台
 
 star_thresholds:
   five_stars: 8.5
@@ -49,6 +58,11 @@ academic_cap:
   academic_sources:
     - ScienceDaily Health
     - Medical Xpress
+    - NEJM 新英格蘭醫學期刊
+    - The Lancet 刺胳針期刊
+    - JAMA 美國醫學會期刊
+    - Nature Medicine 期刊
+    - BMJ 英國醫學期刊
   academic_keywords:
     - 研究發現
     - 科學家

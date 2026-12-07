@@ -357,7 +357,7 @@ private fun SavedTopicCard(
                     .clickable(onClick = onOpenUrl)
             )
 
-            if (item.lang == "en" && item.titleOriginal.isNotBlank() && item.titleOriginal != item.titleZh) {
+            if ((item.lang == "en" || item.lang == "ja") && item.titleOriginal.isNotBlank() && item.titleOriginal != item.titleZh) {
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = item.titleOriginal,

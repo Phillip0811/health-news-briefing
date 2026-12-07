@@ -2,11 +2,11 @@
 """
 第 1 步：抓取健康新聞（fetch_news.py）
 功能說明：
-1. 讀取 sources.yml 中啟用的新聞來源（支援台灣、中國、影劇健康精選與國際 RSS）。
+1. 讀取 sources.yml 中啟用的新聞來源（支援台灣、香港、中國大陸、日本、影劇健康精選與國際醫療期刊 RSS）。
 2. 支援娛樂版健康關鍵字過濾（require_health_filter），只留名人健康／疾病／養生，不留純八卦。
-3. 自動清理 Google 新聞標題尾巴的媒體名稱，並移除重複摘要雜訊。
-4. 只保留過去 24 小時內的新聞，並依標題去除重複項目。
-5. 簡體中文來源使用 zhconv 離線轉台灣繁體（零限流）；英文來源採本地快取＋雙引擎翻譯並中英並陳。
+3. 自動清理 Google 新聞標題尾巴的媒體名稱，並移除重複摘要雜訊（並對 Google 新聞請求加上節流與 429 重試保護）。
+4. 支援每個來源獨立設定時間範圍 max_age_hours（預設 24 小時，食藥署消費紅綠燈或權威期刊可設為 168 小時），且由新到舊排序後依標題去重。
+5. 簡體中文來源使用 zhconv 離線轉台灣繁體（零限流）；英文與日文來源採本地快取＋雙引擎翻譯成台灣繁體並雙語並陳。
 6. 單一來源失敗不中斷整體程式，錯誤寫入 log.txt；結果儲存至 data/raw_news.json。
 """
 
@@ -16,6 +16,7 @@ import re
 import ssl
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
@@ -133,12 +134,12 @@ def to_zh_tw_offline(text: str) -> str:
     return zhconv.convert(text, "zh-tw")
 
 
-def _translate_batch_google(texts: List[str]) -> Optional[List[str]]:
-    """嘗試以單次 POST 批次呼叫 Google Translate（每批建議 <= 10 行）。"""
+def _translate_batch_google(texts: List[str], src_lang: str = "en") -> Optional[List[str]]:
+    """嘗試以單次 POST 批次呼叫 Google Translate（每批建議 <= 10 行，支援 en / ja 轉繁體）。"""
     # 先將每條文字內的換行移除，確保輸出行數與輸入一致
     safe_lines = [re.sub(r"\s+", " ", t).strip() for t in texts]
     body = urllib.parse.urlencode({"q": "\n".join(safe_lines)}).encode("utf-8")
-    url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=zh-TW&dt=t"
+    url = f"https://translate.googleapis.com/translate_a/single?client=gtx&sl={src_lang}&tl=zh-TW&dt=t"
     raw = fetch_url_bytes(url, timeout=10, data=body)
     parsed = json.loads(raw.decode("utf-8"))
     joined = "".join(seg[0] for seg in parsed[0] if seg and seg[0])
@@ -148,12 +149,12 @@ def _translate_batch_google(texts: List[str]) -> Optional[List[str]]:
     return None
 
 
-def _translate_single_mymemory(text: str) -> Optional[str]:
-    """備援引擎：使用免費 MyMemory API 將單句英文翻譯成繁體中文。"""
+def _translate_single_mymemory(text: str, src_lang: str = "en") -> Optional[str]:
+    """備援引擎：使用免費 MyMemory API 將單句英文或日文翻譯成繁體中文。"""
     clean_q = re.sub(r"\s+", " ", text).strip()[:450]
     url = (
         "https://api.mymemory.translated.net/get"
-        f"?q={urllib.parse.quote(clean_q)}&langpair=en|zh-TW"
+        f"?q={urllib.parse.quote(clean_q)}&langpair={src_lang}|zh-TW"
     )
     raw = fetch_url_bytes(url, timeout=10)
     data = json.loads(raw.decode("utf-8"))
@@ -166,26 +167,49 @@ def _translate_single_mymemory(text: str) -> Optional[str]:
     return to_zh_tw_offline(html.unescape(translated))
 
 
-def translate_en_texts_with_cache(
-    texts: List[str], cache_path: Path, log_path: Path
-) -> Dict[str, str]:
-    """
-    批次翻譯英文文字清單（優先讀寫本地快取，Google 批次失敗時自動切換 MyMemory 備援）。
-    """
-    cache: Dict[str, str] = {}
+def _load_translation_cache(cache_path: Path) -> Dict[str, str]:
+    """讀取本地翻譯快取檔。"""
     if cache_path.exists():
         try:
             loaded = json.loads(cache_path.read_text(encoding="utf-8"))
             if isinstance(loaded, dict):
-                cache = loaded
+                return loaded
         except Exception:
-            cache = {}
+            pass
+    return {}
+
+
+def _get_cached_translation(cache: Dict[str, str], src_lang: str, text: str) -> Optional[str]:
+    """從快取查詢翻譯（同時相容舊版無前綴的英文快取鍵值）。"""
+    clean_t = (text or "").strip()
+    if not clean_t:
+        return None
+    scoped_key = f"{src_lang}:{clean_t}"
+    if scoped_key in cache:
+        return cache[scoped_key]
+    if src_lang == "en" and clean_t in cache:
+        return cache[clean_t]
+    return None
+
+
+def translate_texts_with_cache(
+    texts: List[str], src_lang: str, cache_path: Path, log_path: Path
+) -> Dict[str, str]:
+    """
+    批次翻譯外語文字清單（支援 en / ja → zh-TW）：
+    優先讀寫本地快取，Google 批次失敗時自動切換 MyMemory 備援。
+    """
+    cache = _load_translation_cache(cache_path)
 
     missing = []
     seen_missing = set()
     for t in texts:
         clean_t = (t or "").strip()
-        if clean_t and clean_t not in cache and clean_t not in seen_missing:
+        if (
+            clean_t
+            and _get_cached_translation(cache, src_lang, clean_t) is None
+            and clean_t not in seen_missing
+        ):
             seen_missing.add(clean_t)
             missing.append(clean_t)
 
@@ -201,7 +225,7 @@ def translate_en_texts_with_cache(
 
         if not google_blocked:
             try:
-                translated_batch = _translate_batch_google(batch)
+                translated_batch = _translate_batch_google(batch, src_lang=src_lang)
                 time.sleep(0.5)
             except Exception:
                 # Google Translate 若暫時限流 (429)，改走 MyMemory 備援
@@ -209,28 +233,29 @@ def translate_en_texts_with_cache(
 
         if translated_batch is not None:
             for orig, zh in zip(batch, translated_batch):
-                cache[orig] = to_zh_tw_offline(zh)
+                cache[f"{src_lang}:{orig}"] = to_zh_tw_offline(zh)
             continue
 
         for orig in batch:
             try:
-                zh = _translate_single_mymemory(orig)
+                zh = _translate_single_mymemory(orig, src_lang=src_lang)
                 if zh:
-                    cache[orig] = zh
+                    cache[f"{src_lang}:{orig}"] = zh
                 else:
                     fail_count += 1
                 time.sleep(0.25)
             except Exception:
                 fail_count += 1
 
-    # 只保留最近 600 筆快取避免檔案無限膨脹
-    if len(cache) > 600:
-        keys = list(cache.keys())[-600:]
+    # 只保留最近 1200 筆快取避免檔案無限膨脹
+    if len(cache) > 1200:
+        keys = list(cache.keys())[-1200:]
         cache = {k: cache[k] for k in keys}
 
     cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=2), encoding="utf-8")
     if fail_count:
-        append_log(log_path, f"WARN | 英文翻譯有 {fail_count} 則暫時失敗（已保留英文原文）。")
+        lang_label = "英文" if src_lang == "en" else ("日文" if src_lang == "ja" else src_lang)
+        append_log(log_path, f"WARN | {lang_label}翻譯有 {fail_count} 則暫時失敗（已保留原文）。")
 
     return cache
 
@@ -256,8 +281,15 @@ def passes_health_filter(title: str, summary: str) -> bool:
 
 
 def fetch_rss_items(url: str, source_name: str) -> List[Dict[str, Any]]:
-    """抓取並解析一般 RSS 來源，回傳標準化前的原始條目清單。"""
-    raw_bytes = fetch_url_bytes(url, timeout=15)
+    """抓取並解析一般 RSS 來源（若遇 HTTP 429 限流會等候 3 秒重試一次），回傳原始條目清單。"""
+    try:
+        raw_bytes = fetch_url_bytes(url, timeout=15)
+    except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            time.sleep(3.0)
+            raw_bytes = fetch_url_bytes(url, timeout=15)
+        else:
+            raise
     parsed = feedparser.parse(raw_bytes)
     if getattr(parsed, "bozo", False) and not parsed.entries:
         raise ValueError(f"RSS 格式解析失敗: {parsed.bozo_exception}")
@@ -350,12 +382,12 @@ def fetch_all_news(base_dir: Optional[Path] = None) -> Dict[str, Any]:
 
     sources = config.get("sources", [])
     now_tw = datetime.now(TW_TZ)
-    cutoff_start = now_tw - timedelta(hours=24)
     cutoff_end = now_tw + timedelta(hours=2)
 
     pending_articles: List[Dict[str, Any]] = []
     seen_titles = set()
     source_stats: List[Dict[str, Any]] = []
+    last_gnews_ts = 0.0
 
     for src in sources:
         if not src.get("enabled", True):
@@ -367,6 +399,8 @@ def fetch_all_news(base_dir: Optional[Path] = None) -> Dict[str, Any]:
         src_type = src.get("type", "rss")
         require_health_filter = bool(src.get("require_health_filter", False))
         max_items = int(src.get("max_items", 30))
+        max_age_hours = int(src.get("max_age_hours", 24))
+        src_cutoff_start = now_tw - timedelta(hours=max_age_hours)
 
         if not url:
             msg = f"來源「{name}」缺少網址，已略過。"
@@ -378,7 +412,23 @@ def fetch_all_news(base_dir: Optional[Path] = None) -> Dict[str, Any]:
             if src_type == "sohu_json":
                 raw_items = fetch_sohu_json_items(url, name)
             else:
-                raw_items = fetch_rss_items(url, name)
+                # Google 新聞 RSS 若連續快速請求容易觸發 429 限流，請求前保持至少 1.1 秒間隔
+                if "news.google.com" in url:
+                    elapsed = time.time() - last_gnews_ts
+                    if last_gnews_ts > 0 and elapsed < 1.1:
+                        time.sleep(1.1 - elapsed)
+                    try:
+                        raw_items = fetch_rss_items(url, name)
+                    finally:
+                        last_gnews_ts = time.time()
+                else:
+                    raw_items = fetch_rss_items(url, name)
+
+            # 先依發布時間由新到舊排序，確保像食藥署紅綠燈等「由舊到新」排列的 RSS 也能保留最新條目
+            raw_items.sort(
+                key=lambda it: it["pub_dt"] or datetime.min.replace(tzinfo=TW_TZ),
+                reverse=True,
+            )
 
             kept_count = 0
             for raw_item in raw_items:
@@ -392,7 +442,11 @@ def fetch_all_news(base_dir: Optional[Path] = None) -> Dict[str, Any]:
                 if not title_raw or not link or pub_dt is None:
                     continue
 
-                if not (cutoff_start <= pub_dt <= cutoff_end):
+                # 排除少數國際期刊 RSS 夾帶的空殼標題（例如純「JAMA」）
+                if lang == "en" and len(title_raw.strip()) < 10:
+                    continue
+
+                if not (src_cutoff_start <= pub_dt <= cutoff_end):
                     continue
 
                 if require_health_filter and not passes_health_filter(title_raw, summary_raw):
@@ -423,15 +477,24 @@ def fetch_all_news(base_dir: Optional[Path] = None) -> Dict[str, Any]:
             append_log(log_path, err_msg)
             source_stats.append({"name": name, "count": 0, "status": f"失敗: {type(exc).__name__}"})
 
-    # 收集所有英文標題與摘要，透過快取＋批次／備援引擎翻譯成台灣繁體
+    # 收集所有英文與日文標題及摘要，透過快取＋批次／備援引擎翻譯成台灣繁體
     en_texts: List[str] = []
+    ja_texts: List[str] = []
     for item in pending_articles:
         if item["lang"] == "en":
             en_texts.append(item["title_original"])
             if item["summary"]:
                 en_texts.append(item["summary"])
+        elif item["lang"] == "ja":
+            ja_texts.append(item["title_original"])
+            if item["summary"]:
+                ja_texts.append(item["summary"])
 
-    en_cache = translate_en_texts_with_cache(en_texts, cache_path, log_path) if en_texts else {}
+    trans_cache: Dict[str, str] = _load_translation_cache(cache_path)
+    if en_texts:
+        trans_cache = translate_texts_with_cache(en_texts, "en", cache_path, log_path)
+    if ja_texts:
+        trans_cache = translate_texts_with_cache(ja_texts, "ja", cache_path, log_path)
 
     all_articles: List[Dict[str, Any]] = []
     for item in pending_articles:
@@ -440,11 +503,11 @@ def fetch_all_news(base_dir: Optional[Path] = None) -> Dict[str, Any]:
         summary = item["summary"]
         src_name = item["source"]
 
-        if lang == "en":
-            title_zh = en_cache.get(title_orig.strip(), title_orig)
+        if lang in ("en", "ja"):
+            title_zh = _get_cached_translation(trans_cache, lang, title_orig) or title_orig
             title = f"{title_zh}｜{title_orig}" if title_zh and title_zh != title_orig else title_orig
             if summary:
-                summary = en_cache.get(summary.strip(), summary)
+                summary = _get_cached_translation(trans_cache, lang, summary) or summary
         elif lang == "zh-CN":
             title_zh = to_zh_tw_offline(title_orig)
             title = title_zh

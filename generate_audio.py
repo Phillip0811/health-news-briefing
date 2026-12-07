@@ -66,6 +66,8 @@ def clean_for_speech(text: str) -> str:
     # 修正媒體與英文專有名詞的語音唸法（例如 ETtoday 唸成 ET today）
     cleaned = re.sub(r"ETtoday", "ET today", cleaned, flags=re.IGNORECASE)
     cleaned = re.sub(r"ScienceDaily", "Science Daily", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\bNEJM\b", "N E J M", cleaned)
+    cleaned = re.sub(r"\bBMJ\b", "B M J", cleaned)
     cleaned = re.sub(r"\s+", " ", cleaned).strip()
     return cleaned
 

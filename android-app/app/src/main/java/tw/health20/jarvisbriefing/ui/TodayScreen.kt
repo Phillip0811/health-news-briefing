@@ -496,7 +496,7 @@ fun NewsArticleCard(
                     .clickable(onClick = onOpenUrl)
             )
 
-            if (article.lang == "en" && article.titleOriginal.isNotBlank() && article.titleOriginal != article.titleZh) {
+            if ((article.lang == "en" || article.lang == "ja") && article.titleOriginal.isNotBlank() && article.titleOriginal != article.titleZh) {
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = article.titleOriginal,

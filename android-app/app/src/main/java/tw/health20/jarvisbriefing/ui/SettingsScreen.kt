@@ -518,7 +518,11 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.2（目前版本）\n" +
+                    text = "● v1.0.3（目前版本）\n" +
+                        "・桌面 Widget「健人晨報：一鍵播報」改為精簡 2×1 尺寸\n" +
+                        "・支援日本健康媒體（日翻繁中＋日漢並陳）\n" +
+                        "・大幅擴充台灣 TVBS 健康2.0、中港媒體、食藥署紅綠燈、名醫/中醫專搜與國際四大醫學期刊\n\n" +
+                        "● v1.0.2\n" +
                         "・徹底消除「製作人早安」開頭 Fade-in 漸強\n" +
                         "・新增 2 個桌面 Widgets（一鍵播報／今日重點）\n" +
                         "・精確顯示「下一個節氣的日期及名稱」\n" +
@@ -610,7 +614,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.2）",
+                        text = "Release 版本說明（v1.0.3）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold
