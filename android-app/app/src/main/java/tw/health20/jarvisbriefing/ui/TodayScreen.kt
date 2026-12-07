@@ -20,18 +20,24 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.FilterChipDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -41,29 +47,23 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import tw.health20.jarvisbriefing.R
+import tw.health20.jarvisbriefing.data.DEFAULT_DEPARTMENTS
 import tw.health20.jarvisbriefing.data.DailyBriefing
+import tw.health20.jarvisbriefing.data.DepartmentItem
 import tw.health20.jarvisbriefing.data.NewsArticle
 import tw.health20.jarvisbriefing.data.PlaybackUiState
-import tw.health20.jarvisbriefing.ui.theme.JarvisAmber
-import tw.health20.jarvisbriefing.ui.theme.JarvisBg
-import tw.health20.jarvisbriefing.ui.theme.JarvisBorder
-import tw.health20.jarvisbriefing.ui.theme.JarvisCard
-import tw.health20.jarvisbriefing.ui.theme.JarvisCardReported
-import tw.health20.jarvisbriefing.ui.theme.JarvisCyan
-import tw.health20.jarvisbriefing.ui.theme.JarvisCyanDim
-import tw.health20.jarvisbriefing.ui.theme.JarvisGreen
-import tw.health20.jarvisbriefing.ui.theme.JarvisOrange
-import tw.health20.jarvisbriefing.ui.theme.JarvisText
-import tw.health20.jarvisbriefing.ui.theme.JarvisTextMuted
+import tw.health20.jarvisbriefing.data.SavedTopicItem
+import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 
 /**
  * 主畫面：今日健康新聞晨報清單
- * - 頂部 Jarvis 語音播報控制台
+ * - 最上方顯示 LOGO ＋「健人晨報」（已移除 JARVIS 字樣）＋ 日夜配色快切
  * - 依星等與 8 大醫療科別篩選
- * - 標題點擊以瀏覽器開啟原文；每則提供「朗讀這則」、「收藏」、「已報導」
+ * - 每則新聞下方為大按鈕「☐ 收入題庫／☑ 已收入題庫」＋「科別分類下拉選單」
  */
 @Composable
 fun TodayScreen(
@@ -71,24 +71,30 @@ fun TodayScreen(
     isLoading: Boolean,
     errorMessage: String?,
     playbackState: PlaybackUiState,
-    favoriteLinks: Set<String>,
-    reportedLinks: Set<String>,
+    savedTopicMap: Map<String, SavedTopicItem>,
+    isLightTheme: Boolean,
+    onToggleTheme: () -> Unit,
     onRefresh: () -> Unit,
     onPlayMorning: () -> Unit,
     onTogglePause: () -> Unit,
     onStopPlayback: () -> Unit,
-    onSpeakArticle: (NewsArticle) -> Unit,
-    onToggleFavorite: (NewsArticle) -> Unit,
-    onToggleReported: (NewsArticle) -> Unit,
+    onToggleTopicBank: (article: NewsArticle, deptId: Int, deptName: String) -> Unit,
+    onUpdateTopicDepartment: (link: String, deptId: Int, deptName: String) -> Unit,
     onOpenUrl: (String) -> Unit
 ) {
+    val palette = LocalAppPalette.current
     var minStars by remember { mutableIntStateOf(1) }
-    var selectedDeptId by remember { mutableIntStateOf(0) } // 0 = 全部科別
+    var selectedDeptFilterId by remember { mutableIntStateOf(0) } // 0 = 全部科別
 
-    val filteredArticles = remember(briefing, minStars, selectedDeptId) {
+    val departments = remember(briefing) {
+        val list = briefing?.departments.orEmpty()
+        if (list.isNotEmpty()) list else DEFAULT_DEPARTMENTS
+    }
+
+    val filteredArticles = remember(briefing, minStars, selectedDeptFilterId) {
         briefing?.articles.orEmpty().filter { art ->
             val passStar = art.stars >= minStars
-            val passDept = (selectedDeptId == 0) || (art.suggestedDepartmentId == selectedDeptId)
+            val passDept = (selectedDeptFilterId == 0) || (art.suggestedDepartmentId == selectedDeptFilterId)
             passStar && passDept
         }
     }
@@ -96,16 +102,18 @@ fun TodayScreen(
     LazyColumn(
         modifier = Modifier
             .fillMaxSize()
-            .background(JarvisBg),
+            .background(palette.bg),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Jarvis 儀表板與播報控制卡
+        // 頂部標題＋播報控制卡
         item {
-            JarvisHeaderCard(
+            BriefingHeaderCard(
                 briefing = briefing,
                 isLoading = isLoading,
                 playbackState = playbackState,
+                isLightTheme = isLightTheme,
+                onToggleTheme = onToggleTheme,
                 onRefresh = onRefresh,
                 onPlayMorning = onPlayMorning,
                 onTogglePause = onTogglePause,
@@ -116,14 +124,16 @@ fun TodayScreen(
         if (errorMessage != null) {
             item {
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = Color(0xFF2B1418)),
-                    border = BorderStroke(1.dp, Color(0xFF7F1D1D)),
+                    colors = CardDefaults.cardColors(
+                        containerColor = if (palette.isLight) Color(0xFFFEE2E2) else Color(0xFF2B1418)
+                    ),
+                    border = BorderStroke(1.dp, palette.red),
                     shape = RoundedCornerShape(14.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
                         text = errorMessage,
-                        color = Color(0xFFFECACA),
+                        color = if (palette.isLight) Color(0xFF991B1B) else Color(0xFFFECACA),
                         fontSize = 15.sp,
                         modifier = Modifier.padding(14.dp)
                     )
@@ -141,8 +151,8 @@ fun TodayScreen(
                         onClick = { minStars = value },
                         label = { Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold) },
                         colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = JarvisCyanDim,
-                            selectedLabelColor = JarvisCyan
+                            selectedContainerColor = palette.primaryDim,
+                            selectedLabelColor = palette.primary
                         )
                     )
                 }
@@ -150,31 +160,29 @@ fun TodayScreen(
         }
 
         // 8 大醫療科別篩選列
-        if (briefing != null && briefing.departments.isNotEmpty()) {
-            item {
-                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    item {
-                        FilterChip(
-                            selected = selectedDeptId == 0,
-                            onClick = { selectedDeptId = 0 },
-                            label = { Text("全部科別", fontSize = 14.sp) },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = JarvisCyanDim,
-                                selectedLabelColor = JarvisCyan
-                            )
+        item {
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                item {
+                    FilterChip(
+                        selected = selectedDeptFilterId == 0,
+                        onClick = { selectedDeptFilterId = 0 },
+                        label = { Text("全部科別", fontSize = 14.sp) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = palette.primaryDim,
+                            selectedLabelColor = palette.primary
                         )
-                    }
-                    items(briefing.departments) { dept ->
-                        FilterChip(
-                            selected = selectedDeptId == dept.id,
-                            onClick = { selectedDeptId = dept.id },
-                            label = { Text("${dept.id} ${dept.name}", fontSize = 14.sp) },
-                            colors = FilterChipDefaults.filterChipColors(
-                                selectedContainerColor = JarvisCyanDim,
-                                selectedLabelColor = JarvisCyan
-                            )
+                    )
+                }
+                items(departments) { dept ->
+                    FilterChip(
+                        selected = selectedDeptFilterId == dept.id,
+                        onClick = { selectedDeptFilterId = dept.id },
+                        label = { Text("${dept.id} ${dept.name}", fontSize = 14.sp) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = palette.primaryDim,
+                            selectedLabelColor = palette.primary
                         )
-                    }
+                    )
                 }
             }
         }
@@ -187,20 +195,20 @@ fun TodayScreen(
                         .padding(vertical = 48.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    CircularProgressIndicator(color = JarvisCyan)
+                    CircularProgressIndicator(color = palette.primary)
                 }
             }
         } else if (filteredArticles.isEmpty()) {
             item {
                 Card(
-                    colors = CardDefaults.cardColors(containerColor = JarvisCard),
-                    border = BorderStroke(1.dp, JarvisBorder),
+                    colors = CardDefaults.cardColors(containerColor = palette.card),
+                    border = BorderStroke(1.dp, palette.border),
                     shape = RoundedCornerShape(16.dp),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
-                        text = "目前篩選條件下沒有符合的新聞，請放寬星等或科別，或按「更新資料」。",
-                        color = JarvisTextMuted,
+                        text = "目前篩選條件下沒有符合的新聞，請放寬星等或科別，或按「更新」。",
+                        color = palette.textMuted,
                         fontSize = 16.sp,
                         modifier = Modifier.padding(20.dp)
                     )
@@ -208,14 +216,21 @@ fun TodayScreen(
             }
         } else {
             items(filteredArticles, key = { it.link }) { article ->
+                val savedItem = savedTopicMap[article.link]
                 NewsArticleCard(
                     article = article,
-                    isFavorite = favoriteLinks.contains(article.link),
-                    isReported = reportedLinks.contains(article.link),
+                    departments = departments,
+                    isSaved = savedItem != null,
+                    currentDeptId = savedItem?.deptId ?: article.suggestedDepartmentId,
                     onOpenUrl = { onOpenUrl(article.link) },
-                    onSpeak = { onSpeakArticle(article) },
-                    onToggleFavorite = { onToggleFavorite(article) },
-                    onToggleReported = { onToggleReported(article) }
+                    onToggleSave = { deptId, deptName ->
+                        onToggleTopicBank(article, deptId, deptName)
+                    },
+                    onChangeDepartment = { deptId, deptName ->
+                        if (savedItem != null) {
+                            onUpdateTopicDepartment(article.link, deptId, deptName)
+                        }
+                    }
                 )
             }
         }
@@ -225,18 +240,22 @@ fun TodayScreen(
 }
 
 @Composable
-private fun JarvisHeaderCard(
+private fun BriefingHeaderCard(
     briefing: DailyBriefing?,
     isLoading: Boolean,
     playbackState: PlaybackUiState,
+    isLightTheme: Boolean,
+    onToggleTheme: () -> Unit,
     onRefresh: () -> Unit,
     onPlayMorning: () -> Unit,
     onTogglePause: () -> Unit,
     onStopPlayback: () -> Unit
 ) {
+    val palette = LocalAppPalette.current
+
     Card(
-        colors = CardDefaults.cardColors(containerColor = JarvisCard),
-        border = BorderStroke(1.dp, JarvisCyan.copy(alpha = 0.45f)),
+        colors = CardDefaults.cardColors(containerColor = palette.card),
+        border = BorderStroke(1.dp, palette.primary.copy(alpha = 0.45f)),
         shape = RoundedCornerShape(18.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -255,33 +274,42 @@ private fun JarvisHeaderCard(
                         contentDescription = "健人晨報 LOGO",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .size(44.dp)
+                            .size(48.dp)
                             .clip(RoundedCornerShape(10.dp))
                     )
-                    Spacer(Modifier.width(10.dp))
+                    Spacer(Modifier.width(12.dp))
                     Text(
-                        text = "J.A.R.V.I.S. // 健人晨報",
-                        color = JarvisCyan,
-                        fontSize = 15.sp,
-                        fontWeight = FontWeight.Bold
+                        text = "健人晨報",
+                        color = palette.text,
+                        fontSize = 23.sp,
+                        fontWeight = FontWeight.ExtraBold
                     )
                 }
-                OutlinedButton(
-                    onClick = onRefresh,
-                    enabled = !isLoading,
-                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
-                ) {
-                    Text(if (isLoading) "更新中…" else "🔄 更新資料", fontSize = 14.sp)
+
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    OutlinedButton(
+                        onClick = onToggleTheme,
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Text(if (isLightTheme) "🌙 深色" else "☀️ 明亮", fontSize = 13.sp)
+                    }
+                    OutlinedButton(
+                        onClick = onRefresh,
+                        enabled = !isLoading,
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                    ) {
+                        Text(if (isLoading) "更新中…" else "🔄 更新", fontSize = 13.sp)
+                    }
                 }
             }
 
-            Spacer(Modifier.height(6.dp))
+            Spacer(Modifier.height(10.dp))
             if (briefing != null) {
                 val fallbackTag = if (briefing.isCachedFallback) "（離線快取）" else ""
                 Text(
                     text = "${briefing.date} ${briefing.weekday}$fallbackTag",
-                    color = JarvisText,
-                    fontSize = 22.sp,
+                    color = palette.text,
+                    fontSize = 20.sp,
                     fontWeight = FontWeight.Bold
                 )
                 val infoLine = buildString {
@@ -289,19 +317,19 @@ private fun JarvisHeaderCard(
                     append("共 ${briefing.totalCount} 則")
                     if (briefing.updatedDisplay.isNotBlank()) append("  ·  更新 ${briefing.updatedDisplay}")
                 }
-                Text(text = infoLine, color = JarvisTextMuted, fontSize = 15.sp)
+                Text(text = infoLine, color = palette.textMuted, fontSize = 15.sp)
                 if (briefing.weatherSummary.isNotBlank()) {
                     Text(
                         text = "天氣：${briefing.weatherSummary}",
-                        color = JarvisTextMuted,
+                        color = palette.textMuted,
                         fontSize = 15.sp
                     )
                 }
             } else {
                 Text(
                     text = "尚未載入晨報資料",
-                    color = JarvisText,
-                    fontSize = 20.sp,
+                    color = palette.text,
+                    fontSize = 19.sp,
                     fontWeight = FontWeight.Bold
                 )
             }
@@ -311,14 +339,13 @@ private fun JarvisHeaderCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .height(1.dp)
-                    .background(JarvisBorder)
+                    .background(palette.border)
             )
             Spacer(Modifier.height(12.dp))
 
-            // 播報控制區
             Text(
                 text = "狀態：${playbackState.statusNote}",
-                color = if (playbackState.isPlaying) JarvisCyan else JarvisTextMuted,
+                color = if (playbackState.isPlaying) palette.primary else palette.textMuted,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.SemiBold
             )
@@ -331,15 +358,15 @@ private fun JarvisHeaderCard(
                 if (!playbackState.isPlaying) {
                     Button(
                         onClick = onPlayMorning,
-                        colors = ButtonDefaults.buttonColors(containerColor = JarvisCyan),
+                        colors = ButtonDefaults.buttonColors(containerColor = palette.primary),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(48.dp)
+                            .height(50.dp)
                     ) {
                         Text(
                             text = "▶ 播放今日語音晨報",
-                            color = JarvisBg,
+                            color = palette.onPrimary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -347,15 +374,15 @@ private fun JarvisHeaderCard(
                 } else {
                     Button(
                         onClick = onTogglePause,
-                        colors = ButtonDefaults.buttonColors(containerColor = JarvisCyanDim),
+                        colors = ButtonDefaults.buttonColors(containerColor = palette.primaryDim),
                         shape = RoundedCornerShape(12.dp),
                         modifier = Modifier
                             .weight(1f)
-                            .height(48.dp)
+                            .height(50.dp)
                     ) {
                         Text(
                             text = if (playbackState.isPaused) "▶ 繼續" else "⏸ 暫停",
-                            color = JarvisCyan,
+                            color = palette.primary,
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -363,9 +390,9 @@ private fun JarvisHeaderCard(
                     OutlinedButton(
                         onClick = onStopPlayback,
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.height(48.dp)
+                        modifier = Modifier.height(50.dp)
                     ) {
-                        Text("⏹ 停止", color = JarvisText, fontSize = 15.sp)
+                        Text("⏹ 停止", color = palette.text, fontSize = 15.sp)
                     }
                 }
             }
@@ -373,29 +400,40 @@ private fun JarvisHeaderCard(
     }
 }
 
+/**
+ * 新聞卡片：
+ * 底部配備大型「☐ 收入題庫／☑ 已收入題庫」按鈕 ＋「8 大科別分類選單」
+ */
 @Composable
 fun NewsArticleCard(
     article: NewsArticle,
-    isFavorite: Boolean,
-    isReported: Boolean,
+    departments: List<DepartmentItem>,
+    isSaved: Boolean,
+    currentDeptId: Int,
     onOpenUrl: () -> Unit,
-    onSpeak: () -> Unit,
-    onToggleFavorite: () -> Unit,
-    onToggleReported: () -> Unit
+    onToggleSave: (deptId: Int, deptName: String) -> Unit,
+    onChangeDepartment: (deptId: Int, deptName: String) -> Unit
 ) {
+    val palette = LocalAppPalette.current
+    var selectedDeptId by remember(article.link, currentDeptId) { mutableIntStateOf(currentDeptId) }
+    var menuExpanded by remember { mutableStateOf(false) }
+
+    val selectedDept = remember(selectedDeptId, departments) {
+        departments.find { it.id == selectedDeptId } ?: departments.first()
+    }
+
     Card(
         colors = CardDefaults.cardColors(
-            containerColor = if (isReported) JarvisCardReported else JarvisCard
+            containerColor = if (isSaved) palette.cardSaved else palette.card
         ),
         border = BorderStroke(
-            width = 1.dp,
-            color = if (isFavorite) JarvisAmber.copy(alpha = 0.7f) else JarvisBorder
+            width = if (isSaved) 1.5.dp else 1.dp,
+            color = if (isSaved) palette.borderSaved else palette.border
         ),
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
-            // 頂部：星等 ＋ 排名 ＋ 科別
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -405,25 +443,25 @@ fun NewsArticleCard(
                     "☆".repeat((5 - article.stars).coerceIn(0, 5))
                 Text(
                     text = "$starsStr  ${article.stars}星",
-                    color = JarvisAmber,
+                    color = palette.amber,
                     fontSize = 16.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = "#${article.rank} · ${article.suggestedDepartmentId}.${article.suggestedDepartmentName}",
-                    color = JarvisCyan,
-                    fontSize = 13.sp,
+                    text = "#${article.rank}",
+                    color = palette.textMuted,
+                    fontSize = 14.sp,
                     fontWeight = FontWeight.SemiBold
                 )
             }
 
-            if (article.isFollowup || article.academicCapped || isReported) {
+            if (article.isFollowup || article.academicCapped) {
                 Spacer(Modifier.height(6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     if (article.isFollowup) {
                         Text(
                             text = "🔄 後續最新進展",
-                            color = JarvisOrange,
+                            color = palette.orange,
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Bold
                         )
@@ -431,16 +469,8 @@ fun NewsArticleCard(
                     if (article.academicCapped) {
                         Text(
                             text = "學術封頂3星",
-                            color = JarvisTextMuted,
+                            color = palette.textMuted,
                             fontSize = 13.sp
-                        )
-                    }
-                    if (isReported) {
-                        Text(
-                            text = "✅ 已報導",
-                            color = JarvisGreen,
-                            fontSize = 13.sp,
-                            fontWeight = FontWeight.Bold
                         )
                     }
                 }
@@ -448,10 +478,9 @@ fun NewsArticleCard(
 
             Spacer(Modifier.height(8.dp))
 
-            // 標題（點擊用瀏覽器開啟原文）
             Text(
                 text = article.titleZh,
-                color = if (isReported) JarvisTextMuted else JarvisText,
+                color = palette.text,
                 fontSize = 20.sp,
                 fontWeight = FontWeight.Bold,
                 lineHeight = 28.sp,
@@ -460,12 +489,11 @@ fun NewsArticleCard(
                     .clickable(onClick = onOpenUrl)
             )
 
-            // 英文新聞中英並陳
             if (article.lang == "en" && article.titleOriginal.isNotBlank() && article.titleOriginal != article.titleZh) {
                 Spacer(Modifier.height(4.dp))
                 Text(
                     text = article.titleOriginal,
-                    color = Color(0xFF93C5FD),
+                    color = palette.enSubtitle,
                     fontSize = 15.sp,
                     lineHeight = 21.sp,
                     modifier = Modifier
@@ -478,62 +506,110 @@ fun NewsArticleCard(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     text = article.summary,
-                    color = JarvisTextMuted,
+                    color = palette.textMuted,
                     fontSize = 16.sp,
                     lineHeight = 23.sp
                 )
             }
 
             Spacer(Modifier.height(10.dp))
-            Text(
-                text = "${article.source}  ·  ${article.publishedDisplay}",
-                color = JarvisTextMuted,
-                fontSize = 14.sp
-            )
-
-            Spacer(Modifier.height(12.dp))
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.SpaceBetween
             ) {
-                OutlinedButton(
-                    onClick = onSpeak,
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                Text(
+                    text = article.source,
+                    color = palette.text,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
-                ) {
-                    Text("🔊 朗讀這則", fontSize = 14.sp, color = JarvisCyan)
-                }
+                )
+                Spacer(Modifier.width(8.dp))
+                Text(
+                    text = article.publishedDisplay,
+                    color = palette.textMuted,
+                    fontSize = 14.sp
+                )
+            }
 
-                OutlinedButton(
-                    onClick = onToggleFavorite,
-                    border = BorderStroke(
-                        1.dp,
-                        if (isFavorite) JarvisAmber else JarvisBorder
+            Spacer(Modifier.height(12.dp))
+
+            // 兩顆大按鈕並排：左側「收入題庫 / 已收入題庫」、右側「科別分類下拉選單」
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Button(
+                    onClick = { onToggleSave(selectedDept.id, selectedDept.name) },
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = if (isSaved) palette.greenButtonBg else palette.surfaceSoft,
+                        contentColor = if (isSaved) Color.White else palette.text
                     ),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
-                    modifier = Modifier.weight(1f)
+                    border = if (isSaved) null else BorderStroke(1.dp, palette.border),
+                    shape = RoundedCornerShape(12.dp),
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(50.dp)
                 ) {
                     Text(
-                        text = if (isFavorite) "⭐ 已收藏" else "☆ 收藏",
-                        fontSize = 14.sp,
-                        color = if (isFavorite) JarvisAmber else JarvisText
+                        text = if (isSaved) "☑ 已收入題庫" else "☐ 收入題庫",
+                        fontSize = 16.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1
                     )
                 }
 
-                OutlinedButton(
-                    onClick = onToggleReported,
-                    border = BorderStroke(
-                        1.dp,
-                        if (isReported) JarvisGreen else JarvisBorder
-                    ),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text(
-                        text = if (isReported) "✅ 已報導" else "標記已報導",
-                        fontSize = 14.sp,
-                        color = if (isReported) JarvisGreen else JarvisText
-                    )
+                Box(modifier = Modifier.weight(1.1f)) {
+                    OutlinedButton(
+                        onClick = { menuExpanded = true },
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, palette.border),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(50.dp)
+                    ) {
+                        Text(
+                            text = "${selectedDept.id} ${selectedDept.name}",
+                            color = palette.text,
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                        Icon(
+                            imageVector = Icons.Filled.ArrowDropDown,
+                            contentDescription = "選擇科別",
+                            tint = palette.textMuted
+                        )
+                    }
+
+                    DropdownMenu(
+                        expanded = menuExpanded,
+                        onDismissRequest = { menuExpanded = false }
+                    ) {
+                        departments.forEach { dept ->
+                            DropdownMenuItem(
+                                text = {
+                                    Text(
+                                        text = "${dept.id} ${dept.name}",
+                                        fontSize = 16.sp,
+                                        fontWeight = if (dept.id == selectedDept.id) FontWeight.Bold else FontWeight.Normal
+                                    )
+                                },
+                                onClick = {
+                                    selectedDeptId = dept.id
+                                    menuExpanded = false
+                                    onChangeDepartment(dept.id, dept.name)
+                                }
+                            )
+                        }
+                    }
                 }
             }
         }

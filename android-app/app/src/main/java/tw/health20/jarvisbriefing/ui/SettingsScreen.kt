@@ -2,7 +2,9 @@ package tw.health20.jarvisbriefing.ui
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -11,9 +13,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -23,6 +29,7 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -32,28 +39,27 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import tw.health20.jarvisbriefing.alarm.AlarmScheduler
 import tw.health20.jarvisbriefing.data.PrefsStore
-import tw.health20.jarvisbriefing.ui.theme.JarvisBg
-import tw.health20.jarvisbriefing.ui.theme.JarvisBorder
-import tw.health20.jarvisbriefing.ui.theme.JarvisCard
-import tw.health20.jarvisbriefing.ui.theme.JarvisCyan
-import tw.health20.jarvisbriefing.ui.theme.JarvisCyanDim
-import tw.health20.jarvisbriefing.ui.theme.JarvisGreen
-import tw.health20.jarvisbriefing.ui.theme.JarvisText
-import tw.health20.jarvisbriefing.ui.theme.JarvisTextMuted
+import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 import kotlin.math.roundToInt
 
 /**
  * 設定頁：
- * 調整每日播報時間（含提前 5 分鐘預載）、TTS 播報則數、語音速度、GitHub Pages 資料網址與實測按鈕。
+ * - 介面配色切換（深色模式 / 白天明亮模式）
+ * - 每日播報時間（含提前 5 分鐘預載）、播報則數、語音速度、資料網址、實測按鈕
+ * - 底部「關於健人晨報」版本說明與版權宣告（參考記帳小飛版型）
  */
 @Composable
 fun SettingsScreen(
+    isLightTheme: Boolean,
+    onSetLightTheme: (Boolean) -> Unit,
     onSaveSettings: (enabled: Boolean, hour: Int, minute: Int, count: Int, speed: Float, url: String) -> Unit,
     onTestPlayNow: () -> Unit,
     onTestAlarm10Sec: () -> Unit,
@@ -61,6 +67,7 @@ fun SettingsScreen(
 ) {
     val context = LocalContext.current
     val prefs = remember { PrefsStore(context) }
+    val palette = LocalAppPalette.current
 
     var alarmEnabled by remember { mutableStateOf(prefs.alarmEnabled) }
     var alarmHour by remember { mutableIntStateOf(prefs.alarmHour) }
@@ -70,25 +77,83 @@ fun SettingsScreen(
     var baseUrl by remember { mutableStateOf(prefs.baseUrl) }
     var feedbackMsg by remember { mutableStateOf<String?>(null) }
 
+    var showReleaseDialog by remember { mutableStateOf(false) }
+    var showCopyrightDialog by remember { mutableStateOf(false) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(JarvisBg)
+            .background(palette.bg)
             .verticalScroll(rememberScrollState())
             .padding(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         Text(
             text = "晨報系統設定",
-            color = JarvisText,
+            color = palette.text,
             fontSize = 23.sp,
             fontWeight = FontWeight.Bold
         )
 
+        // 0. 介面配色切換（深色模式 vs 白天明亮）
+        Card(
+            colors = CardDefaults.cardColors(containerColor = palette.card),
+            border = BorderStroke(1.dp, palette.border),
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Text(
+                    text = "介面配色模式",
+                    color = palette.text,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    text = "可依早上光線或閱讀習慣隨時切換深色與白天明亮模式",
+                    color = palette.textMuted,
+                    fontSize = 14.sp
+                )
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Button(
+                        onClick = { onSetLightTheme(false) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (!isLightTheme) palette.primary else palette.surfaceSoft,
+                            contentColor = if (!isLightTheme) palette.onPrimary else palette.text
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(46.dp)
+                    ) {
+                        Text("🌙 深色模式", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    }
+                    Button(
+                        onClick = { onSetLightTheme(true) },
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = if (isLightTheme) palette.primary else palette.surfaceSoft,
+                            contentColor = if (isLightTheme) palette.onPrimary else palette.text
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(46.dp)
+                    ) {
+                        Text("☀️ 白天明亮", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
+
         // 1. 每日自動播報鬧鐘時間
         Card(
-            colors = CardDefaults.cardColors(containerColor = JarvisCard),
-            border = BorderStroke(1.dp, JarvisBorder),
+            colors = CardDefaults.cardColors(containerColor = palette.card),
+            border = BorderStroke(1.dp, palette.border),
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -101,13 +166,13 @@ fun SettingsScreen(
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = "每日自動播報鬧鐘",
-                            color = JarvisText,
+                            color = palette.text,
                             fontSize = 18.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
                             text = "準點響起前 5 分鐘會先預載雲端新聞與 MP3",
-                            color = JarvisTextMuted,
+                            color = palette.textMuted,
                             fontSize = 14.sp
                         )
                     }
@@ -120,7 +185,7 @@ fun SettingsScreen(
                 Spacer(Modifier.height(12.dp))
                 Text(
                     text = String.format("播報時間：%02d:%02d", alarmHour, alarmMinute),
-                    color = JarvisCyan,
+                    color = palette.primary,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -152,21 +217,21 @@ fun SettingsScreen(
 
         // 2. 播報則數與語音速度
         Card(
-            colors = CardDefaults.cardColors(containerColor = JarvisCard),
-            border = BorderStroke(1.dp, JarvisBorder),
+            colors = CardDefaults.cardColors(containerColor = palette.card),
+            border = BorderStroke(1.dp, palette.border),
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
                     text = "備援 TTS 播報則數：$briefingCount 則",
-                    color = JarvisText,
+                    color = palette.text,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "當離線或改用手機內建中文語音朗讀時要念幾則標題",
-                    color = JarvisTextMuted,
+                    color = palette.textMuted,
                     fontSize = 14.sp
                 )
                 Spacer(Modifier.height(8.dp))
@@ -179,13 +244,13 @@ fun SettingsScreen(
                             onClick = { briefingCount = countOption },
                             border = BorderStroke(
                                 1.dp,
-                                if (briefingCount == countOption) JarvisCyan else JarvisBorder
+                                if (briefingCount == countOption) palette.primary else palette.border
                             ),
                             modifier = Modifier.weight(1f)
                         ) {
                             Text(
                                 text = "$countOption 則",
-                                color = if (briefingCount == countOption) JarvisCyan else JarvisText
+                                color = if (briefingCount == countOption) palette.primary else palette.text
                             )
                         }
                     }
@@ -195,7 +260,7 @@ fun SettingsScreen(
                 val speedDisplay = String.format("%.2fx", speechSpeed)
                 Text(
                     text = "語音播放速度：$speedDisplay",
-                    color = JarvisText,
+                    color = palette.text,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -211,15 +276,15 @@ fun SettingsScreen(
 
         // 3. GitHub Pages 雲端資料網址
         Card(
-            colors = CardDefaults.cardColors(containerColor = JarvisCard),
-            border = BorderStroke(1.dp, JarvisBorder),
+            colors = CardDefaults.cardColors(containerColor = palette.card),
+            border = BorderStroke(1.dp, palette.border),
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
                     text = "雲端資料網址（GitHub Pages）",
-                    color = JarvisText,
+                    color = palette.text,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -251,7 +316,7 @@ fun SettingsScreen(
                     "已儲存設定（每日自動鬧鐘目前已關閉）"
                 }
             },
-            colors = ButtonDefaults.buttonColors(containerColor = JarvisCyan),
+            colors = ButtonDefaults.buttonColors(containerColor = palette.primary),
             shape = RoundedCornerShape(14.dp),
             modifier = Modifier
                 .fillMaxWidth()
@@ -259,7 +324,7 @@ fun SettingsScreen(
         ) {
             Text(
                 text = "💾 儲存設定並更新鬧鐘排程",
-                color = JarvisBg,
+                color = palette.onPrimary,
                 fontSize = 17.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -268,7 +333,7 @@ fun SettingsScreen(
         if (feedbackMsg != null) {
             Text(
                 text = feedbackMsg!!,
-                color = JarvisGreen,
+                color = palette.green,
                 fontSize = 15.sp,
                 fontWeight = FontWeight.SemiBold
             )
@@ -276,8 +341,8 @@ fun SettingsScreen(
 
         // 4. 測試與權限檢查區
         Card(
-            colors = CardDefaults.cardColors(containerColor = JarvisCard),
-            border = BorderStroke(1.dp, JarvisBorder),
+            colors = CardDefaults.cardColors(containerColor = palette.card),
+            border = BorderStroke(1.dp, palette.border),
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -287,16 +352,16 @@ fun SettingsScreen(
             ) {
                 Text(
                     text = "測試與權限診斷",
-                    color = JarvisText,
+                    color = palette.text,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Button(
                     onClick = onTestPlayNow,
-                    colors = ButtonDefaults.buttonColors(containerColor = JarvisCyanDim),
+                    colors = ButtonDefaults.buttonColors(containerColor = palette.primaryDim),
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("🎧 立即測試播放晨報（MP3 / TTS）", color = JarvisCyan, fontSize = 15.sp)
+                    Text("🎧 立即測試播放晨報（含進場音樂）", color = palette.primary, fontSize = 15.sp)
                 }
                 OutlinedButton(
                     onClick = {
@@ -318,6 +383,213 @@ fun SettingsScreen(
                 }
             }
         }
+
+        // 5. 關於健人晨報（參考「記帳小飛」範本設計）
+        AboutSectionCard(
+            onOpenReleaseNotes = { showReleaseDialog = true },
+            onOpenCopyright = { showCopyrightDialog = true }
+        )
+
         Spacer(Modifier.height(16.dp))
+    }
+
+    if (showReleaseDialog) {
+        AlertDialog(
+            onDismissRequest = { showReleaseDialog = false },
+            title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
+            text = {
+                Text(
+                    text = "● v1.0.1（目前版本）\n" +
+                        "・App 正式更名為「健人晨報」並換上新版 LOGO\n" +
+                        "・新增「白天明亮／深色模式」雙主題切換\n" +
+                        "・晨報開頭自動播放山手線發車進場音樂\n" +
+                        "・新增「收入題庫／已收入題庫」與 8 大科別分類管理\n" +
+                        "・新增「我的題庫」科別篩選選單\n\n" +
+                        "● v1.0.0-mvp\n" +
+                        "・07:15 精確鬧鐘＋07:10 雲端預載＋昨日快取／TTS 備援",
+                    fontSize = 15.sp,
+                    lineHeight = 22.sp
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showReleaseDialog = false }) {
+                    Text("關閉")
+                }
+            }
+        )
+    }
+
+    if (showCopyrightDialog) {
+        AlertDialog(
+            onDismissRequest = { showCopyrightDialog = false },
+            title = { Text("版權聲明與免責宣告", fontWeight = FontWeight.Bold) },
+            text = {
+                Text(
+                    text = "Copyright © 2026 Phillip Hsu. All rights reserved.\n\n" +
+                        "1. 本應用程式「健人晨報」之介面設計、程式碼與專屬圖文素材，版權均屬 Phillip Hsu 所有，保留一切權利。\n" +
+                        "2. 各新聞來源之報導內容、照片與著作權皆歸原新聞媒體所有；本程式僅彙整公開 RSS 標題、簡短摘要與原文連結，點擊標題將導向原媒體網站閱讀。\n" +
+                        "3. 您的「我的題庫」收錄清單與個人設定僅儲存於使用者本機裝置，不收集或上傳個人隱私資料。",
+                    fontSize = 15.sp,
+                    lineHeight = 22.sp
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = { showCopyrightDialog = false }) {
+                    Text("了解")
+                }
+            }
+        )
+    }
+}
+
+@Composable
+private fun AboutSectionCard(
+    onOpenReleaseNotes: () -> Unit,
+    onOpenCopyright: () -> Unit
+) {
+    val palette = LocalAppPalette.current
+    val badgeGreen = Color(0xFF16A34A)
+
+    Card(
+        colors = CardDefaults.cardColors(containerColor = palette.card),
+        border = BorderStroke(1.dp, palette.border),
+        shape = RoundedCornerShape(18.dp),
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(modifier = Modifier.padding(18.dp)) {
+            Text(
+                text = "關於健人晨報",
+                color = palette.text,
+                fontSize = 19.sp,
+                fontWeight = FontWeight.Bold
+            )
+
+            Spacer(Modifier.height(14.dp))
+
+            // 列 1：Release 版本說明
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onOpenReleaseNotes)
+                    .padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(badgeGreen)
+                ) {
+                    Text(
+                        text = "!",
+                        color = Color.White,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "Release 版本說明（v1.0.1）",
+                        color = palette.text,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "查看各版本更新項目與功能歷程\n（Android arm64 / Debug 版）",
+                        color = palette.textMuted,
+                        fontSize = 14.sp,
+                        lineHeight = 20.sp
+                    )
+                }
+                Text(
+                    text = "›",
+                    color = palette.textMuted,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            Spacer(Modifier.height(6.dp))
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.dp)
+                    .background(palette.border)
+            )
+            Spacer(Modifier.height(6.dp))
+
+            // 列 2：版權聲明與免責宣告
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable(onClick = onOpenCopyright)
+                    .padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    contentAlignment = Alignment.Center,
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(palette.card)
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier
+                            .size(30.dp)
+                            .clip(CircleShape)
+                            .background(badgeGreen.copy(alpha = 0.14f))
+                    ) {
+                        Text(
+                            text = "©",
+                            color = badgeGreen,
+                            fontSize = 19.sp,
+                            fontWeight = FontWeight.ExtraBold
+                        )
+                    }
+                }
+                Spacer(Modifier.width(14.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = "版權聲明與免責宣告",
+                        color = palette.text,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Text(
+                        text = "Copyright © 2026 Phillip Hsu. All rights reserved.",
+                        color = palette.textMuted,
+                        fontSize = 14.sp,
+                        lineHeight = 20.sp
+                    )
+                }
+                Text(
+                    text = "›",
+                    color = palette.textMuted,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+
+            Spacer(Modifier.height(12.dp))
+
+            // 底部圓角註記方塊
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(palette.surfaceSoft)
+                    .padding(14.dp)
+            ) {
+                Text(
+                    text = "本應用程式「健人晨報」之設計、程式碼與圖文內容，版權均屬 Phillip Hsu 所有，保留一切權利。新聞內容版權歸原媒體所有；個人題庫與設定資料僅儲存於使用者本機裝置。",
+                    color = palette.textMuted,
+                    fontSize = 14.sp,
+                    lineHeight = 21.sp
+                )
+            }
+        }
     }
 }

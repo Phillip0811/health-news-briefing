@@ -2,9 +2,15 @@ package tw.health20.jarvisbriefing.data
 
 import android.content.Context
 import android.content.SharedPreferences
+import org.json.JSONArray
+import org.json.JSONObject
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 
 /**
- * 使用者設定與選題狀態儲存中心（使用 Android SharedPreferences）
+ * 使用者設定與「我的題庫」儲存中心（使用 Android SharedPreferences）
  */
 class PrefsStore(context: Context) {
 
@@ -47,34 +53,116 @@ class PrefsStore(context: Context) {
         get() = prefs.getBoolean(KEY_ONBOARDING_DONE, false)
         set(value) = prefs.edit().putBoolean(KEY_ONBOARDING_DONE, value).apply()
 
-    /** 收藏新聞連結集合 */
-    fun getFavoriteLinks(): Set<String> =
-        prefs.getStringSet(KEY_FAVORITES, emptySet())?.toSet() ?: emptySet()
+    /** 介面配色：true = 白天明亮模式；false = 深色模式（預設） */
+    var isLightTheme: Boolean
+        get() = prefs.getBoolean(KEY_LIGHT_THEME, false)
+        set(value) = prefs.edit().putBoolean(KEY_LIGHT_THEME, value).apply()
 
-    fun toggleFavorite(link: String): Set<String> {
-        val updated = getFavoriteLinks().toMutableSet()
-        if (updated.contains(link)) updated.remove(link) else updated.add(link)
-        prefs.edit().putStringSet(KEY_FAVORITES, updated).apply()
-        return updated
+    /** 讀取所有已收入「我的題庫」的新聞清單（依收錄時間由新到舊排序） */
+    fun getSavedTopics(): List<SavedTopicItem> {
+        val raw = prefs.getString(KEY_SAVED_TOPICS_JSON, null) ?: return emptyList()
+        return try {
+            val arr = JSONArray(raw)
+            buildList {
+                for (i in 0 until arr.length()) {
+                    val o = arr.optJSONObject(i) ?: continue
+                    val link = o.optString("link", "")
+                    if (link.isBlank()) continue
+                    add(
+                        SavedTopicItem(
+                            link = link,
+                            titleZh = o.optString("titleZh", ""),
+                            titleOriginal = o.optString("titleOriginal", ""),
+                            summary = o.optString("summary", ""),
+                            source = o.optString("source", ""),
+                            lang = o.optString("lang", "zh"),
+                            publishedDisplay = o.optString("publishedDisplay", ""),
+                            stars = o.optInt("stars", 1),
+                            deptId = o.optInt("deptId", 1),
+                            deptName = o.optString("deptName", "心腦血管神經科"),
+                            savedDate = o.optString("savedDate", ""),
+                            savedAtMs = o.optLong("savedAtMs", 0L)
+                        )
+                    )
+                }
+            }.sortedByDescending { it.savedAtMs }
+        } catch (_: Exception) {
+            emptyList()
+        }
     }
 
-    /** 已報導新聞連結集合 */
-    fun getReportedLinks(): Set<String> =
-        prefs.getStringSet(KEY_REPORTED, emptySet())?.toSet() ?: emptySet()
+    /** 取得以原文網址為 Key 的題庫查詢表 */
+    fun getSavedTopicMap(): Map<String, SavedTopicItem> =
+        getSavedTopics().associateBy { it.link }
 
-    fun toggleReported(link: String): Set<String> {
-        val updated = getReportedLinks().toMutableSet()
-        if (updated.contains(link)) updated.remove(link) else updated.add(link)
-        prefs.edit().putStringSet(KEY_REPORTED, updated).apply()
-        return updated
+    /** 切換收入或移出「我的題庫」 */
+    fun toggleTopicBank(article: NewsArticle, deptId: Int, deptName: String): Map<String, SavedTopicItem> {
+        val current = getSavedTopics().associateBy { it.link }.toMutableMap()
+        if (current.containsKey(article.link)) {
+            current.remove(article.link)
+        } else {
+            val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+                timeZone = TimeZone.getTimeZone("Asia/Taipei")
+            }
+            current[article.link] = SavedTopicItem(
+                link = article.link,
+                titleZh = article.titleZh,
+                titleOriginal = article.titleOriginal,
+                summary = article.summary,
+                source = article.source,
+                lang = article.lang,
+                publishedDisplay = article.publishedDisplay,
+                stars = article.stars,
+                deptId = deptId,
+                deptName = deptName,
+                savedDate = sdf.format(Date()),
+                savedAtMs = System.currentTimeMillis()
+            )
+        }
+        persistSavedTopics(current.values.toList())
+        return current
+    }
+
+    /** 更新題庫內某則新聞的醫療科別分類 */
+    fun updateTopicDepartment(link: String, deptId: Int, deptName: String): Map<String, SavedTopicItem> {
+        val current = getSavedTopics().associateBy { it.link }.toMutableMap()
+        val existing = current[link] ?: return current
+        current[link] = existing.copy(deptId = deptId, deptName = deptName)
+        persistSavedTopics(current.values.toList())
+        return current
+    }
+
+    /** 從「我的題庫」移除單則新聞 */
+    fun removeTopic(link: String): Map<String, SavedTopicItem> {
+        val current = getSavedTopics().associateBy { it.link }.toMutableMap()
+        current.remove(link)
+        persistSavedTopics(current.values.toList())
+        return current
+    }
+
+    private fun persistSavedTopics(items: List<SavedTopicItem>) {
+        val arr = JSONArray()
+        items.sortedByDescending { it.savedAtMs }.forEach { itItem ->
+            val obj = JSONObject().apply {
+                put("link", itItem.link)
+                put("titleZh", itItem.titleZh)
+                put("titleOriginal", itItem.titleOriginal)
+                put("summary", itItem.summary)
+                put("source", itItem.source)
+                put("lang", itItem.lang)
+                put("publishedDisplay", itItem.publishedDisplay)
+                put("stars", itItem.stars)
+                put("deptId", itItem.deptId)
+                put("deptName", itItem.deptName)
+                put("savedDate", itItem.savedDate)
+                put("savedAtMs", itItem.savedAtMs)
+            }
+            arr.put(obj)
+        }
+        prefs.edit().putString(KEY_SAVED_TOPICS_JSON, arr.toString()).apply()
     }
 
     fun formattedAlarmTime(): String = String.format("%02d:%02d", alarmHour, alarmMinute)
-
-    fun formattedPreloadTime(): String {
-        val totalMin = (alarmHour * 60 + alarmMinute - 5 + 1440) % 1440
-        return String.format("%02d:%02d", totalMin / 60, totalMin % 60)
-    }
 
     companion object {
         private const val PREFS_NAME = "jarvis_health_briefing_prefs"
@@ -85,8 +173,8 @@ class PrefsStore(context: Context) {
         private const val KEY_SPEECH_SPEED = "speech_speed"
         private const val KEY_BASE_URL = "base_url"
         private const val KEY_ONBOARDING_DONE = "onboarding_done"
-        private const val KEY_FAVORITES = "favorite_links"
-        private const val KEY_REPORTED = "reported_links"
+        private const val KEY_LIGHT_THEME = "light_theme"
+        private const val KEY_SAVED_TOPICS_JSON = "saved_topics_json"
 
         const val DEFAULT_BASE_URL = "https://phillip0811.github.io/health-news-briefing/"
     }

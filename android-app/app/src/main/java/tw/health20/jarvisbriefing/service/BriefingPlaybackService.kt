@@ -40,9 +40,9 @@ import java.io.File
 import java.util.Locale
 
 /**
- * Jarvis 晨報前景播放服務：
- * 1. 準時播放雲端 briefing.mp3；若今日未產出或無網路，退回昨日快取 MP3 或 Android 內建中文 TTS 念標題。
- * 2. 支援主畫面點選「朗讀這則」單則播報。
+ * 健人晨報前景播放服務：
+ * 1. 晨報開始先播放內建「山手線發車音樂」作為進場提示音。
+ * 2. 接著無縫播放雲端 briefing.mp3；若今日未產出或無網路，退回昨日快取 MP3 或系統中文 TTS 念標題。
  * 3. 在鎖定畫面與通知欄顯示媒體控制通知（暫停／繼續、下一則、貪睡 10 分鐘、停止）。
  */
 class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
@@ -60,6 +60,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     private var ttsQueue: List<String> = emptyList()
     private var ttsIndex = 0
     private var loadJob: Job? = null
+    private var isPlayingIntroMusic = false
 
     override fun onCreate() {
         super.onCreate()
@@ -67,7 +68,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         prefs = PrefsStore(this)
         createNotificationChannel()
 
-        mediaSession = MediaSessionCompat(this, "JarvisBriefingSession").apply {
+        mediaSession = MediaSessionCompat(this, "JianRenBriefingSession").apply {
             isActive = true
         }
         tts = TextToSpeech(this, this)
@@ -76,7 +77,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_PLAY_MORNING -> {
-                startForegroundWithNotification("Jarvis 晨報啟動中…", "正在讀取今日健康新聞簡報")
+                startForegroundWithNotification("健人晨報啟動中…", "準備播放山手線發車進場音樂")
                 playMorningBriefing()
             }
 
@@ -106,16 +107,12 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
             tts?.setOnUtteranceProgressListener(object : UtteranceProgressListener() {
                 override fun onStart(utteranceId: String?) {}
                 override fun onDone(utteranceId: String?) {
-                    serviceScope.launch {
-                        handleTtsUtteranceFinished()
-                    }
+                    serviceScope.launch { handleTtsUtteranceFinished() }
                 }
 
                 @Deprecated("Deprecated in Java")
                 override fun onError(utteranceId: String?) {
-                    serviceScope.launch {
-                        handleTtsUtteranceFinished()
-                    }
+                    serviceScope.launch { handleTtsUtteranceFinished() }
                 }
             })
             pendingTtsAction?.invoke()
@@ -123,15 +120,75 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         }
     }
 
+    /** 播放晨報總入口：先播山手線發車音樂，播完再進入新聞簡報 */
     private fun playMorningBriefing() {
         loadJob?.cancel()
         stopPlayersOnly()
+
+        if (playIntroMusic()) {
+            isPlayingIntroMusic = true
+            _playbackState.value = PlaybackUiState(
+                isPlaying = true,
+                isPaused = false,
+                mode = PlaybackMode.MP3,
+                currentTitle = "山手線發車進場音樂",
+                statusNote = "🎵 播放山手線發車進場音樂…"
+            )
+            updateNotification("健人晨報進場音樂", "山手線發車音樂播放中…")
+        } else {
+            isPlayingIntroMusic = false
+            startMainBriefingContent()
+        }
+    }
+
+    /** 播放內建 R.raw.yamanote_intro，維持原速 1.0f 不變調 */
+    private fun playIntroMusic(): Boolean {
+        return try {
+            val afd = resources.openRawResourceFd(R.raw.yamanote_intro)
+            val mp = MediaPlayer().apply {
+                setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .build()
+                )
+                setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
+                afd.close()
+                prepare()
+                setOnCompletionListener {
+                    serviceScope.launch {
+                        isPlayingIntroMusic = false
+                        startMainBriefingContent()
+                    }
+                }
+                setOnErrorListener { _, _, _ ->
+                    serviceScope.launch {
+                        isPlayingIntroMusic = false
+                        startMainBriefingContent()
+                    }
+                    true
+                }
+                start()
+            }
+            mediaPlayer = mp
+            true
+        } catch (_: Exception) {
+            false
+        }
+    }
+
+    /** 進場音樂結束（或跳過）後，開始播報今日 MP3 或備援 TTS */
+    private fun startMainBriefingContent() {
+        loadJob?.cancel()
+        stopPlayersOnly()
+        isPlayingIntroMusic = false
 
         _playbackState.value = PlaybackUiState(
             isPlaying = true,
             isPaused = false,
             mode = PlaybackMode.MP3,
-            currentTitle = "正在連線或載入晨報音檔…",
+            currentTitle = "正在載入今日晨報語音…",
             statusNote = "準備播報中"
         )
         updateNotification("正在載入每日晨報…", "連線 GitHub Pages 或快取中")
@@ -226,14 +283,12 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                     .replace(Regex("https?://\\S+"), "")
                 add("第 ${idx + 1} 則，來自 ${art.source}：$cleanTitle。")
             }
-            add("以上是今天的健康新聞晨報。")
+            add("以上是今天的健人晨報。")
         }
 
         ttsQueue = queue
         ttsIndex = 0
-        val runBlock = {
-            speakCurrentQueueItem()
-        }
+        val runBlock = { speakCurrentQueueItem() }
         if (ttsReady) {
             runBlock()
         } else {
@@ -244,6 +299,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     private fun speakSingleItem(title: String, summary: String) {
         loadJob?.cancel()
         stopPlayersOnly()
+        isPlayingIntroMusic = false
 
         val text = buildString {
             append(title.replace("ETtoday", "ET today", ignoreCase = true))
@@ -258,7 +314,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         val runBlock = {
             if (ttsReady) {
                 tts?.setSpeechRate(prefs.speechSpeed)
-                tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "jarvis_single")
+                tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "briefing_single")
                 _playbackState.value = PlaybackUiState(
                     isPlaying = true,
                     isPaused = false,
@@ -285,7 +341,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         }
         val text = ttsQueue[ttsIndex]
         tts?.setSpeechRate(prefs.speechSpeed)
-        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "jarvis_q_$ttsIndex")
+        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "briefing_q_$ttsIndex")
 
         val total = ttsQueue.size
         _playbackState.value = PlaybackUiState(
@@ -322,7 +378,8 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 updateNotification("《健人晨報》（已暫停）", state.currentTitle)
             } else {
                 mp.start()
-                _playbackState.value = state.copy(isPaused = false, statusNote = "繼續播報中")
+                val note = if (isPlayingIntroMusic) "🎵 播放山手線發車進場音樂…" else "繼續播報中"
+                _playbackState.value = state.copy(isPaused = false, statusNote = note)
                 updateNotification("《健人晨報》播報中", state.currentTitle)
             }
         } else if (state.mode == PlaybackMode.TTS_QUEUE || state.mode == PlaybackMode.TTS_SINGLE) {
@@ -339,6 +396,11 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
 
     private fun playNextOrSkipForward() {
         val state = _playbackState.value
+        if (isPlayingIntroMusic) {
+            // 若在進場音樂期間按「下一則」，直接跳轉進正式新聞簡報
+            startMainBriefingContent()
+            return
+        }
         if (state.mode == PlaybackMode.MP3) {
             val mp = mediaPlayer ?: return
             val target = (mp.currentPosition + 15_000).coerceAtMost(mp.duration)
@@ -371,6 +433,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
 
     private fun stopAndExit() {
         loadJob?.cancel()
+        isPlayingIntroMusic = false
         stopPlayersOnly()
         _playbackState.value = PlaybackUiState(
             isPlaying = false,

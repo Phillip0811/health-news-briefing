@@ -9,6 +9,20 @@ data class DepartmentItem(
 )
 
 /**
+ * 預設 8 大民眾直覺醫療科別（離線時亦可供下拉選單使用）
+ */
+val DEFAULT_DEPARTMENTS: List<DepartmentItem> = listOf(
+    DepartmentItem(1, "心腦血管神經科"),
+    DepartmentItem(2, "骨科復健科"),
+    DepartmentItem(3, "胸腔感染科"),
+    DepartmentItem(4, "耳鼻喉眼牙"),
+    DepartmentItem(5, "皮膚科"),
+    DepartmentItem(6, "婦產兒科"),
+    DepartmentItem(7, "泌尿腎臟科"),
+    DepartmentItem(8, "精神科")
+)
+
+/**
  * 單則健康新聞資料模型（只含雲端整理好的標題、摘要與原文連結）
  */
 data class NewsArticle(
@@ -31,6 +45,24 @@ data class NewsArticle(
     val otherSources: List<String>,
     val suggestedDepartmentId: Int,
     val suggestedDepartmentName: String
+)
+
+/**
+ * 收進「我的題庫」的新聞項目（含使用者自行指定的醫療科別）
+ */
+data class SavedTopicItem(
+    val link: String,
+    val titleZh: String,
+    val titleOriginal: String,
+    val summary: String,
+    val source: String,
+    val lang: String,
+    val publishedDisplay: String,
+    val stars: Int,
+    val deptId: Int,
+    val deptName: String,
+    val savedDate: String,
+    val savedAtMs: Long
 )
 
 /**

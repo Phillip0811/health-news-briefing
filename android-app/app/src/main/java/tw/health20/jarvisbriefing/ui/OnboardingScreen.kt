@@ -53,14 +53,7 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import tw.health20.jarvisbriefing.R
 import tw.health20.jarvisbriefing.alarm.AlarmScheduler
-import tw.health20.jarvisbriefing.ui.theme.JarvisBg
-import tw.health20.jarvisbriefing.ui.theme.JarvisBorder
-import tw.health20.jarvisbriefing.ui.theme.JarvisCard
-import tw.health20.jarvisbriefing.ui.theme.JarvisCyan
-import tw.health20.jarvisbriefing.ui.theme.JarvisGreen
-import tw.health20.jarvisbriefing.ui.theme.JarvisOrange
-import tw.health20.jarvisbriefing.ui.theme.JarvisText
-import tw.health20.jarvisbriefing.ui.theme.JarvisTextMuted
+import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 
 /**
  * 首次開啟權限與防殺背景引導頁：
@@ -73,13 +66,13 @@ fun OnboardingScreen(
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
+    val palette = LocalAppPalette.current
 
     var notifGranted by remember { mutableStateOf(hasNotificationPermission(context)) }
     var exactAlarmGranted by remember { mutableStateOf(AlarmScheduler.canScheduleExact(context)) }
     var batteryIgnored by remember { mutableStateOf(isBatteryOptimizationIgnored(context)) }
     var showBrandGuides by remember { mutableStateOf(false) }
 
-    // 從系統設定頁返回時自動刷新授權狀態
     DisposableEffect(lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
             if (event == Lifecycle.Event.ON_RESUME) {
@@ -101,7 +94,7 @@ fun OnboardingScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(JarvisBg)
+            .background(palette.bg)
             .verticalScroll(rememberScrollState())
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
@@ -118,14 +111,14 @@ fun OnboardingScreen(
             Spacer(Modifier.width(14.dp))
             Column {
                 Text(
-                    text = "J.A.R.V.I.S. 啟動引導",
-                    color = JarvisCyan,
+                    text = "每日健康新聞語音選題助理",
+                    color = palette.primary,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Text(
                     text = "歡迎使用《健人晨報》",
-                    color = JarvisText,
+                    color = palette.text,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold
                 )
@@ -133,12 +126,11 @@ fun OnboardingScreen(
         }
         Text(
             text = "為了讓每天早上 $alarmTimeDisplay 準時播報語音新聞不被手機省電功能擋住，請依序確認以下 3 項授權：",
-            color = JarvisTextMuted,
+            color = palette.textMuted,
             fontSize = 16.sp,
             lineHeight = 24.sp
         )
 
-        // 1. 通知權限
         PermissionStepCard(
             stepTitle = "1. 允許顯示通知（媒體控制列）",
             description = "播報時會在鎖定畫面顯示「暫停、下一則、貪睡 10 分鐘、停止」按鈕。",
@@ -151,7 +143,6 @@ fun OnboardingScreen(
             }
         )
 
-        // 2. 精確鬧鐘權限
         PermissionStepCard(
             stepTitle = "2. 允許設定「精確鬧鐘」",
             description = "讓每天 $alarmTimeDisplay 準時喚醒手機播放語音簡報（提前 5 分鐘預載資料）。",
@@ -168,7 +159,6 @@ fun OnboardingScreen(
             }
         )
 
-        // 3. 關閉電池最佳化
         PermissionStepCard(
             stepTitle = "3. 關閉電池最佳化（不受限制）",
             description = "避免手機睡眠過深時，把清晨背景預載與語音服務強制關閉。",
@@ -185,10 +175,9 @@ fun OnboardingScreen(
             }
         )
 
-        // 各手機品牌自啟動說明
         Card(
-            colors = CardDefaults.cardColors(containerColor = JarvisCard),
-            border = BorderStroke(1.dp, JarvisBorder),
+            colors = CardDefaults.cardColors(containerColor = palette.card),
+            border = BorderStroke(1.dp, palette.border),
             shape = RoundedCornerShape(16.dp),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -200,7 +189,7 @@ fun OnboardingScreen(
                 ) {
                     Text(
                         text = "4. 各品牌「自啟動／防殺背景」教學",
-                        color = JarvisText,
+                        color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(1f)
@@ -213,7 +202,7 @@ fun OnboardingScreen(
                     Spacer(Modifier.height(10.dp))
                     Text(
                         text = BRAND_GUIDES_TEXT,
-                        color = JarvisTextMuted,
+                        color = palette.textMuted,
                         fontSize = 15.sp,
                         lineHeight = 23.sp
                     )
@@ -225,7 +214,7 @@ fun OnboardingScreen(
 
         Button(
             onClick = onFinish,
-            colors = ButtonDefaults.buttonColors(containerColor = JarvisCyan),
+            colors = ButtonDefaults.buttonColors(containerColor = palette.primary),
             shape = RoundedCornerShape(14.dp),
             modifier = Modifier
                 .fillMaxWidth()
@@ -233,7 +222,7 @@ fun OnboardingScreen(
         ) {
             Text(
                 text = "完成設定，進入今日晨報",
-                color = JarvisBg,
+                color = palette.onPrimary,
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Bold
             )
@@ -250,9 +239,10 @@ private fun PermissionStepCard(
     buttonLabel: String,
     onClick: () -> Unit
 ) {
+    val palette = LocalAppPalette.current
     Card(
-        colors = CardDefaults.cardColors(containerColor = JarvisCard),
-        border = BorderStroke(1.dp, if (granted) JarvisGreen else JarvisBorder),
+        colors = CardDefaults.cardColors(containerColor = palette.card),
+        border = BorderStroke(1.dp, if (granted) palette.green else palette.border),
         shape = RoundedCornerShape(16.dp),
         modifier = Modifier.fillMaxWidth()
     ) {
@@ -264,20 +254,20 @@ private fun PermissionStepCard(
             ) {
                 Text(
                     text = stepTitle,
-                    color = JarvisText,
+                    color = palette.text,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold,
                     modifier = Modifier.weight(1f)
                 )
                 Text(
                     text = if (granted) "已就緒" else "待設定",
-                    color = if (granted) JarvisGreen else JarvisOrange,
+                    color = if (granted) palette.green else palette.orange,
                     fontSize = 14.sp,
                     fontWeight = FontWeight.Bold
                 )
             }
             Spacer(Modifier.height(6.dp))
-            Text(text = description, color = JarvisTextMuted, fontSize = 15.sp)
+            Text(text = description, color = palette.textMuted, fontSize = 15.sp)
             Spacer(Modifier.height(10.dp))
             OutlinedButton(
                 onClick = onClick,
