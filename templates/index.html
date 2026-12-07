@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《健康2.0》每日健康新聞晨報｜{{ date_display }}</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #1a1d27;
+      --card-saved: #16242a;
+      --card-border: #2a2f3d;
+      --card-saved-border: #0ea5e9;
+      --text: #f3f4f6;
+      --text-muted: #a1a8b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --star: #fbbf24;
+      --pill-bg: #262b38;
+      --pill-text: #cbd5e1;
+      --btn-bg: #222634;
+      --btn-active: #0ea5e9;
+      --input-bg: #111520;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", sans-serif;
+      font-size: 18px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 0 auto;
+      padding: 18px 16px 56px;
+    }
+
+    /* 頂部標頭 */
+    .header {
+      background: linear-gradient(145deg, #182032 0%, #141824 100%);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 14px;
+    }
+
+    .brand {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.14);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+      line-height: 1.3;
+      color: #ffffff;
+    }
+
+    .meta-row {
+      font-size: 16px;
+      color: var(--text-muted);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 16px;
+    }
+
+    /* 語音簡報區塊 */
+    .audio-box {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .audio-title {
+      font-size: 17px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: #ffffff;
+    }
+
+    .audio-box audio {
+      width: 100%;
+      height: 44px;
+      border-radius: 8px;
+    }
+
+    /* 主分頁切換列（今日晨報 vs 已選題庫） */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background-color: var(--card);
+      color: var(--text-muted);
+      border: 2px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn.active {
+      background-color: #16293d;
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .badge-count {
+      background-color: var(--accent);
+      color: #09131c;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* 星等篩選按鈕列 */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      background-color: var(--btn-bg);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: var(--btn-active);
+      border-color: var(--btn-active);
+      color: #ffffff;
+    }
+
+    /* 新聞卡片 */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .news-card {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 18px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .news-card.is-saved {
+      background-color: var(--card-saved);
+      border-color: var(--card-saved-border);
+    }
+
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .stars {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--star);
+      letter-spacing: 1px;
+    }
+
+    .stars-label {
+      font-size: 15px;
+      color: #fde68a;
+      margin-left: 6px;
+      letter-spacing: 0;
+    }
+
+    .cap-badge {
+      font-size: 13px;
+      color: #9ca3af;
+      background-color: #252936;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-left: 6px;
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+
+    .rank-badge {
+      font-size: 14px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .pill {
+      font-size: 14px;
+      background-color: var(--pill-bg);
+      color: var(--pill-text);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+
+    .news-title {
+      display: block;
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: #ffffff;
+      text-decoration: none;
+      margin-bottom: 6px;
+      word-break: break-word;
+    }
+
+    .news-title:hover,
+    .news-title:focus {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .news-title-en {
+      display: block;
+      font-size: 16px;
+      line-height: 1.45;
+      color: #93c5fd;
+      text-decoration: none;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .news-title-en:hover {
+      text-decoration: underline;
+    }
+
+    .news-summary {
+      margin: 0 0 12px;
+      font-size: 17px;
+      line-height: 1.55;
+      color: #d1d5db;
+      word-break: break-word;
+    }
+
+    .card-footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      color: var(--text-muted);
+      border-top: 1px solid #262b38;
+      padding-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .source-name {
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    /* 選題打鉤 ＋ 科別選擇操作列 */
+    .pick-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      background-color: #131722;
+      border: 1px solid #2a3142;
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .pick-btn {
+      flex: 1 1 170px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #3a4256;
+      background-color: #202636;
+      color: #f3f4f6;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pick-btn.saved {
+      background-color: #15803d;
+      border-color: #22c55e;
+      color: #ffffff;
+    }
+
+    .dept-select {
+      flex: 1 1 200px;
+      background-color: var(--input-bg);
+      color: #f3f4f6;
+      border: 1px solid #3a4256;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    /* 已選題庫分頁 */
+    .saved-panel {
+      display: none;
+    }
+
+    .saved-controls {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .saved-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .search-input {
+      flex: 1 1 220px;
+      background-color: var(--input-bg);
+      color: var(--text);
+      border: 1px solid #3a4256;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 16px;
+      font-family: inherit;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-btn {
+      background-color: #22293a;
+      color: #f3f4f6;
+      border: 1px solid #3b4459;
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tool-btn.primary {
+      background-color: #0284c7;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .tool-btn:hover {
+      filter: brightness(1.12);
+    }
+
+    .saved-hint {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    .dept-group {
+      margin-bottom: 20px;
+    }
+
+    .dept-heading {
+      font-size: 19px;
+      font-weight: 800;
+      color: var(--accent);
+      background-color: #151c2b;
+      border-left: 5px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 0 0 10px;
+    }
+
+    .saved-card {
+      background-color: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 10px;
+    }
+
+    .saved-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .saved-edit-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+
+    .note-input {
+      flex: 1 1 240px;
+      background-color: var(--input-bg);
+      color: var(--text);
+      border: 1px solid #3a4256;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 15px;
+      font-family: inherit;
+    }
+
+    .remove-btn {
+      background-color: #451a1a;
+      color: #fecaca;
+      border: 1px solid #7f1d1d;
+      border-radius: 10px;
+      padding: 8px 14px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      color: var(--text-muted);
+      padding: 32px 16px;
+      background-color: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #0284c7;
+      color: #ffffff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 16px;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      display: none;
+      z-index: 999;
+    }
+
+    .footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div class="brand">《健康2.0》選題助理 MVP</div>
+      <h1>每日健康新聞晨報</h1>
+      <div class="meta-row">
+        <span>📅 {{ date_display }}（{{ weekday_zh }}）</span>
+        <span>🌿 節氣：{{ solar_term }}</span>
+        {% if weather_summary %}
+        <span>🌤️ {{ weather_summary }}</span>
+        {% endif %}
+        <span>🕒 更新：{{ updated_display }}</span>
+        <span>📰 共 {{ total_count }} 則（24 小時內）</span>
+      </div>
+    </header>
+
+    {% if has_audio %}
+    <section class="audio-box" aria-label="語音晨報">
+      <div class="audio-title">🎧 今日語音簡報（前 {{ audio_top_n }} 則重點新聞）</div>
+      <audio controls preload="none" src="briefing.mp3">
+        您的瀏覽器不支援語音播放，請直接下載 <a href="briefing.mp3">briefing.mp3</a>。
+      </audio>
+    </section>
+    {% endif %}
+
+    <!-- 主分頁切換列 -->
+    <div class="main-tabs">
+      <button class="tab-btn active" id="tabDailyBtn" type="button">
+        📰 今日晨報 <span class="badge-count">{{ total_count }}</span>
+      </button>
+      <button class="tab-btn" id="tabSavedBtn" type="button">
+        📁 已選題庫（8大科別） <span class="badge-count" id="savedCountBadge">0</span>
+      </button>
+    </div>
+
+    <!-- 分頁一：今日晨報列表 -->
+    <section id="dailyPanel">
+      <nav class="filter-bar" aria-label="依星等篩選">
+        <button class="filter-btn active" data-min-stars="1" type="button">全部（{{ total_count }}）</button>
+        <button class="filter-btn" data-min-stars="5" type="button">★★★★★ 5星（{{ star_counts[5] }}）</button>
+        <button class="filter-btn" data-min-stars="4" type="button">4星以上（{{ star_counts[5] + star_counts[4] }}）</button>
+        <button class="filter-btn" data-min-stars="3" type="button">3星以上（{{ star_counts[5] + star_counts[4] + star_counts[3] }}）</button>
+      </nav>
+
+      <section class="news-list" id="newsList">
+        {% for item in articles %}
+        <article
+          class="news-card"
+          data-stars="{{ item.stars }}"
+          data-link="{{ item.link }}"
+          data-title-zh="{{ item.title_zh }}"
+          data-title-orig="{{ item.title_original }}"
+          data-lang="{{ item.lang }}"
+          data-source="{{ item.source }}"
+          data-published="{{ item.published_display }}"
+          data-default-dept="{{ item.suggested_department_id }}"
+        >
+          <div class="card-top">
+            <div class="stars" aria-label="{{ item.stars }} 顆星">
+              {{ "★" * item.stars }}{{ "☆" * (5 - item.stars) }}
+              <span class="stars-label">{{ item.stars }}星（{{ item.score }}分）</span>
+              {% if item.academic_capped %}
+              <span class="cap-badge">學術研究（上限3星）</span>
+              {% endif %}
+            </div>
+            <span class="rank-badge">#{{ item.rank }}</span>
+          </div>
+
+          {% if item.is_followup or item.matched_categories %}
+          <div class="pills">
+            {% if item.is_followup %}
+            <span class="pill" style="background-color:#7c2d12;color:#fed7aa;font-weight:700;">🔄 後續最新進展</span>
+            {% endif %}
+            {% for cat in item.matched_categories %}
+            <span class="pill">{{ cat }}</span>
+            {% endfor %}
+          </div>
+          {% endif %}
+
+          {% if item.is_followup and item.previous_title %}
+          <p class="news-summary" style="color:#fdba74;font-size:15px;margin-bottom:8px;">
+            前情（{{ item.previous_date }}）：{{ item.previous_title }}
+          </p>
+          {% endif %}
+
+          <a class="news-title" href="{{ item.link }}" target="_blank" rel="noopener noreferrer">
+            {{ item.title_zh }}
+          </a>
+
+          {% if item.lang == "en" and item.title_original and item.title_original != item.title_zh %}
+          <a class="news-title-en" href="{{ item.link }}" target="_blank" rel="noopener noreferrer">
+            {{ item.title_original }}
+          </a>
+          {% endif %}
+
+          {% if item.summary %}
+          <p class="news-summary">{{ item.summary }}</p>
+          {% endif %}
+
+          <div class="card-footer">
+            <span class="source-name">
+              {{ item.source }}
+              {% if item.other_sources %}
+              <span style="font-weight:400;color:var(--text-muted);">（另有 {{ item.other_sources | join('、') }} 報導）</span>
+              {% endif %}
+            </span>
+            <span>{{ item.published_display }}</span>
+          </div>
+
+          <div class="pick-bar">
+            <button class="pick-btn" type="button">☐ 留下做節目</button>
+            <select class="dept-select" aria-label="選擇醫療科別">
+              {% for dept in departments %}
+              <option value="{{ dept.id }}" {% if dept.id == item.suggested_department_id %}selected{% endif %}>
+                {{ dept.id }} {{ dept.name }}
+              </option>
+              {% endfor %}
+            </select>
+          </div>
+        </article>
+        {% endfor %}
+      </section>
+
+      <div class="empty-msg" id="dailyEmptyMsg">此星等篩選目前沒有符合的新聞。</div>
+    </section>
+
+    <!-- 分頁二：已選題庫（依 8 大醫療科別分類保存與查詢） -->
+    <section id="savedPanel" class="saved-panel">
+      <div class="saved-controls">
+        <div class="saved-search-row">
+          <select id="savedDeptFilter" class="dept-select" aria-label="依科別篩選題庫">
+            <option value="all">顯示全部有題材的科別</option>
+            {% for dept in departments %}
+            <option value="{{ dept.id }}">{{ dept.id }} {{ dept.name }}</option>
+            {% endfor %}
+          </select>
+          <input id="savedSearchInput" class="search-input" type="search" placeholder="搜尋已存標題、來源或備註…">
+        </div>
+        <div class="action-row">
+          <button class="tool-btn primary" id="exportCsvBtn" type="button">📊 匯出 Excel (CSV)</button>
+          <button class="tool-btn" id="copyListBtn" type="button">📋 複製文字清單</button>
+          <button class="tool-btn" id="exportJsonBtn" type="button">💾 備份 JSON</button>
+          <button class="tool-btn" id="importJsonBtn" type="button">📂 匯入備份</button>
+          <input id="importJsonFile" type="file" accept=".json" style="display:none;">
+        </div>
+        <p class="saved-hint">💡 您打鉤留下的題材與備註會自動儲存在目前裝置的瀏覽器中；建議定期點「匯出 Excel」保存或分享給製作團隊。</p>
+      </div>
+
+      <div id="savedGroupsContainer"></div>
+      <div class="empty-msg" id="savedEmptyMsg">目前還沒有打鉤留下任何新聞。請先回「今日晨報」勾選想保留做節目的題目！</div>
+    </section>
+
+    <footer class="footer">
+      僅彙整各媒體公開標題、簡短摘要與原文連結，點擊標題將以新分頁前往原媒體閱讀全文。<br>
+      JSON 資料介面：<a href="today.json" target="_blank" rel="noopener noreferrer" style="color: var(--accent);">today.json</a>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'health20_saved_topics_v1';
+      const TODAY_DATE = {{ date_display | tojson }};
+      const DEPARTMENTS = {{ departments | tojson }};
+
+      const tabDailyBtn = document.getElementById('tabDailyBtn');
+      const tabSavedBtn = document.getElementById('tabSavedBtn');
+      const dailyPanel = document.getElementById('dailyPanel');
+      const savedPanel = document.getElementById('savedPanel');
+      const savedCountBadge = document.getElementById('savedCountBadge');
+      const dailyEmptyMsg = document.getElementById('dailyEmptyMsg');
+      const savedEmptyMsg = document.getElementById('savedEmptyMsg');
+      const savedGroupsContainer = document.getElementById('savedGroupsContainer');
+      const savedDeptFilter = document.getElementById('savedDeptFilter');
+      const savedSearchInput = document.getElementById('savedSearchInput');
+      const toastEl = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.style.display = 'block';
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.style.display = 'none';
+        }, 2200);
+      }
+
+      function deptNameById(deptId) {
+        const num = Number(deptId);
+        const found = DEPARTMENTS.find(function (d) { return Number(d.id) === num; });
+        return found ? found.name : (DEPARTMENTS[0] ? DEPARTMENTS[0].name : '心腦血管神經科');
+      }
+
+      function normalizeDeptId(deptId) {
+        const num = Number(deptId);
+        const found = DEPARTMENTS.find(function (d) { return Number(d.id) === num; });
+        return found ? Number(found.id) : (DEPARTMENTS[0] ? Number(DEPARTMENTS[0].id) : 1);
+      }
+
+      function loadSavedMap() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          if (!parsed || typeof parsed !== 'object') return {};
+          // 若遇到舊版超過 8 科的編號，自動對應到第 1 科避免遺失
+          Object.keys(parsed).forEach(function (k) {
+            if (parsed[k] && typeof parsed[k] === 'object') {
+              const nid = normalizeDeptId(parsed[k].deptId);
+              parsed[k].deptId = nid;
+              parsed[k].deptName = deptNameById(nid);
+            }
+          });
+          return parsed;
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveSavedMap(map) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
+        updateBadgeCount(map);
+      }
+
+      function updateBadgeCount(map) {
+        const count = Object.keys(map).length;
+        savedCountBadge.textContent = String(count);
+      }
+
+      // 初始化今日晨報的星等篩選按鈕
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.news-card');
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const minStars = Number(btn.getAttribute('data-min-stars')) || 1;
+          filterButtons.forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+
+          let visibleCount = 0;
+          cards.forEach(function (card) {
+            const stars = Number(card.getAttribute('data-stars')) || 1;
+            const show = stars >= minStars;
+            card.style.display = show ? 'block' : 'none';
+            if (show) visibleCount += 1;
+          });
+          dailyEmptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+        });
+      });
+
+      // 同步每張今日新聞卡片的「打鉤」與「科別」狀態
+      function syncDailyCardsUI() {
+        const savedMap = loadSavedMap();
+        updateBadgeCount(savedMap);
+
+        cards.forEach(function (card) {
+          const link = card.getAttribute('data-link');
+          const pickBtn = card.querySelector('.pick-btn');
+          const deptSelect = card.querySelector('.dept-select');
+          const existing = savedMap[link];
+
+          if (existing) {
+            card.classList.add('is-saved');
+            pickBtn.classList.add('saved');
+            pickBtn.textContent = '☑ 已收入選題庫';
+            deptSelect.value = String(existing.deptId || 1);
+          } else {
+            card.classList.remove('is-saved');
+            pickBtn.classList.remove('saved');
+            pickBtn.textContent = '☐ 留下做節目';
+            deptSelect.value = String(card.getAttribute('data-default-dept') || 1);
+          }
+        });
+      }
+
+      // 綁定今日晨報每張卡片的「打鉤」與「科別改選」事件
+      cards.forEach(function (card) {
+        const link = card.getAttribute('data-link');
+        const pickBtn = card.querySelector('.pick-btn');
+        const deptSelect = card.querySelector('.dept-select');
+
+        pickBtn.addEventListener('click', function () {
+          const savedMap = loadSavedMap();
+          if (savedMap[link]) {
+            delete savedMap[link];
+            saveSavedMap(savedMap);
+            syncDailyCardsUI();
+            showToast('已從選題庫移除');
+          } else {
+            const deptId = Number(deptSelect.value) || 1;
+            savedMap[link] = {
+              link: link,
+              titleZh: card.getAttribute('data-title-zh') || '',
+              titleOrig: card.getAttribute('data-title-orig') || '',
+              lang: card.getAttribute('data-lang') || 'zh',
+              source: card.getAttribute('data-source') || '',
+              published: card.getAttribute('data-published') || '',
+              stars: Number(card.getAttribute('data-stars')) || 1,
+              deptId: deptId,
+              deptName: deptNameById(deptId),
+              savedDate: TODAY_DATE,
+              savedAt: new Date().toISOString(),
+              note: ''
+            };
+            saveSavedMap(savedMap);
+            syncDailyCardsUI();
+            showToast('已收入「' + deptId + ' ' + deptNameById(deptId) + '」');
+          }
+        });
+
+        deptSelect.addEventListener('change', function () {
+          const savedMap = loadSavedMap();
+          if (savedMap[link]) {
+            const deptId = Number(deptSelect.value) || 1;
+            savedMap[link].deptId = deptId;
+            savedMap[link].deptName = deptNameById(deptId);
+            saveSavedMap(savedMap);
+            showToast('已更新科別為「' + deptId + ' ' + deptNameById(deptId) + '」');
+          }
+        });
+      });
+
+      // 繪製「已選題庫（依 22 科別分類）」畫面
+      function renderSavedGroups() {
+        const savedMap = loadSavedMap();
+        const items = Object.values(savedMap);
+        const filterDept = savedDeptFilter.value;
+        const query = (savedSearchInput.value || '').trim().toLowerCase();
+
+        savedGroupsContainer.innerHTML = '';
+
+        const filtered = items.filter(function (item) {
+          if (filterDept !== 'all' && String(item.deptId) !== String(filterDept)) {
+            return false;
+          }
+          if (query) {
+            const hay = [item.titleZh, item.titleOrig, item.source, item.note, item.deptName].join(' ').toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          savedEmptyMsg.style.display = 'block';
+          return;
+        }
+        savedEmptyMsg.style.display = 'none';
+
+        // 依科別編號 1 -> 22 順序分組
+        DEPARTMENTS.forEach(function (dept) {
+          const groupItems = filtered
+            .filter(function (it) { return Number(it.deptId) === Number(dept.id); })
+            .sort(function (a, b) {
+              return String(b.savedAt || '').localeCompare(String(a.savedAt || ''));
+            });
+
+          if (groupItems.length === 0) return;
+
+          const groupEl = document.createElement('div');
+          groupEl.className = 'dept-group';
+
+          const heading = document.createElement('h2');
+          heading.className = 'dept-heading';
+          heading.textContent = dept.id + ' ' + dept.name + '（' + groupItems.length + ' 則）';
+          groupEl.appendChild(heading);
+
+          groupItems.forEach(function (item) {
+            const cardEl = document.createElement('div');
+            cardEl.className = 'saved-card';
+
+            const metaEl = document.createElement('div');
+            metaEl.className = 'saved-meta';
+            metaEl.textContent =
+              '★'.repeat(item.stars || 1) + ' ｜ ' +
+              (item.source || '') + ' ｜ 發布 ' + (item.published || '') +
+              ' ｜ 收錄日 ' + (item.savedDate || '');
+            cardEl.appendChild(metaEl);
+
+            const titleLink = document.createElement('a');
+            titleLink.className = 'news-title';
+            titleLink.href = item.link;
+            titleLink.target = '_blank';
+            titleLink.rel = 'noopener noreferrer';
+            titleLink.textContent = item.titleZh || item.titleOrig;
+            cardEl.appendChild(titleLink);
+
+            if (item.lang === 'en' && item.titleOrig && item.titleOrig !== item.titleZh) {
+              const enLink = document.createElement('a');
+              enLink.className = 'news-title-en';
+              enLink.href = item.link;
+              enLink.target = '_blank';
+              enLink.rel = 'noopener noreferrer';
+              enLink.textContent = item.titleOrig;
+              cardEl.appendChild(enLink);
+            }
+
+            const editRow = document.createElement('div');
+            editRow.className = 'saved-edit-row';
+
+            const deptSelect = document.createElement('select');
+            deptSelect.className = 'dept-select';
+            DEPARTMENTS.forEach(function (d) {
+              const opt = document.createElement('option');
+              opt.value = String(d.id);
+              opt.textContent = d.id + ' ' + d.name;
+              if (Number(d.id) === Number(item.deptId)) opt.selected = true;
+              deptSelect.appendChild(opt);
+            });
+            deptSelect.addEventListener('change', function () {
+              const map = loadSavedMap();
+              if (map[item.link]) {
+                const newId = Number(deptSelect.value) || 1;
+                map[item.link].deptId = newId;
+                map[item.link].deptName = deptNameById(newId);
+                saveSavedMap(map);
+                syncDailyCardsUI();
+                renderSavedGroups();
+                showToast('已改分至「' + newId + ' ' + deptNameById(newId) + '」');
+              }
+            });
+
+            const noteInput = document.createElement('input');
+            noteInput.className = 'note-input';
+            noteInput.type = 'text';
+            noteInput.placeholder = '輸入節目企劃備註（自動存檔）…';
+            noteInput.value = item.note || '';
+            noteInput.addEventListener('input', function () {
+              const map = loadSavedMap();
+              if (map[item.link]) {
+                map[item.link].note = noteInput.value;
+                saveSavedMap(map);
+              }
+            });
+
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-btn';
+            removeBtn.type = 'button';
+            removeBtn.textContent = '移除';
+            removeBtn.addEventListener('click', function () {
+              const map = loadSavedMap();
+              delete map[item.link];
+              saveSavedMap(map);
+              syncDailyCardsUI();
+              renderSavedGroups();
+              showToast('已從選題庫移除');
+            });
+
+            editRow.appendChild(deptSelect);
+            editRow.appendChild(noteInput);
+            editRow.appendChild(removeBtn);
+            cardEl.appendChild(editRow);
+            groupEl.appendChild(cardEl);
+          });
+
+          savedGroupsContainer.appendChild(groupEl);
+        });
+      }
+
+      // 分頁切換
+      tabDailyBtn.addEventListener('click', function () {
+        tabDailyBtn.classList.add('active');
+        tabSavedBtn.classList.remove('active');
+        dailyPanel.style.display = 'block';
+        savedPanel.style.display = 'none';
+      });
+
+      tabSavedBtn.addEventListener('click', function () {
+        tabSavedBtn.classList.add('active');
+        tabDailyBtn.classList.remove('active');
+        dailyPanel.style.display = 'none';
+        savedPanel.style.display = 'block';
+        renderSavedGroups();
+      });
+
+      savedDeptFilter.addEventListener('change', renderSavedGroups);
+      savedSearchInput.addEventListener('input', renderSavedGroups);
+
+      // 依科別編號排序並取得已存清單
+      function getSortedSavedItems() {
+        const items = Object.values(loadSavedMap());
+        items.sort(function (a, b) {
+          if (Number(a.deptId) !== Number(b.deptId)) {
+            return Number(a.deptId) - Number(b.deptId);
+          }
+          return String(b.savedAt || '').localeCompare(String(a.savedAt || ''));
+        });
+        return items;
+      }
+
+      function csvEscape(val) {
+        const s = String(val == null ? '' : val).replace(/"/g, '""');
+        return '"' + s + '"';
+      }
+
+      // 匯出 Excel 可直接開啟的 UTF-8 BOM CSV
+      document.getElementById('exportCsvBtn').addEventListener('click', function () {
+        const items = getSortedSavedItems();
+        if (items.length === 0) {
+          showToast('目前沒有已保存的題材可以匯出');
+          return;
+        }
+        const header = ['科別編號', '醫療科別', '星等', '中文標題', '英文原標題', '來源', '發布時間', '收錄日期', '備註', '原文連結'];
+        const rows = [header.map(csvEscape).join(',')];
+        items.forEach(function (it) {
+          rows.push([
+            it.deptId,
+            deptNameById(it.deptId),
+            it.stars + '星',
+            it.titleZh,
+            it.lang === 'en' ? it.titleOrig : '',
+            it.source,
+            it.published,
+            it.savedDate,
+            it.note || '',
+            it.link
+          ].map(csvEscape).join(','));
+        });
+        const blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = '健康2.0_選題庫_' + TODAY_DATE + '.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('已匯出 Excel CSV 檔案');
+      });
+
+      // 複製依科別整理的文字清單
+      document.getElementById('copyListBtn').addEventListener('click', function () {
+        const items = getSortedSavedItems();
+        if (items.length === 0) {
+          showToast('目前沒有已保存的題材可以複製');
+          return;
+        }
+        const lines = ['【《健康2.0》選題庫整理｜' + TODAY_DATE + '】'];
+        DEPARTMENTS.forEach(function (dept) {
+          const group = items.filter(function (it) { return Number(it.deptId) === Number(dept.id); });
+          if (group.length === 0) return;
+          lines.push('\n■ ' + dept.id + ' ' + dept.name + '（' + group.length + ' 則）');
+          group.forEach(function (it, idx) {
+            let line = (idx + 1) + '. ' + it.titleZh + '（' + it.source + '）';
+            if (it.note) line += '【備註：' + it.note + '】';
+            line += '\n   ' + it.link;
+            lines.push(line);
+          });
+        });
+        const text = lines.join('\n');
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () {
+            showToast('已複製全部科別清單到剪貼簿');
+          });
+        } else {
+          window.prompt('請全選複製以下選題清單：', text);
+        }
+      });
+
+      // 備份與匯入 JSON
+      document.getElementById('exportJsonBtn').addEventListener('click', function () {
+        const savedMap = loadSavedMap();
+        if (Object.keys(savedMap).length === 0) {
+          showToast('目前沒有資料可備份');
+          return;
+        }
+        const blob = new Blob([JSON.stringify(savedMap, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'health20_saved_backup_' + TODAY_DATE + '.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('已下載選題庫 JSON 備份');
+      });
+
+      const importFileInput = document.getElementById('importJsonFile');
+      document.getElementById('importJsonBtn').addEventListener('click', function () {
+        importFileInput.click();
+      });
+
+      importFileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function () {
+          try {
+            const incoming = JSON.parse(String(reader.result || '{}'));
+            if (!incoming || typeof incoming !== 'object') throw new Error('格式錯誤');
+            const merged = Object.assign({}, loadSavedMap(), incoming);
+            saveSavedMap(merged);
+            syncDailyCardsUI();
+            renderSavedGroups();
+            showToast('已成功匯入並合併備份資料');
+          } catch (err) {
+            showToast('匯入失敗：檔案格式不正確');
+          }
+          importFileInput.value = '';
+        };
+        reader.readAsText(file, 'utf-8');
+      });
+
+      // 初次載入頁面時同步狀態
+      syncDailyCardsUI();
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+# ==============================================================================
+# 每日健康新聞晨報 — 新聞來源設定檔 (sources.yml)
+# ==============================================================================
+# 【如何自己修改來源？】
+# 1. 暫時不想抓某個來源：把它的 enabled: true 改成 enabled: false 即可。
+# 2. 欄位說明：
+#    - name: 顯示給您看的來源名稱
+#    - url: RSS 或 JSON 訂閱網址
+#    - lang: zh（繁體）、zh-CN（簡體自動轉繁體）、en（英文自動翻譯並中英並陳）
+#    - type: rss（預設）或 sohu_json
+#    - require_health_filter: true（娛樂版專用，只保留含健康／疾病／養生關鍵字的新聞）
+#    - max_items: 單一來源最多保留幾則（避免單一來源洗版並加速處理）
+# ==============================================================================
+
+sources:
+  # === 一、台灣健康與官方新聞（7 個）===
+  - name: ETtoday 健康雲
+    url: https://feeds.feedburner.com/ettoday/health
+    lang: zh
+    type: rss
+    max_items: 25
+    enabled: true
+
+  - name: Yahoo 奇摩健康
+    url: https://tw.news.yahoo.com/rss/health
+    lang: zh
+    type: rss
+    max_items: 30
+    enabled: true
+
+  - name: 中央社生活健康
+    url: https://feeds.feedburner.com/rsscna/lifehealth
+    lang: zh
+    type: rss
+    max_items: 20
+    enabled: true
+
+  - name: 衛福部焦點新聞
+    url: https://www.mohw.gov.tw/rss-16-1.html
+    lang: zh
+    type: rss
+    max_items: 15
+    enabled: true
+
+  - name: 食藥署本署新聞
+    url: https://www.fda.gov.tw/TC/rssNews.ashx
+    lang: zh
+    type: rss
+    max_items: 15
+    enabled: true
+
+  - name: 疾管署新聞稿
+    url: https://www.cdc.gov.tw/RSS/RssXml/Hh094B49-DRwe2RR4eFfrQ?type=1
+    lang: zh
+    type: rss
+    max_items: 15
+    enabled: true
+
+  - name: 台灣健康焦點
+    url: https://news.google.com/rss/headlines/section/topic/HEALTH?hl=zh-TW&gl=TW&ceid=TW:zh-Hant
+    lang: zh
+    type: rss
+    max_items: 25
+    enabled: true
+
+  # === 二、影劇娛樂版名人健康／養生精選（3 個，自動過濾純緋聞八卦）===
+  - name: 影劇名人健康養生
+    url: https://news.google.com/rss/search?q=(%E8%97%9D%E4%BA%BA+OR+%E5%A5%B3%E6%98%9F+OR+%E7%94%B7%E6%98%9F+OR+%E6%AD%8C%E6%89%8B+OR+%E4%B8%BB%E6%8C%81%E4%BA%BA+OR+%E5%90%8D%E5%98%B4)+(%E7%BD%B9%E7%99%8C+OR+%E4%BD%8F%E9%99%A2+OR+%E7%97%85%E9%80%9D+OR+%E7%8C%9D%E9%80%9D+OR+%E6%89%8B%E8%A1%93+OR+%E9%A4%8A%E7%94%9F+OR+%E6%9A%B4%E7%98%A6+OR+%E6%8A%97%E7%99%8C+OR+%E4%B8%AD%E9%A2%A8+OR+%E5%87%8D%E9%BD%A1+OR+%E7%BD%95%E7%97%85)+when:2d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant
+    lang: zh
+    type: rss
+    require_health_filter: true
+    max_items: 20
+    enabled: true
+
+  - name: ETtoday 星光雲（健康精選）
+    url: https://feeds.feedburner.com/ettoday/star
+    lang: zh
+    type: rss
+    require_health_filter: true
+    max_items: 25
+    enabled: true
+
+  - name: Yahoo 奇摩娛樂（健康精選）
+    url: https://tw.news.yahoo.com/rss/entertainment
+    lang: zh
+    type: rss
+    require_health_filter: true
+    max_items: 25
+    enabled: true
+
+  # === 三、中國地區健康來源（4 個：搜狐健康 ＋ 新增 3 個來源）===
+  - name: 搜狐健康
+    url: https://v2.sohu.com/public-api/feed?scene=CATEGORY&sceneId=24&page=1&size=20
+    lang: zh-CN
+    type: sohu_json
+    max_items: 20
+    enabled: true
+
+  - name: 中國健康焦點
+    url: https://news.google.com/rss/headlines/section/topic/HEALTH?hl=zh-CN&gl=CN&ceid=CN:zh-Hans
+    lang: zh-CN
+    type: rss
+    max_items: 25
+    enabled: true
+
+  - name: 生命時報・丁香醫生・39健康
+    url: https://news.google.com/rss/search?q=%E7%94%9F%E5%91%BD%E6%97%B6%E6%8A%A5+OR+%E4%B8%81%E9%A6%99%E5%8C%BB%E7%94%9F+OR+39%E5%81%A5%E5%BA%B7%E7%BD%91+when:2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans
+    lang: zh-CN
+    type: rss
+    max_items: 20
+    enabled: true
+
+  - name: 澎湃健康醫療
+    url: https://news.google.com/rss/search?q=site:thepaper.cn+%E5%81%A5%E5%BA%B7+OR+%E5%8C%BB%E9%99%A2+OR+%E5%8C%BB%E7%94%9F+when:2d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans
+    lang: zh-CN
+    type: rss
+    max_items: 20
+    enabled: true
+
+  # === 四、國際醫學新知（2 個，自動翻譯並中英並陳）===
+  - name: ScienceDaily Health
+    url: https://www.sciencedaily.com/rss/top/health.xml
+    lang: en
+    type: rss
+    max_items: 15
+    enabled: true
+
+  - name: Medical Xpress
+    url: https://medicalxpress.com/rss-feed/
+    lang: en
+    type: rss
+    max_items: 15
+    enabled: true
+
+# ==============================================================================
+# 【備用來源】（想開啟時，把前面的「# 」刪掉即可）
+# ==============================================================================
+#  - name: BBC Health
+#    url: https://feeds.bbci.co.uk/news/health/rss.xml
+#    lang: en
+#    type: rss
+#    max_items: 15
+#    enabled: true

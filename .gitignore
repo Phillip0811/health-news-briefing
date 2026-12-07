@@ -1,0 +1,13 @@
+# Python 編譯快取與虛擬環境
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# 系統暫存檔
+.DS_Store
+Thumbs.db
+
+# 每次抓取都會重新產生的暫存原始資料（history.json 與 translation_cache.json 需保留追蹤）
+data/raw_news.json

@@ -1,0 +1,6 @@
+# 《每日健康新聞晨報》MVP 所需套件（共 5 個輕量套件）
+feedparser>=6.0.11   # 解析各新聞來源的 RSS 訂閱資料
+PyYAML>=6.0.1        # 讀取 sources.yml、keywords.yml 與 departments.yml 設定檔
+Jinja2>=3.1.4        # 套版產生 docs/index.html 網頁
+edge-tts>=6.1.12     # 使用微軟免費台灣中文語音產生 briefing.mp3
+zhconv>=1.4.3        # 離線簡體轉台灣繁體（零網路請求、不會被限流）

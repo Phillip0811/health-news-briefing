@@ -1,0 +1,29 @@
+name: 排程保活（防止 60 天無活動停用）
+
+on:
+  schedule:
+    # 每月 1 號台灣時間早上 09:00（UTC 01:00）定期寫入保活時間戳，
+    # 確保遠早於 GitHub「超過 60 天無 repo 活動自動停用排程」的限制
+    - cron: "0 1 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: 1. 取得最新專案程式碼
+        uses: actions/checkout@v4
+
+      - name: 2. 更新保活時間戳記
+        run: |
+          date -u +"Last keepalive (UTC): %Y-%m-%dT%H:%M:%SZ" > .github/keepalive.txt
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/keepalive.txt
+          git commit -m "chore: 排程保活心跳檢查"
+          git push
