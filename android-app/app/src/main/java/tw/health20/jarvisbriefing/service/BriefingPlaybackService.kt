@@ -148,10 +148,10 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                     isPlaying = true,
                     isPaused = false,
                     mode = PlaybackMode.MP3,
-                    currentTitle = "《健康2.0》每日健康新聞晨報",
+                    currentTitle = "《健人晨報》每日健康新聞",
                     statusNote = note
                 )
-                updateNotification("《健康2.0》每日晨報播報中", note)
+                updateNotification("《健人晨報》播報中", note)
                 return@launch
             }
 
@@ -319,11 +319,11 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
             if (mp.isPlaying) {
                 mp.pause()
                 _playbackState.value = state.copy(isPaused = true, statusNote = "已暫停")
-                updateNotification("《健康2.0》晨報（已暫停）", state.currentTitle)
+                updateNotification("《健人晨報》（已暫停）", state.currentTitle)
             } else {
                 mp.start()
                 _playbackState.value = state.copy(isPaused = false, statusNote = "繼續播報中")
-                updateNotification("《健康2.0》每日晨報播報中", state.currentTitle)
+                updateNotification("《健人晨報》播報中", state.currentTitle)
             }
         } else if (state.mode == PlaybackMode.TTS_QUEUE || state.mode == PlaybackMode.TTS_SINGLE) {
             if (!state.isPaused) {
@@ -453,7 +453,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "Jarvis 晨間健康簡報播放",
+            "健人晨報語音播放",
             NotificationManager.IMPORTANCE_LOW
         ).apply {
             description = "顯示晨報語音播報控制按鈕（暫停、下一則、貪睡、停止）"

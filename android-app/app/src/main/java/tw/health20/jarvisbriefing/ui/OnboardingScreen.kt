@@ -11,6 +11,7 @@ import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -20,6 +21,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -37,7 +40,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -45,6 +51,7 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import tw.health20.jarvisbriefing.R
 import tw.health20.jarvisbriefing.alarm.AlarmScheduler
 import tw.health20.jarvisbriefing.ui.theme.JarvisBg
 import tw.health20.jarvisbriefing.ui.theme.JarvisBorder
@@ -99,18 +106,31 @@ fun OnboardingScreen(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Text(
-            text = "J.A.R.V.I.S. 晨報系統啟動引導",
-            color = JarvisCyan,
-            fontSize = 15.sp,
-            fontWeight = FontWeight.Bold
-        )
-        Text(
-            text = "歡迎使用《健康2.0》晨間簡報",
-            color = JarvisText,
-            fontSize = 25.sp,
-            fontWeight = FontWeight.Bold
-        )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Image(
+                painter = painterResource(id = R.drawable.app_logo),
+                contentDescription = "健人晨報 LOGO",
+                contentScale = ContentScale.Crop,
+                modifier = Modifier
+                    .size(64.dp)
+                    .clip(RoundedCornerShape(14.dp))
+            )
+            Spacer(Modifier.width(14.dp))
+            Column {
+                Text(
+                    text = "J.A.R.V.I.S. 啟動引導",
+                    color = JarvisCyan,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Text(
+                    text = "歡迎使用《健人晨報》",
+                    color = JarvisText,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        }
         Text(
             text = "為了讓每天早上 $alarmTimeDisplay 準時播報語音新聞不被手機省電功能擋住，請依序確認以下 3 項授權：",
             color = JarvisTextMuted,
@@ -287,10 +307,10 @@ fun isBatteryOptimizationIgnored(context: Context): Boolean {
 }
 
 const val BRAND_GUIDES_TEXT = """
-• 三星 (Samsung)：設定 → 應用程式 → 健康晨報 Jarvis → 電池 → 選「不受限制」；另外在「裝置維護 → 電池 → 背景使用限制 → 永不休眠的應用程式」加入本 App。
-• 小米 / 紅米 (MIUI / HyperOS)：設定 → 應用程式管理 → 權限 → 自啟動 → 開啟「健康晨報 Jarvis」；再到「省電策略」設為「無限制」。
-• OPPO / Realme (ColorOS)：設定 → 應用程式 → 應用程式管理 → 健康晨報 Jarvis → 電池使用情況 → 開啟「允許完全背景行為」與「允許自動啟動」。
-• vivo (Funtouch)：設定 → 電池 → 背景耗電管理 → 找到本 App → 設為「允許高耗電」；並在「i管家」開啟自啟動。
-• ASUS (ZenFone)：設定 → 電池 → PowerMaster → 自啟動管理 → 開啟本 App。
-• Google Pixel：設定 → 應用程式 → 健康晨報 Jarvis → 應用程式電池用量 → 選「不受限制」。
+• 三星 (Samsung)：設定 → 應用程式 → 健人晨報 → 電池 → 選「不受限制」；另外在「裝置維護 → 電池 → 背景使用限制 → 永不休眠的應用程式」加入本 App。
+• 小米 / 紅米 (MIUI / HyperOS)：設定 → 應用程式管理 → 權限 → 自啟動 → 開啟「健人晨報」；再到「省電策略」設為「無限制」。
+• OPPO / Realme (ColorOS)：設定 → 應用程式 → 應用程式管理 → 健人晨報 → 電池使用情況 → 開啟「允許完全背景行為」與「允許自動啟動」。
+• vivo (Funtouch)：設定 → 電池 → 背景耗電管理 → 找到「健人晨報」 → 設為「允許高耗電」；並在「i管家」開啟自啟動。
+• ASUS (ZenFone)：設定 → 電池 → PowerMaster → 自啟動管理 → 開啟「健人晨報」。
+• Google Pixel：設定 → 應用程式 → 健人晨報 → 應用程式電池用量 → 選「不受限制」。
 """
