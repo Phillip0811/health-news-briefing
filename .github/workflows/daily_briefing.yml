@@ -32,9 +32,10 @@ jobs:
       - name: 3. 安裝必要套件
         run: pip install -r requirements.txt
 
-      - name: 4. 執行晨報一條龍程式（抓新聞＋評分網頁＋語音 mp3）
+      - name: 4. 執行晨報一條龍程式（抓新聞＋評分網頁＋語音 mp3＋雲端備份）
         env:
           PYTHONUTF8: "1"
+          GDRIVE_WEBHOOK_URL: ${{ secrets.GDRIVE_WEBHOOK_URL }}
         run: python run_all.py
 
       - name: 5. 將最新晨報網頁、語音與歷史紀錄推回 GitHub

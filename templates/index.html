@@ -510,7 +510,7 @@
       <h1>每日健康新聞晨報</h1>
       <div class="meta-row">
         <span>📅 {{ date_display }}（{{ weekday_zh }}）</span>
-        <span>🌿 節氣：{{ solar_term }}</span>
+        <span>🌿 {% if is_solar_term_today %}今日節氣：{{ solar_term }}{% else %}{{ solar_term }}{% endif %}</span>
         {% if weather_summary %}
         <span>🌤️ {{ weather_summary }}</span>
         {% endif %}

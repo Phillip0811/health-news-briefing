@@ -9,6 +9,8 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Build
 import android.os.IBinder
@@ -20,18 +22,22 @@ import android.support.v4.media.session.PlaybackStateCompat
 import androidx.core.app.NotificationCompat
 import androidx.media.app.NotificationCompat.MediaStyle
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import tw.health20.jarvisbriefing.MainActivity
 import tw.health20.jarvisbriefing.R
 import tw.health20.jarvisbriefing.alarm.AlarmScheduler
 import tw.health20.jarvisbriefing.data.BriefingRepository
+import tw.health20.jarvisbriefing.data.GoogleDriveBackup
 import tw.health20.jarvisbriefing.data.NewsArticle
 import tw.health20.jarvisbriefing.data.PlaybackMode
 import tw.health20.jarvisbriefing.data.PlaybackUiState
@@ -41,9 +47,10 @@ import java.util.Locale
 
 /**
  * 健人晨報前景播放服務：
- * 1. 晨報開始先播放內建「山手線發車音樂」作為進場提示音。
- * 2. 接著無縫播放雲端 briefing.mp3；若今日未產出或無網路，退回昨日快取 MP3 或系統中文 TTS 念標題。
- * 3. 在鎖定畫面與通知欄顯示媒體控制通知（暫停／繼續、下一則、貪睡 10 分鐘、停止）。
+ * 1. 播報開始先播放內建「山手線發車音樂」，期間於背景同步預載今日 briefing.mp3，
+ *    音樂結束即在同一組持續 AudioFocus（USAGE_MEDIA）下無縫接續「製作人早安」，徹底消除 Fade-in。
+ * 2. 若今日 MP3 尚未產出或無網路，退回昨日快取 MP3 或系統中文 TTS 念標題。
+ * 3. 播報結束後，若有設定 Google Drive 備份網址，自動執行雲端備份。
  */
 class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
 
@@ -51,6 +58,8 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     private lateinit var repository: BriefingRepository
     private lateinit var prefs: PrefsStore
     private lateinit var mediaSession: MediaSessionCompat
+    private lateinit var audioManager: AudioManager
+    private var audioFocusRequest: AudioFocusRequest? = null
 
     private var mediaPlayer: MediaPlayer? = null
     private var tts: TextToSpeech? = null
@@ -60,12 +69,14 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     private var ttsQueue: List<String> = emptyList()
     private var ttsIndex = 0
     private var loadJob: Job? = null
+    private var preloadedAudioDeferred: Deferred<Pair<File?, Boolean>>? = null
     private var isPlayingIntroMusic = false
 
     override fun onCreate() {
         super.onCreate()
         repository = BriefingRepository(this)
         prefs = PrefsStore(this)
+        audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         createNotificationChannel()
 
         mediaSession = MediaSessionCompat(this, "JianRenBriefingSession").apply {
@@ -91,7 +102,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
             ACTION_TOGGLE_PAUSE -> togglePauseResume()
             ACTION_NEXT -> playNextOrSkipForward()
             ACTION_SNOOZE -> snoozeTenMinutes()
-            ACTION_STOP -> stopAndExit()
+            ACTION_STOP -> stopAndExit(runBackup = false)
         }
         return START_NOT_STICKY
     }
@@ -120,10 +131,40 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         }
     }
 
-    /** 播放晨報總入口：先播山手線發車音樂，播完再進入新聞簡報 */
+    /** 申請並持續持有媒體 AudioFocus，避免切換音檔時重新 Fade-in */
+    private fun ensureContinuousAudioFocus() {
+        if (audioFocusRequest != null) return
+        val attrs = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_MEDIA)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
+            .build()
+        val req = AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN)
+            .setAudioAttributes(attrs)
+            .setAcceptsDelayedFocusGain(true)
+            .setOnAudioFocusChangeListener { }
+            .build()
+        audioManager.requestAudioFocus(req)
+        audioFocusRequest = req
+    }
+
+    private fun releaseAudioFocus() {
+        audioFocusRequest?.let { req ->
+            runCatching { audioManager.abandonAudioFocusRequest(req) }
+        }
+        audioFocusRequest = null
+    }
+
+    /** 播放晨報總入口：先播山手線進場音樂，同時背景預下載 briefing.mp3 */
     private fun playMorningBriefing() {
         loadJob?.cancel()
+        preloadedAudioDeferred?.cancel()
         stopPlayersOnly()
+        ensureContinuousAudioFocus()
+
+        // 在播放山手線發車音樂的同時預先下載好今日 MP3，確保結束後零延遲接軌「製作人早安」
+        preloadedAudioDeferred = serviceScope.async {
+            repository.getAudioFileForTodayOrYesterday()
+        }
 
         if (playIntroMusic()) {
             isPlayingIntroMusic = true
@@ -141,7 +182,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         }
     }
 
-    /** 播放內建 R.raw.yamanote_intro，維持原速 1.0f 不變調 */
+    /** 播放內建 R.raw.yamanote_intro，採用 USAGE_MEDIA 並維持固定滿音量（不 Fade-in） */
     private fun playIntroMusic(): Boolean {
         return try {
             val afd = resources.openRawResourceFd(R.raw.yamanote_intro)
@@ -150,12 +191,13 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 setAudioAttributes(
                     AudioAttributes.Builder()
                         .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
                         .build()
                 )
                 setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
                 afd.close()
                 prepare()
+                setVolume(1.0f, 1.0f)
                 setOnCompletionListener {
                     serviceScope.launch {
                         isPlayingIntroMusic = false
@@ -178,11 +220,12 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         }
     }
 
-    /** 進場音樂結束（或跳過）後，開始播報今日 MP3 或備援 TTS */
+    /** 進場音樂結束（或跳過）後，立即以滿音量接續播放「製作人早安…」新聞簡報 */
     private fun startMainBriefingContent() {
         loadJob?.cancel()
         stopPlayersOnly()
         isPlayingIntroMusic = false
+        ensureContinuousAudioFocus()
 
         _playbackState.value = PlaybackUiState(
             isPlaying = true,
@@ -191,10 +234,11 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
             currentTitle = "正在載入今日晨報語音…",
             statusNote = "準備播報中"
         )
-        updateNotification("正在載入每日晨報…", "連線 GitHub Pages 或快取中")
 
         loadJob = serviceScope.launch {
-            val (mp3File, isYesterdayFallback) = repository.getAudioFileForTodayOrYesterday()
+            val (mp3File, isYesterdayFallback) = preloadedAudioDeferred?.await()
+                ?: repository.getAudioFileForTodayOrYesterday()
+
             if (mp3File != null && playMp3File(mp3File)) {
                 val note = if (isYesterdayFallback) {
                     "今日尚未更新，改播昨日快取 MP3"
@@ -228,11 +272,12 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                     mode = PlaybackMode.IDLE,
                     statusNote = "無法取得網路與快取資料，請檢查連線"
                 )
-                stopAndExit()
+                stopAndExit(runBackup = false)
             }
         }
     }
 
+    /** 播放晨報語音 MP3：採用 USAGE_MEDIA ＋ 滿音量，確保「製作人早安」字正腔圓無 Fade-in */
     private fun playMp3File(file: File): Boolean {
         return try {
             val mp = MediaPlayer().apply {
@@ -240,19 +285,20 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 setAudioAttributes(
                     AudioAttributes.Builder()
                         .setContentType(AudioAttributes.CONTENT_TYPE_SPEECH)
-                        .setUsage(AudioAttributes.USAGE_ALARM)
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
                         .build()
                 )
                 setDataSource(file.absolutePath)
                 prepare()
+                setVolume(1.0f, 1.0f)
                 runCatching {
                     playbackParams = playbackParams.setSpeed(prefs.speechSpeed)
                 }
                 setOnCompletionListener {
-                    serviceScope.launch { stopAndExit() }
+                    serviceScope.launch { stopAndExit(runBackup = true) }
                 }
                 setOnErrorListener { _, _, _ ->
-                    serviceScope.launch { stopAndExit() }
+                    serviceScope.launch { stopAndExit(runBackup = false) }
                     true
                 }
                 start()
@@ -273,7 +319,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         val queue = buildList {
             val opener = buildString {
                 append("製作人早安，現在改以手機內建語音為您播報 $briefingDate 的健康新聞重點。")
-                if (solarTerm.isNotBlank()) append("節氣是$solarTerm。")
+                if (solarTerm.isNotBlank()) append("$solarTerm。")
                 if (weather.isNotBlank()) append("天氣預報$weather。")
             }
             add(opener)
@@ -300,6 +346,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         loadJob?.cancel()
         stopPlayersOnly()
         isPlayingIntroMusic = false
+        ensureContinuousAudioFocus()
 
         val text = buildString {
             append(title.replace("ETtoday", "ET today", ignoreCase = true))
@@ -336,7 +383,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
 
     private fun speakCurrentQueueItem() {
         if (ttsIndex >= ttsQueue.size) {
-            stopAndExit()
+            stopAndExit(runBackup = true)
             return
         }
         val text = ttsQueue[ttsIndex]
@@ -361,7 +408,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         if (!state.isPlaying || state.isPaused) return
 
         if (state.mode == PlaybackMode.TTS_SINGLE) {
-            stopAndExit()
+            stopAndExit(runBackup = false)
         } else if (state.mode == PlaybackMode.TTS_QUEUE) {
             ttsIndex += 1
             speakCurrentQueueItem()
@@ -397,7 +444,6 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     private fun playNextOrSkipForward() {
         val state = _playbackState.value
         if (isPlayingIntroMusic) {
-            // 若在進場音樂期間按「下一則」，直接跳轉進正式新聞簡報
             startMainBriefingContent()
             return
         }
@@ -419,7 +465,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
             mode = PlaybackMode.IDLE,
             statusNote = "已設定貪睡 10 分鐘後再播報"
         )
-        stopAndExit()
+        stopAndExit(runBackup = false)
     }
 
     private fun stopPlayersOnly() {
@@ -431,10 +477,36 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         tts?.stop()
     }
 
-    private fun stopAndExit() {
+    private fun stopAndExit(runBackup: Boolean) {
         loadJob?.cancel()
         isPlayingIntroMusic = false
         stopPlayersOnly()
+        releaseAudioFocus()
+
+        if (runBackup && prefs.gdriveAutoBackup && prefs.gdriveWebhookUrl.isNotBlank()) {
+            _playbackState.value = PlaybackUiState(
+                isPlaying = false,
+                isPaused = false,
+                mode = PlaybackMode.IDLE,
+                statusNote = "播報結束，正在備份資料至 Google Drive…"
+            )
+            updateNotification("健人晨報", "正在備份資料至 Google Drive…")
+            serviceScope.launch {
+                val (_, msg) = withTimeoutOrNull(20_000L) {
+                    GoogleDriveBackup.uploadToWebhook(applicationContext)
+                } ?: Pair(false, "Google Drive 備份逾時")
+                _playbackState.value = PlaybackUiState(
+                    isPlaying = false,
+                    isPaused = false,
+                    mode = PlaybackMode.IDLE,
+                    statusNote = "播報結束 · $msg"
+                )
+                stopForeground(STOP_FOREGROUND_REMOVE)
+                stopSelf()
+            }
+            return
+        }
+
         _playbackState.value = PlaybackUiState(
             isPlaying = false,
             isPaused = false,
@@ -526,7 +598,9 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
 
     override fun onDestroy() {
         loadJob?.cancel()
+        preloadedAudioDeferred?.cancel()
         stopPlayersOnly()
+        releaseAudioFocus()
         tts?.shutdown()
         mediaSession.release()
         serviceScope.cancel()

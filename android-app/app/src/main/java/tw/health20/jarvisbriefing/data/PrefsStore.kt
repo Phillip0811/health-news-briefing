@@ -58,6 +58,21 @@ class PrefsStore(context: Context) {
         get() = prefs.getBoolean(KEY_LIGHT_THEME, false)
         set(value) = prefs.edit().putBoolean(KEY_LIGHT_THEME, value).apply()
 
+    /** Google Apps Script 自動備份網址（留空代表尚未啟用雲端自動備份） */
+    var gdriveWebhookUrl: String
+        get() = prefs.getString(KEY_GDRIVE_WEBHOOK_URL, "") ?: ""
+        set(value) = prefs.edit().putString(KEY_GDRIVE_WEBHOOK_URL, value.trim()).apply()
+
+    /** 是否在每天播報完成後自動備份至 Google Drive */
+    var gdriveAutoBackup: Boolean
+        get() = prefs.getBoolean(KEY_GDRIVE_AUTO_BACKUP, true)
+        set(value) = prefs.edit().putBoolean(KEY_GDRIVE_AUTO_BACKUP, value).apply()
+
+    /** 最近一次 Google Drive 備份狀態紀錄 */
+    var lastBackupStatus: String
+        get() = prefs.getString(KEY_LAST_BACKUP_STATUS, "尚未備份") ?: "尚未備份"
+        set(value) = prefs.edit().putString(KEY_LAST_BACKUP_STATUS, value).apply()
+
     /** 讀取所有已收入「我的題庫」的新聞清單（依收錄時間由新到舊排序） */
     fun getSavedTopics(): List<SavedTopicItem> {
         val raw = prefs.getString(KEY_SAVED_TOPICS_JSON, null) ?: return emptyList()
@@ -175,6 +190,9 @@ class PrefsStore(context: Context) {
         private const val KEY_ONBOARDING_DONE = "onboarding_done"
         private const val KEY_LIGHT_THEME = "light_theme"
         private const val KEY_SAVED_TOPICS_JSON = "saved_topics_json"
+        private const val KEY_GDRIVE_WEBHOOK_URL = "gdrive_webhook_url"
+        private const val KEY_GDRIVE_AUTO_BACKUP = "gdrive_auto_backup"
+        private const val KEY_LAST_BACKUP_STATUS = "last_backup_status"
 
         const val DEFAULT_BASE_URL = "https://phillip0811.github.io/health-news-briefing/"
     }

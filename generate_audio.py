@@ -83,13 +83,16 @@ def build_briefing_script(today_data: Dict[str, Any], top_n: int = TOP_N) -> str
     """依 docs/today.json 內容組合冷靜專業的晨報口語講稿。"""
     spoken_date = format_spoken_date(today_data.get("date", ""))
     weekday = today_data.get("weekday", "")
-    solar_term = today_data.get("solar_term", "")
+    solar_term_spoken = (today_data.get("solar_term_spoken") or "").strip()
+    solar_term = (today_data.get("solar_term") or "").strip()
     weather_summary = (today_data.get("weather_summary") or "").strip()
     total_count = int(today_data.get("total_count", 0))
     articles = today_data.get("articles", [])[:top_n]
 
     opening_parts = [f"製作人早安，今天是 {spoken_date}，{weekday}"]
-    if solar_term:
+    if solar_term_spoken:
+        opening_parts.append(solar_term_spoken)
+    elif solar_term:
         opening_parts.append(f"節氣是{solar_term}")
     if weather_summary:
         opening_parts.append(f"天氣預報{weather_summary}")

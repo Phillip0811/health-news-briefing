@@ -1,5 +1,7 @@
 package tw.health20.jarvisbriefing.ui
 
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -36,6 +38,7 @@ import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -45,7 +48,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlinx.coroutines.launch
 import tw.health20.jarvisbriefing.alarm.AlarmScheduler
+import tw.health20.jarvisbriefing.data.GoogleDriveBackup
 import tw.health20.jarvisbriefing.data.PrefsStore
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 import kotlin.math.roundToInt
@@ -53,8 +58,9 @@ import kotlin.math.roundToInt
 /**
  * 設定頁：
  * - 介面配色切換（深色模式 / 白天明亮模式）
- * - 每日播報時間（含提前 5 分鐘預載）、播報則數、語音速度、資料網址、實測按鈕
- * - 底部「關於健人晨報」版本說明與版權宣告（參考記帳小飛版型）
+ * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
+ * - Google Drive 每日自動備份設定、立即測試與直接存檔到手機 Google 雲端硬碟
+ * - 底部「關於健人晨報」版本說明（v1.0.2）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -68,6 +74,7 @@ fun SettingsScreen(
     val context = LocalContext.current
     val prefs = remember { PrefsStore(context) }
     val palette = LocalAppPalette.current
+    val scope = rememberCoroutineScope()
 
     var alarmEnabled by remember { mutableStateOf(prefs.alarmEnabled) }
     var alarmHour by remember { mutableIntStateOf(prefs.alarmHour) }
@@ -75,10 +82,35 @@ fun SettingsScreen(
     var briefingCount by remember { mutableIntStateOf(prefs.briefingCount) }
     var speechSpeed by remember { mutableFloatStateOf(prefs.speechSpeed) }
     var baseUrl by remember { mutableStateOf(prefs.baseUrl) }
-    var feedbackMsg by remember { mutableStateOf<String?>(null) }
 
+    var gdriveAutoBackup by remember { mutableStateOf(prefs.gdriveAutoBackup) }
+    var gdriveWebhookUrl by remember { mutableStateOf(prefs.gdriveWebhookUrl) }
+    var backupStatus by remember { mutableStateOf(prefs.lastBackupStatus) }
+    var isBackingUp by remember { mutableStateOf(false) }
+
+    var feedbackMsg by remember { mutableStateOf<String?>(null) }
     var showReleaseDialog by remember { mutableStateOf(false) }
     var showCopyrightDialog by remember { mutableStateOf(false) }
+
+    // 系統檔案建立器：免設定腳本也能直接選「Google 雲端硬碟」存檔
+    val exportDriveDocLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/json")
+    ) { uri ->
+        if (uri != null) {
+            runCatching {
+                val jsonText = GoogleDriveBackup.buildBackupJson(context)
+                context.contentResolver.openOutputStream(uri)?.use { out ->
+                    out.write(jsonText.toByteArray(Charsets.UTF_8))
+                }
+            }.onSuccess {
+                val msg = "已匯出備份檔（可儲存至 Google 雲端硬碟）"
+                prefs.lastBackupStatus = msg
+                backupStatus = msg
+            }.onFailure {
+                backupStatus = "匯出失敗：${it.message}"
+            }
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -274,7 +306,92 @@ fun SettingsScreen(
             }
         }
 
-        // 3. GitHub Pages 雲端資料網址
+        // 3. Google Drive 每日自動備份
+        Card(
+            colors = CardDefaults.cardColors(containerColor = palette.card),
+            border = BorderStroke(1.dp, palette.border),
+            shape = RoundedCornerShape(16.dp),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(16.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp)
+            ) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = "☁️ Google Drive 每日自動備份",
+                            color = palette.text,
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = "播報結束後自動把「我的題庫」與今日新聞備份到雲端硬碟",
+                            color = palette.textMuted,
+                            fontSize = 13.sp
+                        )
+                    }
+                    Switch(
+                        checked = gdriveAutoBackup,
+                        onCheckedChange = { gdriveAutoBackup = it }
+                    )
+                }
+
+                OutlinedTextField(
+                    value = gdriveWebhookUrl,
+                    onValueChange = { gdriveWebhookUrl = it },
+                    label = { Text("Google Apps Script 備份網址") },
+                    placeholder = { Text("https://script.google.com/macros/s/.../exec") },
+                    singleLine = true,
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Text(
+                    text = "狀態：$backupStatus",
+                    color = palette.textMuted,
+                    fontSize = 14.sp
+                )
+
+                Button(
+                    onClick = {
+                        prefs.gdriveAutoBackup = gdriveAutoBackup
+                        prefs.gdriveWebhookUrl = gdriveWebhookUrl
+                        scope.launch {
+                            isBackingUp = true
+                            val (_, msg) = GoogleDriveBackup.uploadToWebhook(context)
+                            backupStatus = msg
+                            isBackingUp = false
+                        }
+                    },
+                    enabled = !isBackingUp,
+                    colors = ButtonDefaults.buttonColors(containerColor = palette.primaryDim),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = if (isBackingUp) "上傳備份中…" else "☁️ 立即雲端自動備份測試",
+                        color = palette.primary,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                OutlinedButton(
+                    onClick = {
+                        val todayStr = GoogleDriveBackup.todayDateTaipei()
+                        exportDriveDocLauncher.launch("健人晨報備份_$todayStr.json")
+                    },
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text("📤 直接存檔到手機 Google 雲端硬碟（免設定）", fontSize = 14.sp)
+                }
+            }
+        }
+
+        // 4. GitHub Pages 雲端資料網址
         Card(
             colors = CardDefaults.cardColors(containerColor = palette.card),
             border = BorderStroke(1.dp, palette.border),
@@ -306,6 +423,8 @@ fun SettingsScreen(
 
         Button(
             onClick = {
+                prefs.gdriveAutoBackup = gdriveAutoBackup
+                prefs.gdriveWebhookUrl = gdriveWebhookUrl
                 onSaveSettings(alarmEnabled, alarmHour, alarmMinute, briefingCount, speechSpeed, baseUrl)
                 val preloadMin = (alarmHour * 60 + alarmMinute - 5 + 1440) % 1440
                 val preloadStr = String.format("%02d:%02d", preloadMin / 60, preloadMin % 60)
@@ -339,7 +458,7 @@ fun SettingsScreen(
             )
         }
 
-        // 4. 測試與權限檢查區
+        // 5. 測試與權限檢查區
         Card(
             colors = CardDefaults.cardColors(containerColor = palette.card),
             border = BorderStroke(1.dp, palette.border),
@@ -384,7 +503,7 @@ fun SettingsScreen(
             }
         }
 
-        // 5. 關於健人晨報（參考「記帳小飛」範本設計）
+        // 6. 關於健人晨報（參考「記帳小飛」範本設計）
         AboutSectionCard(
             onOpenReleaseNotes = { showReleaseDialog = true },
             onOpenCopyright = { showCopyrightDialog = true }
@@ -399,12 +518,13 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.1（目前版本）\n" +
-                        "・App 正式更名為「健人晨報」並換上新版 LOGO\n" +
-                        "・新增「白天明亮／深色模式」雙主題切換\n" +
-                        "・晨報開頭自動播放山手線發車進場音樂\n" +
-                        "・新增「收入題庫／已收入題庫」與 8 大科別分類管理\n" +
-                        "・新增「我的題庫」科別篩選選單\n\n" +
+                    text = "● v1.0.2（目前版本）\n" +
+                        "・徹底消除「製作人早安」開頭 Fade-in 漸強\n" +
+                        "・新增 2 個桌面 Widgets（一鍵播報／今日重點）\n" +
+                        "・精確顯示「下一個節氣的日期及名稱」\n" +
+                        "・新增每日播報後自動備份至 Google Drive\n\n" +
+                        "● v1.0.1\n" +
+                        "・更名「健人晨報」、新 LOGO、山手線發車音樂、白天明亮模式與「我的題庫」\n\n" +
                         "● v1.0.0-mvp\n" +
                         "・07:15 精確鬧鐘＋07:10 雲端預載＋昨日快取／TTS 備援",
                     fontSize = 15.sp,
@@ -428,7 +548,7 @@ fun SettingsScreen(
                     text = "Copyright © 2026 Phillip Hsu. All rights reserved.\n\n" +
                         "1. 本應用程式「健人晨報」之介面設計、程式碼與專屬圖文素材，版權均屬 Phillip Hsu 所有，保留一切權利。\n" +
                         "2. 各新聞來源之報導內容、照片與著作權皆歸原新聞媒體所有；本程式僅彙整公開 RSS 標題、簡短摘要與原文連結，點擊標題將導向原媒體網站閱讀。\n" +
-                        "3. 您的「我的題庫」收錄清單與個人設定僅儲存於使用者本機裝置，不收集或上傳個人隱私資料。",
+                        "3. 您的「我的題庫」收錄清單與個人設定僅儲存於使用者本機裝置或使用者自行指定之 Google Drive 雲端空間。",
                     fontSize = 15.sp,
                     lineHeight = 22.sp
                 )
@@ -466,7 +586,6 @@ private fun AboutSectionCard(
 
             Spacer(Modifier.height(14.dp))
 
-            // 列 1：Release 版本說明
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -491,7 +610,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.1）",
+                        text = "Release 版本說明（v1.0.2）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold
@@ -520,7 +639,6 @@ private fun AboutSectionCard(
             )
             Spacer(Modifier.height(6.dp))
 
-            // 列 2：版權聲明與免責宣告
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -533,22 +651,14 @@ private fun AboutSectionCard(
                     modifier = Modifier
                         .size(34.dp)
                         .clip(CircleShape)
-                        .background(palette.card)
+                        .background(badgeGreen.copy(alpha = 0.14f))
                 ) {
-                    Box(
-                        contentAlignment = Alignment.Center,
-                        modifier = Modifier
-                            .size(30.dp)
-                            .clip(CircleShape)
-                            .background(badgeGreen.copy(alpha = 0.14f))
-                    ) {
-                        Text(
-                            text = "©",
-                            color = badgeGreen,
-                            fontSize = 19.sp,
-                            fontWeight = FontWeight.ExtraBold
-                        )
-                    }
+                    Text(
+                        text = "©",
+                        color = badgeGreen,
+                        fontSize = 19.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
                 }
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
@@ -575,7 +685,6 @@ private fun AboutSectionCard(
 
             Spacer(Modifier.height(12.dp))
 
-            // 底部圓角註記方塊
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -584,7 +693,7 @@ private fun AboutSectionCard(
                     .padding(14.dp)
             ) {
                 Text(
-                    text = "本應用程式「健人晨報」之設計、程式碼與圖文內容，版權均屬 Phillip Hsu 所有，保留一切權利。新聞內容版權歸原媒體所有；個人題庫與設定資料僅儲存於使用者本機裝置。",
+                    text = "本應用程式「健人晨報」之設計、程式碼與圖文內容，版權均屬 Phillip Hsu 所有，保留一切權利。個人題庫與備份資料僅儲存於使用者本機裝置或使用者自行指定之雲端空間。",
                     color = palette.textMuted,
                     fontSize = 14.sp,
                     lineHeight = 21.sp

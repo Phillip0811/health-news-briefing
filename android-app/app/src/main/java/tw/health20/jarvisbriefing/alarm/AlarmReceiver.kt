@@ -9,6 +9,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import tw.health20.jarvisbriefing.data.BriefingRepository
 import tw.health20.jarvisbriefing.service.BriefingPlaybackService
+import tw.health20.jarvisbriefing.widget.BriefingWidgetUpdater
 
 /**
  * 鬧鐘廣播接收器：
@@ -28,6 +29,7 @@ class AlarmReceiver : BroadcastReceiver() {
                 CoroutineScope(Dispatchers.IO).launch {
                     try {
                         BriefingRepository(appContext).preloadForMorning()
+                        BriefingWidgetUpdater.updateAllWidgets(appContext)
                     } finally {
                         pendingResult.finish()
                     }

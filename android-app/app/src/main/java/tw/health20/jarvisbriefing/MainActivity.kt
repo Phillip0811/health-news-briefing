@@ -47,6 +47,7 @@ import tw.health20.jarvisbriefing.ui.SettingsScreen
 import tw.health20.jarvisbriefing.ui.TodayScreen
 import tw.health20.jarvisbriefing.ui.theme.JarvisBriefingTheme
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
+import tw.health20.jarvisbriefing.widget.BriefingWidgetUpdater
 
 /**
  * 《健人晨報》Android App 主進入點
@@ -127,6 +128,7 @@ private fun BriefingAppRoot(
             if (loaded != null) {
                 todayBriefing = loaded
                 historyDates = repository.listHistoryDates()
+                BriefingWidgetUpdater.updateAllWidgets(context)
             } else {
                 errorMessage = "無法連線取得雲端晨報，且本機尚無快取資料，請檢查網路或設定頁網址。"
             }

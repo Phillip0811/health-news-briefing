@@ -313,7 +313,14 @@ private fun BriefingHeaderCard(
                     fontWeight = FontWeight.Bold
                 )
                 val infoLine = buildString {
-                    if (briefing.solarTerm.isNotBlank()) append("節氣：${briefing.solarTerm}  ·  ")
+                    if (briefing.solarTerm.isNotBlank()) {
+                        val termText = if (briefing.solarTerm.contains("節氣")) {
+                            briefing.solarTerm
+                        } else {
+                            "節氣：${briefing.solarTerm}"
+                        }
+                        append("$termText  ·  ")
+                    }
                     append("共 ${briefing.totalCount} 則")
                     if (briefing.updatedDisplay.isNotBlank()) append("  ·  更新 ${briefing.updatedDisplay}")
                 }

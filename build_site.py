@@ -75,11 +75,10 @@ def append_log(log_path: Path, message: str) -> None:
         f.write(f"[{timestamp}] {message}\n")
 
 
-def get_solar_term_zh(dt_tw: datetime) -> str:
-    """依天文太陽黃經計算當日（台灣中午 12:00）所屬的二十四節氣。"""
-    noon_utc = dt_tw.replace(hour=12, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
-    y, m = noon_utc.year, noon_utc.month
-    d = noon_utc.day + (noon_utc.hour + noon_utc.minute / 60.0) / 24.0
+def _solar_longitude_deg(dt_utc: datetime) -> float:
+    """計算指定 UTC 時間的太陽視黃經（度數 0~360）。"""
+    y, m = dt_utc.year, dt_utc.month
+    d = dt_utc.day + (dt_utc.hour + dt_utc.minute / 60.0 + dt_utc.second / 3600.0) / 24.0
     if m <= 2:
         y -= 1
         m += 12
@@ -89,9 +88,44 @@ def get_solar_term_zh(dt_tw: datetime) -> str:
     n = jd - 2451545.0
     mean_lon = (280.460 + 0.9856474 * n) % 360.0
     mean_anom = math.radians((357.528 + 0.9856003 * n) % 360.0)
-    ecliptic_lon = (mean_lon + 1.915 * math.sin(mean_anom) + 0.020 * math.sin(2 * mean_anom)) % 360.0
-    idx = int(ecliptic_lon // 15) % 24
-    return SOLAR_TERMS_24[idx]
+    return (mean_lon + 1.915 * math.sin(mean_anom) + 0.020 * math.sin(2 * mean_anom)) % 360.0
+
+
+def _solar_term_on_tw_day(date_tw: datetime) -> Optional[str]:
+    """判斷該台灣日期（00:00~24:00）是否正好跨過某個二十四節氣交節時刻。"""
+    day_start = date_tw.replace(hour=0, minute=0, second=0, microsecond=0)
+    start_utc = day_start.astimezone(timezone.utc)
+    end_utc = (day_start + timedelta(days=1)).astimezone(timezone.utc)
+    idx_start = int(_solar_longitude_deg(start_utc) // 15) % 24
+    idx_end = int(_solar_longitude_deg(end_utc) // 15) % 24
+    if idx_end != idx_start:
+        return SOLAR_TERMS_24[idx_end]
+    return None
+
+
+def get_solar_term_info(dt_tw: datetime) -> Tuple[bool, str, str, str]:
+    """
+    計算節氣資訊：
+    - 若今天正是二十四節氣之一，回傳今天節氣名稱；
+    - 若今天不是節氣日，改回傳「下一個節氣的日期及名稱」。
+    回傳：(是否為節氣當日, 畫面顯示文字, 語音口播文字, 評分用當令節氣名)
+    """
+    noon_utc = dt_tw.replace(hour=12, minute=0, second=0, microsecond=0).astimezone(timezone.utc)
+    active_term = SOLAR_TERMS_24[int(_solar_longitude_deg(noon_utc) // 15) % 24]
+
+    today_term = _solar_term_on_tw_day(dt_tw)
+    if today_term:
+        return True, today_term, f"今天是節氣{today_term}", today_term
+
+    for offset in range(1, 22):
+        cand = dt_tw + timedelta(days=offset)
+        next_term = _solar_term_on_tw_day(cand)
+        if next_term:
+            display = f"下一個節氣：{cand.month}月{cand.day}日 {next_term}"
+            spoken = f"下一個節氣是 {cand.month} 月 {cand.day} 日的{next_term}"
+            return False, display, spoken, active_term
+
+    return False, active_term, f"節氣是{active_term}", active_term
 
 
 def fetch_taipei_weather(log_path: Path) -> str:
@@ -575,7 +609,7 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
     date_display = now_tw.strftime("%Y-%m-%d")
     weekday_zh = WEEKDAYS_ZH[now_tw.weekday()]
     updated_display = now_tw.strftime("%m/%d %H:%M")
-    solar_term = get_solar_term_zh(now_tw)
+    is_solar_term_today, solar_term_display, solar_term_spoken, active_solar_term = get_solar_term_info(now_tw)
     weather_summary = fetch_taipei_weather(log_path)
 
     # 步驟 0：先排除命中黑名單（藥廠公關通稿等）的文章
@@ -594,7 +628,7 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
 
     for article in merged_articles:
         stars, score, matched_cats, matched_kws, academic_capped = score_article(
-            article, kw_config, solar_term=solar_term
+            article, kw_config, solar_term=active_solar_term
         )
         dept_id, dept_name = suggest_department(article, departments)
         star_counts[stars] += 1
@@ -625,7 +659,9 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
     today_payload = {
         "date": date_display,
         "weekday": weekday_zh,
-        "solar_term": solar_term,
+        "is_solar_term_today": is_solar_term_today,
+        "solar_term": solar_term_display,
+        "solar_term_spoken": solar_term_spoken,
         "weather_summary": weather_summary,
         "generated_at": now_tw.isoformat(),
         "updated_display": updated_display,
@@ -654,7 +690,8 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
     rendered_html = template.render(
         date_display=date_display,
         weekday_zh=weekday_zh,
-        solar_term=solar_term,
+        is_solar_term_today=is_solar_term_today,
+        solar_term=solar_term_display,
         weather_summary=weather_summary,
         updated_display=updated_display,
         total_count=len(scored_articles),

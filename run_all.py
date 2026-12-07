@@ -13,6 +13,7 @@
 import sys
 from pathlib import Path
 
+from backup_gdrive import backup_to_gdrive
 from build_site import build_briefing_site
 from fetch_news import fetch_all_news
 from generate_audio import generate_briefing_audio
@@ -43,6 +44,9 @@ def main() -> None:
 
     print("【步驟 4/4】正在更新網頁與語音播放器狀態...")
     build_briefing_site(project_dir)
+
+    print("【步驟 5/5】正在執行 Google Drive 雲端備份（若有設定）...")
+    backup_to_gdrive(project_dir)
     print(" -> 全部完成！請開啟 docs/index.html 查看今日晨報。")
 
 

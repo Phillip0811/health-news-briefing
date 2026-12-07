@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">健人晨報</string>
+    <string name="widget_quick_desc">健人晨報：一鍵播報</string>
+    <string name="widget_top_news_desc">健人晨報：今日重點新聞</string>
 </resources>
