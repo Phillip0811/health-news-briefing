@@ -31,6 +31,12 @@ class BriefingRepository(private val context: Context) {
         return sdf.format(Date())
     }
 
+    /** 幫網址加上時間戳記參數，防止手機端或 CDN 回傳舊快取內容 */
+    private fun appendCacheBuster(url: String): String {
+        val sep = if (url.contains("?")) "&" else "?"
+        return "${url}${sep}t=${System.currentTimeMillis()}"
+    }
+
     /**
      * 抓取最新雲端 today.json 並儲存到本機歷史資料夾；
      * 若網路失敗或雲端異常，自動改讀最近一份本機快取（昨日備援）。
@@ -38,7 +44,7 @@ class BriefingRepository(private val context: Context) {
     suspend fun loadTodayOrCached(forceNetwork: Boolean = true): DailyBriefing? =
         withContext(Dispatchers.IO) {
             if (forceNetwork) {
-                val remoteJson = downloadText("${prefs.baseUrl}today.json")
+                val remoteJson = downloadText(appendCacheBuster("${prefs.baseUrl}today.json"))
                 if (remoteJson != null) {
                     val parsed = parseBriefingJson(remoteJson, isFallback = false)
                     if (parsed != null) {
@@ -60,7 +66,7 @@ class BriefingRepository(private val context: Context) {
      * 清晨 07:10 預載流程：先下載 today.json 與 briefing.mp3 到手機快取
      */
     suspend fun preloadForMorning(): Boolean = withContext(Dispatchers.IO) {
-        val jsonStr = downloadText("${prefs.baseUrl}today.json") ?: return@withContext false
+        val jsonStr = downloadText(appendCacheBuster("${prefs.baseUrl}today.json")) ?: return@withContext false
         val parsed = parseBriefingJson(jsonStr, isFallback = false) ?: return@withContext false
         saveHistoryJson(parsed.date, jsonStr)
 
@@ -81,7 +87,7 @@ class BriefingRepository(private val context: Context) {
             val todayFile = File(cacheDir, "briefing_$todayStr.mp3")
 
             // 先確認雲端 today.json 的日期是否已是今天
-            val remoteJson = downloadText("${prefs.baseUrl}today.json")
+            val remoteJson = downloadText(appendCacheBuster("${prefs.baseUrl}today.json"))
             if (remoteJson != null) {
                 val parsed = parseBriefingJson(remoteJson, isFallback = false)
                 if (parsed != null) {
@@ -160,9 +166,13 @@ class BriefingRepository(private val context: Context) {
         val temp = File(cacheDir, "briefing_tmp.mp3")
 
         return try {
-            val conn = (URL("${prefs.baseUrl}briefing.mp3").openConnection() as HttpURLConnection).apply {
+            val mp3Url = appendCacheBuster("${prefs.baseUrl}briefing.mp3")
+            val conn = (URL(mp3Url).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 15000
                 readTimeout = 45000
+                useCaches = false
+                setRequestProperty("Cache-Control", "no-cache")
+                setRequestProperty("Pragma", "no-cache")
                 setRequestProperty("User-Agent", "JarvisHealthBriefingAndroid/1.0")
             }
             if (conn.responseCode != HttpURLConnection.HTTP_OK) {
@@ -198,6 +208,9 @@ class BriefingRepository(private val context: Context) {
             val conn = (URL(urlString).openConnection() as HttpURLConnection).apply {
                 connectTimeout = 12000
                 readTimeout = 20000
+                useCaches = false
+                setRequestProperty("Cache-Control", "no-cache")
+                setRequestProperty("Pragma", "no-cache")
                 setRequestProperty("User-Agent", "JarvisHealthBriefingAndroid/1.0")
             }
             if (conn.responseCode != HttpURLConnection.HTTP_OK) {

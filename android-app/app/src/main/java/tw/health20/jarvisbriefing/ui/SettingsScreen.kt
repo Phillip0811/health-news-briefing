@@ -518,7 +518,10 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.3（目前版本）\n" +
+                    text = "● v1.0.4（目前版本）\n" +
+                        "・開場進場音樂更換為《神隱少女・千與千尋》\n" +
+                        "・強化雲端抓取防快取機制（每次更新即時取得最新晨報與語音）\n\n" +
+                        "● v1.0.3\n" +
                         "・正式改採 Release 最佳化編譯與簽章打包（體積精簡、效能更佳）\n" +
                         "・桌面 Widget「健人晨報：一鍵播報」改為精簡 2×1 尺寸\n" +
                         "・支援日本健康媒體（日翻繁中＋日漢並陳）\n" +
@@ -615,7 +618,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.3）",
+                        text = "Release 版本說明（v1.0.4）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

@@ -47,7 +47,7 @@ import java.util.Locale
 
 /**
  * 健人晨報前景播放服務：
- * 1. 播報開始先播放內建「山手線發車音樂」，期間於背景同步預載今日 briefing.mp3，
+ * 1. 播報開始先播放內建「神隱少女・千與千尋」進場音樂，期間於背景同步預載今日 briefing.mp3，
  *    音樂結束即在同一組持續 AudioFocus（USAGE_MEDIA）下無縫接續「製作人早安」，徹底消除 Fade-in。
  * 2. 若今日 MP3 尚未產出或無網路，退回昨日快取 MP3 或系統中文 TTS 念標題。
  * 3. 播報結束後，若有設定 Google Drive 備份網址，自動執行雲端備份。
@@ -88,7 +88,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_PLAY_MORNING -> {
-                startForegroundWithNotification("健人晨報啟動中…", "準備播放山手線發車進場音樂")
+                startForegroundWithNotification("健人晨報啟動中…", "準備播放神隱少女進場音樂")
                 playMorningBriefing()
             }
 
@@ -154,14 +154,14 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         audioFocusRequest = null
     }
 
-    /** 播放晨報總入口：先播山手線進場音樂，同時背景預下載 briefing.mp3 */
+    /** 播放晨報總入口：先播神隱少女進場音樂，同時背景預下載 briefing.mp3 */
     private fun playMorningBriefing() {
         loadJob?.cancel()
         preloadedAudioDeferred?.cancel()
         stopPlayersOnly()
         ensureContinuousAudioFocus()
 
-        // 在播放山手線發車音樂的同時預先下載好今日 MP3，確保結束後零延遲接軌「製作人早安」
+        // 在播放神隱少女進場音樂的同時預先下載好今日 MP3，確保結束後零延遲接軌「製作人早安」
         preloadedAudioDeferred = serviceScope.async {
             repository.getAudioFileForTodayOrYesterday()
         }
@@ -172,20 +172,20 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 isPlaying = true,
                 isPaused = false,
                 mode = PlaybackMode.MP3,
-                currentTitle = "山手線發車進場音樂",
-                statusNote = "🎵 播放山手線發車進場音樂…"
+                currentTitle = "神隱少女・千與千尋進場音樂",
+                statusNote = "🎵 播放神隱少女進場音樂…"
             )
-            updateNotification("健人晨報進場音樂", "山手線發車音樂播放中…")
+            updateNotification("健人晨報進場音樂", "神隱少女・千與千尋播放中…")
         } else {
             isPlayingIntroMusic = false
             startMainBriefingContent()
         }
     }
 
-    /** 播放內建 R.raw.yamanote_intro，採用 USAGE_MEDIA 並維持固定滿音量（不 Fade-in） */
+    /** 播放內建 R.raw.briefing_intro，採用 USAGE_MEDIA 並維持固定滿音量（不 Fade-in） */
     private fun playIntroMusic(): Boolean {
         return try {
-            val afd = resources.openRawResourceFd(R.raw.yamanote_intro)
+            val afd = resources.openRawResourceFd(R.raw.briefing_intro)
             val mp = MediaPlayer().apply {
                 setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
                 setAudioAttributes(
@@ -425,7 +425,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 updateNotification("《健人晨報》（已暫停）", state.currentTitle)
             } else {
                 mp.start()
-                val note = if (isPlayingIntroMusic) "🎵 播放山手線發車進場音樂…" else "繼續播報中"
+                val note = if (isPlayingIntroMusic) "🎵 播放神隱少女進場音樂…" else "繼續播報中"
                 _playbackState.value = state.copy(isPaused = false, statusNote = note)
                 updateNotification("《健人晨報》播報中", state.currentTitle)
             }
