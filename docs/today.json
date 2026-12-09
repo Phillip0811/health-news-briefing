@@ -5,15 +5,15 @@
   "solar_term": "下一個節氣：12月22日 冬至",
   "solar_term_spoken": "下一個節氣是 12 月 22 日的冬至",
   "weather_summary": "台北有毛毛雨，氣溫 20 到 24 度，降雨機率百分之 41",
-  "generated_at": "2026-12-09T10:31:24.458190+08:00",
-  "updated_display": "12/09 10:31",
-  "total_count": 333,
+  "generated_at": "2026-12-09T10:36:22.838376+08:00",
+  "updated_display": "12/09 10:36",
+  "total_count": 331,
   "excluded_count": 1,
   "star_counts": {
-    "1": 143,
-    "2": 82,
+    "1": 145,
+    "2": 79,
     "3": 67,
-    "4": 27,
+    "4": 26,
     "5": 14
   },
   "has_audio": true,
@@ -66,7 +66,7 @@
     },
     {
       "name": "Yahoo 奇摩健康",
-      "count": 28,
+      "count": 29,
       "status": "成功"
     },
     {
@@ -76,7 +76,7 @@
     },
     {
       "name": "衛福部焦點新聞",
-      "count": 9,
+      "count": 8,
       "status": "成功"
     },
     {
@@ -106,7 +106,7 @@
     },
     {
       "name": "中醫養生・穴道食療專搜",
-      "count": 7,
+      "count": 8,
       "status": "成功"
     },
     {
@@ -1040,37 +1040,6 @@
       "rank": 26
     },
     {
-      "title": "年節食安不打烊 食藥署啟動「116年度春節複合式專案」 從邊境到餐桌全面把關",
-      "title_zh": "年節食安不打烊 食藥署啟動「116年度春節複合式專案」 從邊境到餐桌全面把關",
-      "title_original": "年節食安不打烊 食藥署啟動「116年度春節複合式專案」 從邊境到餐桌全面把關",
-      "summary": "農曆春節將至，年節食品及團圓年菜需求逐漸增加，為維護民眾飲食衛生安全，讓民眾安心採買、歡喜過年，衛生福利部食品藥物管理署（下稱食藥署）攜手地方政府衛生局，啟動「116年度春節複合式專案」，採輸入食品邊境查驗與國內稽查雙軌並進策略，針對春節應景食品製造業、販售業及餐飲業加強查核與抽驗，從食品輸入源頭、國內製造販售到餐桌，…",
-      "link": "https://www.mohw.gov.tw/cp-16-88707-1.html",
-      "source": "衛福部焦點新聞",
-      "lang": "zh",
-      "published_at": "2026-12-08T10:30:00+08:00",
-      "published_display": "12/08 10:30",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 4,
-      "score": 7.0,
-      "matched_categories": [
-        "食安回收與民生警訊",
-        "飲食營養與保健品"
-      ],
-      "matched_keywords": [
-        "食安",
-        "食藥署",
-        "邊境",
-        "飲食"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 27
-    },
-    {
       "title": "每天睡8小時仍傷腎！30多歲男「腎功能像50歲」醫揭元凶",
       "title_zh": "每天睡8小時仍傷腎！30多歲男「腎功能像50歲」醫揭元凶",
       "title_original": "每天睡8小時仍傷腎！30多歲男「腎功能像50歲」醫揭元凶",
@@ -1098,7 +1067,7 @@
       "academic_capped": false,
       "suggested_department_id": 7,
       "suggested_department_name": "泌尿腎臟科",
-      "rank": 28
+      "rank": 27
     },
     {
       "title": "感冒好了還心慌、爬樓就喘，運動這件事先放一放",
@@ -1127,7 +1096,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 29
+      "rank": 28
     },
     {
       "title": "35歲男罹大腸癌3期轉移了！醫曝愛吃2肉品",
@@ -1155,7 +1124,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 30
+      "rank": 29
     },
     {
       "title": "冬天睡覺穿襪子好嗎？中醫揭6大好處不止保暖助眠 5類人千萬別穿",
@@ -1183,7 +1152,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 31
+      "rank": 30
     },
     {
       "title": "56歲李嘉欣狂操背肌曬零贅肉線條 曾歷ICU搶救長年堅持自律運動",
@@ -1211,7 +1180,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 32
+      "rank": 31
     },
     {
       "title": "健康食品「萬年許可證」爭議 立委批食藥署縱容業者",
@@ -1240,7 +1209,7 @@
       "academic_capped": false,
       "suggested_department_id": 8,
       "suggested_department_name": "精神科",
-      "rank": 33
+      "rank": 32
     },
     {
       "title": "50萬人研究揭「黃金睡眠時數」！醫：睡太多太少器官都較老",
@@ -1269,7 +1238,7 @@
       "academic_capped": false,
       "suggested_department_id": 8,
       "suggested_department_name": "精神科",
-      "rank": 34
+      "rank": 33
     },
     {
       "title": "抗癌後怕不孕？凍卵取精最高補助7萬元 首年卻僅196例申請",
@@ -1298,7 +1267,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 35
+      "rank": 34
     },
     {
       "title": "事關腫瘤防治，天津市啟動這一資源庫！",
@@ -1325,7 +1294,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 36
+      "rank": 35
     },
     {
       "title": "流感病毒破防線 醫示警「肺炎鏈球菌」入侵恐引腦膜炎",
@@ -1357,7 +1326,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 37
+      "rank": 36
     },
     {
       "title": "二型糖尿病衝擊大腦 研究：女性病患失智蛋白堆積顯著高於男性",
@@ -1386,7 +1355,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 38
+      "rank": 37
     },
     {
       "title": "「芝加哥醫情」傳噩耗 飾演護士長女星48歲病逝",
@@ -1414,7 +1383,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 39
+      "rank": 38
     },
     {
       "title": "工程師每天睡8小時「腎功能卻被操壞」 醫追問妻…睡前1習慣是元凶",
@@ -1443,7 +1412,7 @@
       "academic_capped": false,
       "suggested_department_id": 7,
       "suggested_department_name": "泌尿腎臟科",
-      "rank": 40
+      "rank": 39
     },
     {
       "title": "高端甜點代理商進口法國杯蓋不合格 印度乳木果脂致癌物超標",
@@ -1474,7 +1443,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 41
+      "rank": 40
     },
     {
       "title": "患有失智症且體重超標的人可能壽命更長｜People with dementia who carry extra weight may live longer",
@@ -1503,7 +1472,7 @@
       "academic_capped": true,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 42
+      "rank": 41
     },
     {
       "title": "伊利諾州在該州首例人類感染病例通報後，檢測出潛在致命的蜱傳病毒｜Illinois detects potentially deadly tick-borne virus after state's first reported human case",
@@ -1532,7 +1501,7 @@
       "academic_capped": true,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 43
+      "rank": 42
     },
     {
       "title": "AI找到致命腦癌隱藏弱點！科學家發現可抑制癌細胞惡化的分子開關",
@@ -1561,7 +1530,7 @@
       "academic_capped": true,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 44
+      "rank": 43
     },
     {
       "title": "BRCA突變腫瘤對帕博利珠單抗的應答及其與內源性逆轉錄病毒表達的關聯",
@@ -1590,7 +1559,7 @@
       "academic_capped": true,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 45
+      "rank": 44
     },
     {
       "title": "人工智慧揭示了最致命腦癌的隱性弱點｜AI reveals a hidden weakness in the deadliest form of brain cancer",
@@ -1619,7 +1588,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 46
+      "rank": 45
     },
     {
       "title": "高中主任開家長會倒下！主動脈剝離「血管全撕裂」2度動刀救回",
@@ -1649,7 +1618,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 47
+      "rank": 46
     },
     {
       "title": "【糖尿病】藥物功效不止降血糖 醫生拆解新藥減重、護心腎功效與副作用",
@@ -1675,6 +1644,33 @@
         "糖尿病",
         "血糖",
         "新藥"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心腦血管神經科",
+      "rank": 47
+    },
+    {
+      "title": "陳嘉桓丨陳嘉桓首談15年前轟動全城「橫店事件」 暴瘦患抑鬱3年足不出戶終靠1事走出陰霾",
+      "title_zh": "陳嘉桓丨陳嘉桓首談15年前轟動全城「橫店事件」 暴瘦患抑鬱3年足不出戶終靠1事走出陰霾",
+      "title_original": "陳嘉桓丨陳嘉桓首談15年前轟動全城「橫店事件」 暴瘦患抑鬱3年足不出戶終靠1事走出陰霾",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMixARBVV95cUxPR184ckwwSGlLNmIxNEhWTE84U09YdEpiYkRBV0ZCc1lOYVNqckp1OThYTHBLNU5jNUUwMWpmdUZuUllsc0FHemVIOEkyLU1aamVYMUtzUzFXTzY3ejRid1BFb0JvcW9rNnc3MFBGQ1RSSnowSzRxZkJDb2tmUmVHb0NrRnBOZGFXenp3SG1GaGljRV9TbTRjbS00MUtJSE51R2lHVVA4bHBlMnJzOTRIbml2bUhwNXVQWGk1SDBYcjNzNndHLVc4Mllha3FJLTNpZFQ1WDRTak9fNUhwVlpLZzN6UzU0ZjItZ1BmeWtFWUtYbm5EVUpZSDlrWmRmMkY1d0lLSUc4UmczMHdyeWFvU0JaYVg3N21xWGlqWkY1QW1LNl9PLUJVeU80Szl6cEhUZkFnQmtYVzREcXdqV3hzVHZCa1l5ZmZYY2FqbjA5cmdDS3k5SWJnUjRsSlJkUy1fa0ttWWFTZV9uNU1xa185RWt2T1hVUHNFNjBGYkRkb2NIeHZibjVlSXZ3b3Q2WjFtRmYxdmtuTXI2TGtLRGk0dE1WMDNQQTdxNnZ0dGV3VnNHZHNUQUhKNG8waXNrTFdOQktOYkozSEFfQ3pKX1ZYMzJkbm5JanlHeTdVT3l2ZTdDUE9JeWdtZzZqblc0WjF2REFCQzJEaWlLZEc2cFVrQzl1MksweEVsZWJXM01PZjhwWW5nRlFTaEt1emwzWEQ1Y0tVSUdUbzdGZWdoTnB2Zm1NVlJiX0xLRVBBWGRxdUp4SkI2?oc=5",
+      "source": "香港 TOPick・星島健康・香港經濟日報HKET",
+      "lang": "zh",
+      "published_at": "2026-12-09T10:31:43+08:00",
+      "published_display": "12/09 10:31",
+      "other_sources": [],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 3,
+      "score": 5.0,
+      "matched_categories": [
+        "名人健康、養生與病逝"
+      ],
+      "matched_keywords": [
+        "暴瘦"
       ],
       "academic_capped": false,
       "suggested_department_id": 1,
@@ -1848,7 +1844,7 @@
       "title_zh": "初中生經常發呆、成績下降，竟是癲癇失神發作",
       "title_original": "初中生经常发呆、成绩下降，竟是癫痫失神发作",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORkduTVNRV0dHSkhCYkhzOG1abVp0RUFVZGt4Q0RBZFFUbWg3RlpNd3ZwMHpocFhBUWhGaTB6TGxDQzlMZU1yLXFHdGZpR1h6bHAyVEpvemtPbkxKU2o5bzFob2FHTXE3SU1lQUs3Qjd3eVh5bHMyQjYxamRicnBSX01UZ1BZNXlIM19fYw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPV05pQVlnS3VLSEZpTTVWTFVXVHhaanRyRG1HdTV2S1M4UkhYbHFIamFSZnJSc0RTMm9sX2wwMDlNT05NdkFMc2NjVWtpTmc3NFNXVXpnZl9ab2FfMDhHanV1X25VWEtHX2s3Mk5lY0c2OGE3ZFZwYlNfMFY0YXhCb1Z6U01nb0R6alE?oc=5",
       "source": "中國健康焦點・Sohu",
       "lang": "zh-CN",
       "published_at": "2026-12-09T08:30:29+08:00",
@@ -2008,35 +2004,6 @@
       "rank": 60
     },
     {
-      "title": "研究揭每日飲2款平民飲品有助消脂保肝 其中一款肝癌風險降47%！",
-      "title_zh": "研究揭每日飲2款平民飲品有助消脂保肝 其中一款肝癌風險降47%！",
-      "title_original": "研究揭每日飲2款平民飲品有助消脂保肝 其中一款肝癌風險降47%！",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMimANBVV95cUxQeWQxb0Y3eC1fQW8xSnVuMU5LYjZRR3R2eTFiMU84WXdwQjZTMkY1RFVCSFdyclI0ZnVrbTFwaUpKNkZORHdKd2ZvUFBlaE40TGZvMVdGYUlIclBRR21DV2Q0LWxwdzRWRnNYWXl0U2tHel9YbUhzZ3JNdDRtTVFNZ3RsdlB5NGE0ZG5iZWdoQ3F0QjhJdnRKaWR4Rzh0ZVh1YmZJV2VFem9ETjNqNGYxZC1zb3ZsVU9qQmc5ZFhjRW5iSTUyOWIyMzFsbklIRVZpWXFLS3BSa2lIbkQyQTZ0RTF5SDNfVGR1ZFdybFNEQ0NiV1FTOWlqSDFiUWZ2SHV2UnlaSFluMHk5RzZraWNRQTlzTDMxcklWdW9XQnNKZzhUaUlOSHF6QUxTTVVIT1ZzbTBUSHl2enBkT3Q1b1pPWmRKM2FEaDJSckhFMENxZEdETjdhNnRKcTQwUGFzWVhPTWQtVHlic0p3Mm5KMGl2XzNBVjhfb1hkN3RpR09Lbkg5NmlPUjEzVWswNFVVeHI2dTBtaFBuYVo?oc=5",
-      "source": "香港 TOPick・星島健康・星島頭條",
-      "lang": "zh",
-      "published_at": "2026-12-08T19:02:01+08:00",
-      "published_display": "12/08 19:02",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 3,
-      "score": 5.0,
-      "matched_categories": [
-        "癌症防治與案例",
-        "醫學新知與研究"
-      ],
-      "matched_keywords": [
-        "肝癌",
-        "研究揭"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 61
-    },
-    {
       "title": "停經腹脹當更年期！48歲美女牙醫腹水5公升罹卵巢癌 醫揭這檢查保命",
       "title_zh": "停經腹脹當更年期！48歲美女牙醫腹水5公升罹卵巢癌 醫揭這檢查保命",
       "title_original": "停經腹脹當更年期！48歲美女牙醫腹水5公升罹卵巢癌 醫揭這檢查保命",
@@ -2061,7 +2028,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 62
+      "rank": 61
     },
     {
       "title": "滿75歲違規肇事換照須上2小時駕訓 擬12/31起實施",
@@ -2088,7 +2055,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 63
+      "rank": 62
     },
     {
       "title": "不要的床包棉被枕頭可以回收嗎？環保局給答案 「這些東西」不能回收常被丟錯",
@@ -2115,7 +2082,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 64
+      "rank": 63
     },
     {
       "title": "別把利尿劑當減重消水腫神藥 亂吃恐害腎休克",
@@ -2142,7 +2109,7 @@
       "academic_capped": false,
       "suggested_department_id": 7,
       "suggested_department_name": "泌尿腎臟科",
-      "rank": 65
+      "rank": 64
     },
     {
       "title": "鈣片、D3天天吞骨質仍流失？醫揭少做1動作根本沒用 小心還傷腎",
@@ -2169,7 +2136,7 @@
       "academic_capped": false,
       "suggested_department_id": 2,
       "suggested_department_name": "骨科復健科",
-      "rank": 66
+      "rank": 65
     },
     {
       "title": "失眠別只吃褪黑激素！睡前1吃法「血糖秒飆高」，心臟醫生推薦助眠3神物",
@@ -2198,7 +2165,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 67
+      "rank": 66
     },
     {
       "title": "連吃8週「酪梨配1水果」！研究證實：血管功能明顯改善",
@@ -2230,7 +2197,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 68
+      "rank": 67
     },
     {
       "title": "知名主持人安迪·科恩大方談抗老 透露打算3年後動下臉拉皮手術",
@@ -2257,7 +2224,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 69
+      "rank": 68
     },
     {
       "title": "心臟驟停前有警訊 不到4分之1求救",
@@ -2284,7 +2251,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 70
+      "rank": 69
     },
     {
       "title": "個人化 mRNA 癌症疫苗降低黑色素瘤復發風險｜Personalized mRNA Cancer Vaccine Reduces Melanoma Recurrence Risk",
@@ -2315,7 +2282,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 71
+      "rank": 70
     },
     {
       "title": "為什麼有些人接種新冠疫苗後會發燒？｜Why Do COVID-19 Shots Trigger a Fever for Some?",
@@ -2346,7 +2313,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 72
+      "rank": 71
     },
     {
       "title": "破解頭號癌症殺手——從全面基因檢測到肺癌精準治療新突破| 腫瘤及癌症",
@@ -2375,7 +2342,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 73
+      "rank": 72
     },
     {
       "title": "紐約市單周流感病例增17% 兒童急診占比升至逾8%",
@@ -2404,37 +2371,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 74
-    },
-    {
-      "title": "長壽的人不一定愛吃保健食品？哈佛研究揭「健康飲食」關鍵，這3類食物別漏吃",
-      "title_zh": "長壽的人不一定愛吃保健食品？哈佛研究揭「健康飲食」關鍵，這3類食物別漏吃",
-      "title_original": "長壽的人不一定愛吃保健食品？哈佛研究揭「健康飲食」關鍵，這3類食物別漏吃",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNdnB0Z2RWTi1JZ1dGQmhrUm9oU2ptS2ZEa29wZXNkemR5SUdSLWFneXVBM3F0OVlKRXZvLW9CTHNUNS0xVUNOTzJBdVlUNFNFck5pdV9NRTEtcjB6bExsRHh3RUtIX29Gd1kzUHVBS0dsMUpOOFhJVEtQakNsQ0tUSGw3ZkdvX2Vi?oc=5",
-      "source": "台灣健康焦點・Cosmopolitan",
-      "lang": "zh",
-      "published_at": "2026-12-09T03:41:34+08:00",
-      "published_display": "12/09 03:41",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 3,
-      "score": 4.5,
-      "matched_categories": [
-        "飲食營養與保健品",
-        "醫學新知與研究"
-      ],
-      "matched_keywords": [
-        "保健食品",
-        "飲食",
-        "研究揭"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 75
+      "rank": 73
     },
     {
       "title": "醫點名「3類食物」少吃！「它」吃多胃癌風險高出5成",
@@ -2466,7 +2403,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 76
+      "rank": 74
     },
     {
       "title": "心理諮商補助下修至12歲 衛福部116年擬編4.3億元",
@@ -2495,14 +2432,14 @@
       "academic_capped": false,
       "suggested_department_id": 8,
       "suggested_department_name": "精神科",
-      "rank": 77
+      "rank": 75
     },
     {
       "title": "以長期實踐服務健康中國建設，合生元Biostime攜手專業力量共促國民營養素養提升",
       "title_zh": "以長期實踐服務健康中國建設，合生元Biostime攜手專業力量共促國民營養素養提升",
       "title_original": "以长期实践服务健康中国建设，合生元Biostime携手专业力量共促国民营养素养提升",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5rX3huZFV0Mno0NE16cjdRbnZDbEFJTDhhWnpfeG4zWHpiT0k0ZzNYbzV3SHpic1R1ZXNGUFBqUHRLV3hZWGMwQl9aN0dSY28?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE8zdTdjOHJPdTVkaXdMcXVuOEt0VE1JNm5yNjB0d0xDNDV4Mm1rYXZMWDdDcFBkQW9iX1RLdlpjYTlmWGZtWk1yRQ?oc=5",
       "source": "健康報・健康中國・鳳凰網",
       "lang": "zh-CN",
       "published_at": "2026-12-08T17:22:29+08:00",
@@ -2522,7 +2459,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 78
+      "rank": 76
     },
     {
       "title": "陸河縣陳業仲口腔：糖尿病、高血壓患者能種牙嗎？全身慢性病的可控標準",
@@ -2552,7 +2489,36 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 79
+      "rank": 77
+    },
+    {
+      "title": "看起來很健康，但其實很危險？ 冬天吃太多會「增加罹患糖尿病的風險」的 3 大意想不到的食物【專科醫師解說】（Otonanser）｜ヘルシーに見えて実は危険？ 冬に食べ過ぎると“糖尿病リスクを高める”意外な食べ物ワースト3【専門医が解説】（オトナンサー）",
+      "title_zh": "看起來很健康，但其實很危險？ 冬天吃太多會「增加罹患糖尿病的風險」的 3 大意想不到的食物【專科醫師解說】（Otonanser）",
+      "title_original": "ヘルシーに見えて実は危険？ 冬に食べ過ぎると“糖尿病リスクを高める”意外な食べ物ワースト3【専門医が解説】（オトナンサー）",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5rb2pwejlTN0M0U0ZlRkJERHllSUdpdXpILUpUNGFMeTZLR04xODR1NkRiNHF1UXZIY1dlNnIzWjN1aDFEVUdXWGVxXzNmWXprU25wS2hpdnhseVEwY1A3cnNHc0N3RU5helVfNU9zeUVzXzJIVzNBVzlFTVZhT2c?oc=5",
+      "source": "日本健康焦點・Yahoo!ニュース",
+      "lang": "ja",
+      "published_at": "2026-12-09T09:02:35+08:00",
+      "published_display": "12/09 09:02",
+      "other_sources": [
+        "日本健康焦點・Infoseek"
+      ],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 3,
+      "score": 4.0,
+      "matched_categories": [
+        "三高心血管與慢性病"
+      ],
+      "matched_keywords": [
+        "糖尿病"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心腦血管神經科",
+      "rank": 78
     },
     {
       "title": "渾南高血壓看西醫內科：檢查、用藥和複診一次說清",
@@ -2580,7 +2546,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 80
+      "rank": 79
     },
     {
       "title": "遠距醫療公司 Maven Clinic 擴大不孕症支援 AI，強化孕期高血壓管理｜遠隔医療のMaven Clinic、不妊支援AIを拡充し妊娠中の高血圧管理を強化",
@@ -2608,7 +2574,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 81
+      "rank": 80
     },
     {
       "title": "基於機器學習的2型糖尿病（T2D）患者多時間跨度心血管疾病風險預測的性別特異性性能差距研究",
@@ -2636,7 +2602,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 82
+      "rank": 81
     },
     {
       "title": "超商「蒸玉米vs蒸馬鈴薯」大對決：玉米穩血糖更抗餓 馬鈴薯快速補能量",
@@ -2665,7 +2631,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 83
+      "rank": 82
     },
     {
       "title": "膽固醇飆高竟不是吃太油？不吃藥降膽固醇 醫曝「一日三餐吃法」",
@@ -2694,7 +2660,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 84
+      "rank": 83
     },
     {
       "title": "導演洗腎3年沒人發現 馬偕16年研究揭「洗肚子」腹膜炎風險",
@@ -2723,7 +2689,7 @@
       "academic_capped": false,
       "suggested_department_id": 7,
       "suggested_department_name": "泌尿腎臟科",
-      "rank": 85
+      "rank": 84
     },
     {
       "title": "鼻翼又油又紅又脫皮，塗凡士林有用嗎？護理師揭換季保養NG行為",
@@ -2750,7 +2716,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 86
+      "rank": 85
     },
     {
       "title": "圖片 | 熊本熊《熊本熊的料理男子 30 道食譜，全部都是我自己做的喔！」- PRESIDENT Online（《PRESIDENT》線上版）｜画像 | くまモン『くまモンのりょうり男子 レシピ30品､全部自分で作ったモン!』 - PRESIDENT Online（プレジデントオンライン）",
@@ -2777,7 +2743,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 87
+      "rank": 86
     },
     {
       "title": "睡滿8小時照樣操壞腎！30多歲男腎像50歲 醫追問太太揪出真凶",
@@ -2804,7 +2770,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 88
+      "rank": 87
     },
     {
       "title": "蛋白質結構揭示了癲癇突變如何阻礙關鍵的大腦轉運蛋白｜Protein structures reveal how an epilepsy mutation jams a key brain transporter",
@@ -2835,6 +2801,31 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
+      "rank": 88
+    },
+    {
+      "title": "夫妻一起中醫調理！研究：自然懷孕率增至3倍",
+      "title_zh": "夫妻一起中醫調理！研究：自然懷孕率增至3倍",
+      "title_original": "夫妻一起中醫調理！研究：自然懷孕率增至3倍",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5yY3JGdTdnUXRrREttUkUtNHh0UEdBVmxhcG5YVlVYUDNORy11X1FWdm9fLThDRUhXdWJYZVRnNGdvaHRZNW40Z2Y1NlViX29xZnZB?oc=5",
+      "source": "中醫養生・穴道食療專搜・中天新聞網",
+      "lang": "zh",
+      "published_at": "2026-12-09T10:25:43+08:00",
+      "published_display": "12/09 10:25",
+      "other_sources": [
+        "中醫養生・穴道食療專搜・高雄市淡江大學校友會"
+      ],
+      "is_followup": true,
+      "previous_date": "2026-12-08",
+      "previous_title": "求子不能只靠太太！夫妻同步市醫中醫調理 研究顯示自然懷孕率達3倍",
+      "stars": 3,
+      "score": 3.5,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 6,
+      "suggested_department_name": "婦產兒科",
       "rank": 89
     },
     {
@@ -2894,34 +2885,6 @@
       "rank": 91
     },
     {
-      "title": "美國麻疹疫情創逾30年新高 全美累計逼近7,000例",
-      "title_zh": "美國麻疹疫情創逾30年新高 全美累計逼近7,000例",
-      "title_original": "美國麻疹疫情創逾30年新高 全美累計逼近7,000例",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOOUt3Y0FjY0lDTURXVXJ6eTdDYi1wUG9wYW1RMlhaQnlRM3gzeGs4bW9Rb2NJOE5iQ1lheTVtMVlSeWtvYldtdURVaFBOdm5rbEF3OHZ3Mk5pY1lYVzk5QzhaZ1VpZzBzV19NdEhQX2ZZdWl3b1BQLWZ3RFdIZzlLUXZSNm1hYklfRmFuaXkwYlN5dmtxYWg5V1h5LVVpcFU2UVhDXy15LUxKelhMRHllRURWRWY1aGo3d3RvWnc4ZHh6X2JpaWdOQUpTMnhObTJ0WHNUSVlMeEwzd01TbjFPenJtaXA2aEE3OHFUblV3RFFIVkUtUTlRekNVZ1VfZTNCeS01SktqcHJUTVRkY2pQWUFaRzltSWpHRTROSGYybw?oc=5",
-      "source": "台灣健康焦點・商傳媒",
-      "lang": "zh",
-      "published_at": "2026-12-09T06:59:13+08:00",
-      "published_display": "12/09 06:59",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 3,
-      "score": 3.5,
-      "matched_categories": [
-        "疫情與流行傳染病"
-      ],
-      "matched_keywords": [
-        "疫情",
-        "麻疹"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 3,
-      "suggested_department_name": "胸腔感染科",
-      "rank": 92
-    },
-    {
       "title": "查出腎癌就要切腎嗎？複雜腎腫瘤也能保留腎臟",
       "title_zh": "查出腎癌就要切腎嗎？複雜腎腫瘤也能保留腎臟",
       "title_original": "查出肾癌就要切肾吗？复杂肾肿瘤也能保留肾脏",
@@ -2946,7 +2909,7 @@
       "academic_capped": false,
       "suggested_department_id": 7,
       "suggested_department_name": "泌尿腎臟科",
-      "rank": 93
+      "rank": 92
     },
     {
       "title": "35歲蔡家蓁爆手腳蜷曲、雙眼上吊急叫救護車送醫 最新近況曝",
@@ -2976,6 +2939,34 @@
       "academic_capped": false,
       "suggested_department_id": 8,
       "suggested_department_name": "精神科",
+      "rank": 93
+    },
+    {
+      "title": "美國麻疹疫情重創公衛 專家敲定死亡統一認定標準",
+      "title_zh": "美國麻疹疫情重創公衛 專家敲定死亡統一認定標準",
+      "title_original": "美國麻疹疫情重創公衛 專家敲定死亡統一認定標準",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1jNk1NYzI5YVhzcEhEQlpOQkk0OEI5TU82SU1XUGdENDJFajRfRWRzNWxwYjVIQWZzUDVQeWhGeVZQWVhMVXYxaEQ5ZEdOdUcyaUk5cGYycVJ4RDNxVHlLUQ?oc=5",
+      "source": "台灣健康焦點・民視新聞網",
+      "lang": "zh",
+      "published_at": "2026-12-08T23:00:25+08:00",
+      "published_display": "12/08 23:00",
+      "other_sources": [],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 3,
+      "score": 3.5,
+      "matched_categories": [
+        "疫情與流行傳染病"
+      ],
+      "matched_keywords": [
+        "疫情",
+        "麻疹"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 3,
+      "suggested_department_name": "胸腔感染科",
       "rank": 94
     },
     {
@@ -3062,60 +3053,6 @@
       "rank": 97
     },
     {
-      "title": "【綜合醫院腫瘤中心高質量建設】走好「三步棋」：不止對抗腫瘤，更要長期守護",
-      "title_zh": "【綜合醫院腫瘤中心高質量建設】走好「三步棋」：不止對抗腫瘤，更要長期守護",
-      "title_original": "【综合医院肿瘤中心高质量建设】走好“三步棋”：不止对抗肿瘤，更要长期守护",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5EQnYwOUY4d2w1TXA4ZW9PWTZSU2xwaURVSzhnblB6ODFmTHMtRER5R0diaWZUM1FPRF93UTA3bnNQd3MzQlRYLW5rZUtmZ2k1SDVFWld3?oc=5",
-      "source": "健康報・健康中國・news.qq.com",
-      "lang": "zh-CN",
-      "published_at": "2026-12-08T17:54:17+08:00",
-      "published_display": "12/08 17:54",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 3,
-      "score": 3.5,
-      "matched_categories": [
-        "癌症防治與案例"
-      ],
-      "matched_keywords": [
-        "腫瘤"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 98
-    },
-    {
-      "title": "健康中國看山西丨省腫瘤醫院院內中藥製劑亮相中藥鏈博會",
-      "title_zh": "健康中國看山西丨省腫瘤醫院院內中藥製劑亮相中藥鏈博會",
-      "title_original": "健康中国看山西丨省肿瘤医院院内中药制剂亮相中药链博会",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9jTE4xWmFWRzhlY3F3RHR3NVExak1QdGQxcUpyQzVHUjNZNjZCa0oyQjN2a0loYUk3dk43a2oxMXB0RXBkWUpGUk5QeUk?oc=5",
-      "source": "健康報・健康中國・鳳凰網",
-      "lang": "zh-CN",
-      "published_at": "2026-12-08T16:34:02+08:00",
-      "published_display": "12/08 16:34",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 3,
-      "score": 3.5,
-      "matched_categories": [
-        "癌症防治與案例"
-      ],
-      "matched_keywords": [
-        "腫瘤"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 99
-    },
-    {
       "title": "富邦人壽男女專屬癌症險 31至40歲投保占比最高 | 財富管理 | 商情",
       "title_zh": "富邦人壽男女專屬癌症險 31至40歲投保占比最高 | 財富管理 | 商情",
       "title_original": "富邦人壽男女專屬癌症險 31至40歲投保占比最高 | 財富管理 | 商情",
@@ -3140,7 +3077,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 100
+      "rank": 98
     },
     {
       "title": "居家規律運動助攻癌症免疫治療 76%病友生活品質大幅改善",
@@ -3167,15 +3104,15 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 101
+      "rank": 99
     },
     {
       "title": "基因碰上壞習慣 美研究：大腸癌風險呈倍數暴增",
       "title_zh": "基因碰上壞習慣 美研究：大腸癌風險呈倍數暴增",
       "title_original": "基因碰上壞習慣 美研究：大腸癌風險呈倍數暴增",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxOM1ZJZzFiZV9WRW1MWVIwSHVqZXZmbU5QeHBCMzN2MnJWVUhUMGlXaFB0VzNuVjdnd2ttcjBQb003QXk2SUhBMEhhSlp0T1pveWtLUzVzRFVsVXZoc2E2MEE0RGY5dDZnSzAxeUhvR1hJMF95NTkyelllOU5zbmNMVGwwNVJQY2lHR0pKai1yMzFUcTlwQTJ5WVRGYjgtaWNQOF9mY0tWWGJROFVENVFXZC1FaWtfUThpWkU3VV9Tbm10VGdGSExaVkdMX2x5cjYxOGZlLWM2bm9ycjJNeEs5a2FoejdxOUxGV0VzbVdrTWMwNl9UX1VCNWJiOUN3aHZoNTBFX2NXUlNwY3lYeU1NeXNIdjlTa3RMQ0xhYURqRQ?oc=5",
-      "source": "台灣健康焦點・商傳媒",
+      "link": "https://news.google.com/rss/articles/CBMiugJBVV95cUxPeGJST25jTzJ0NFZWRDJPSUV3WlVrTWpmT1VNaGdreWxvMDYwU1lyYUJybm5yZFFyelE5bFNOTXB3VXBmYWNIRVlPXzJvdVRoeDRTWjVSSVVVRWlMcGpsbHFYZi0xQ2NFX0JjdTR1Vm5kcEtDeG1zS21GTW1MeVlWUUxEakEtRWFtd0VsRXV5TlhIaEZ2MlVmUUNSaG5UMExGYkZvSlRhcEJsNXBRcHQxRlphcE5SSXMtTFJieHpnY091NU13VWZtMnBjSlhxSjlvbkhISmxna2ZDemlHS2RkSE5RZnJVRlBfR1NuQzhPNENVbzFVR3pLenlZSFNDZVVGU19OQ3hDQTNSTW9DR2tvMjc5WGNMallZUWhhczloV3l2RFhBODB6dU5GWmljZWxvbjlDYU9ldmlhZw?oc=5",
+      "source": "台灣健康焦點・LIFE 生活網",
       "lang": "zh",
       "published_at": "2026-12-08T13:28:10+08:00",
       "published_display": "12/08 13:28",
@@ -3194,7 +3131,34 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 102
+      "rank": 100
+    },
+    {
+      "title": "癌症病患放療缺席率砍半 醫療導航專人協助成關鍵",
+      "title_zh": "癌症病患放療缺席率砍半 醫療導航專人協助成關鍵",
+      "title_original": "癌症病患放療缺席率砍半 醫療導航專人協助成關鍵",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMi0AJBVV95cUxPN01KaXl2Y3hQWDh3WUxoR25fNVE0NV9PTXB0Mzdvbm9WaXNvTHhLb29Kd1I0U1ZqZjdRVHNKTF85Mmx0VnA5MVJYX21mYWJqNDY3M3hiSk00QWpLOE1uRlNRakVqMnlXUUttSTVxVVlYM1B3VGFScjA0SUJXZ25nNzNpcHBaMWU1R0FmaU1JWEpZNTRkbzVCTWtFZGtXQXFRM0hLWUpTeHNENllQRGFwX2xqLTFhTDlqYVlycHQ5ckZUZE1vRFUyUHR4M0ZRR2Z0LWJObTN1TnJXQVR2R1hnOUNFQXlRLVA0bW5SWGhrYjVQYnIxQlZLOHd6cng2TzRvN29XeTVvLS04RG9LSlpGOXJrM1lrSlZQWTRiaUlhSUp5bTF4RzU4LUdrVzh1UHR4UUJIX01OalZIa09TYzFRR2ZjWlNTQ3hWOHRRU3hwd3I?oc=5",
+      "source": "台灣健康焦點・LIFE 生活網",
+      "lang": "zh",
+      "published_at": "2026-12-08T13:13:34+08:00",
+      "published_display": "12/08 13:13",
+      "other_sources": [],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 3,
+      "score": 3.5,
+      "matched_categories": [
+        "癌症防治與案例"
+      ],
+      "matched_keywords": [
+        "癌症"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心腦血管神經科",
+      "rank": 101
     },
     {
       "title": "「性價比最高」的防癌處方！研究：13種癌症風險明顯下降",
@@ -3221,7 +3185,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 103
+      "rank": 102
     },
     {
       "title": "中西結合治療癌症 中醫5個常見用藥方向知多啲",
@@ -3248,7 +3212,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 104
+      "rank": 103
     },
     {
       "title": "多大年齡該做癌症篩查？20～60 歲防癌體檢清單，值得收藏",
@@ -3275,7 +3239,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 105
+      "rank": 104
     },
     {
       "title": "[訃聞]費爾頓‧詹姆斯‧厄爾斯｜[Obituary] Felton James Earls",
@@ -3304,7 +3268,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 106
+      "rank": 105
     },
     {
       "title": "綜合癌症疼痛管理｜Comprehensive Cancer Pain Management",
@@ -3331,7 +3295,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 107
+      "rank": 106
     },
     {
       "title": "Daraxonrasib 治療 RAS 突變非小細胞肺癌｜Daraxonrasib for RAS-Mutant Non–Small-Cell Lung Cancer",
@@ -3358,7 +3322,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 108
+      "rank": 107
     },
     {
       "title": "橫跨 13 個州的鄉村試驗旨在解決社會孤立和醫療照護障礙問題｜Rural trial across 13 states addresses social isolation and barriers to care",
@@ -3387,7 +3351,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 109
+      "rank": 108
     },
     {
       "title": "快訊／台男赴越南染麻疹 接觸者匡列120人",
@@ -3416,7 +3380,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 110
+      "rank": 109
     },
     {
       "title": "異食癖︱山東14歲童胃內取出螺絲、鉛筆 最長8厘米",
@@ -3441,7 +3405,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 111
+      "rank": 110
     },
     {
       "title": "免疫介導的心肌炎症：多模態影像與基於表型的診斷管理框架——美國心臟協會科學聲明",
@@ -3468,7 +3432,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 112
+      "rank": 111
     },
     {
       "title": "上半身溼一片，下半身卻幹著，這種出汗要看看血糖",
@@ -3495,7 +3459,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 113
+      "rank": 112
     },
     {
       "title": "木更津的「失智症的真與假」專科醫師傳達正確知識（大家的經濟新聞網路）｜木更津で「認知症のウソ・ホント」 専門医が正しい知識を伝える（みんなの経済新聞ネットワーク）",
@@ -3522,34 +3486,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 114
-    },
-    {
-      "title": "看起來很健康，但其實很危險？ 冬天吃太多會「增加罹患糖尿病的風險」的 3 大意想不到的食物【專科醫師解說】（Otonanser）｜ヘルシーに見えて実は危険？ 冬に食べ過ぎると“糖尿病リスクを高める”意外な食べ物ワースト3【専門医が解説】（オトナンサー）",
-      "title_zh": "看起來很健康，但其實很危險？ 冬天吃太多會「增加罹患糖尿病的風險」的 3 大意想不到的食物【專科醫師解說】（Otonanser）",
-      "title_original": "ヘルシーに見えて実は危険？ 冬に食べ過ぎると“糖尿病リスクを高める”意外な食べ物ワースト3【専門医が解説】（オトナンサー）",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5rb2pwejlTN0M0U0ZlRkJERHllSUdpdXpILUpUNGFMeTZLR04xODR1NkRiNHF1UXZIY1dlNnIzWjN1aDFEVUdXWGVxXzNmWXprU25wS2hpdnhseVEwY1A3cnNHc0N3RU5helVfNU9zeUVzXzJIVzNBVzlFTVZhT2c?oc=5",
-      "source": "日本健康焦點・Yahoo!ニュース",
-      "lang": "ja",
-      "published_at": "2026-12-09T09:02:35+08:00",
-      "published_display": "12/09 09:02",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 2,
-      "score": 3.0,
-      "matched_categories": [
-        "三高心血管與慢性病"
-      ],
-      "matched_keywords": [
-        "糖尿病"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 115
+      "rank": 113
     },
     {
       "title": "14歲男童狂吞多枝8cm螺絲及鉛筆筷子 醫生揭：非好奇或惡作劇",
@@ -3574,35 +3511,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 116
-    },
-    {
-      "title": "不一定要只吃價格飆漲的蔬菜，每天攝取「350 公克」…營養師推薦「4 種可以替代蔬菜的食材」——《PRESIDENT Online》（《PRESIDENT》線上版）｜高騰中の野菜だけで｢1日350g｣とる必要はない…管理栄養士が｢野菜の代わりに数えていい｣と勧める\"4つの食材\" - PRESIDENT Online（プレジデントオンライン）",
-      "title_zh": "不一定要只吃價格飆漲的蔬菜，每天攝取「350 公克」…營養師推薦「4 種可以替代蔬菜的食材」——《PRESIDENT Online》（《PRESIDENT》線上版）",
-      "title_original": "高騰中の野菜だけで｢1日350g｣とる必要はない…管理栄養士が｢野菜の代わりに数えていい｣と勧める\"4つの食材\" - PRESIDENT Online（プレジデントオンライン）",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9ZbU82Zl9ieHNIekFVT29HOTEtcC1jQkNONUZVNXB5SG1iOE02OE1YTGNsN2xWZjB1MHgxZld3YklpMWF2ZHU2MGI4MVhyUzZ2U0s5dG9zV0M?oc=5",
-      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
-      "lang": "ja",
-      "published_at": "2026-12-09T09:00:00+08:00",
-      "published_display": "12/09 09:00",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 2,
-      "score": 3.0,
-      "matched_categories": [
-        "飲食營養與保健品"
-      ],
-      "matched_keywords": [
-        "蔬菜",
-        "營養"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 117
+      "rank": 114
     },
     {
       "title": "青少年運動誘導的短期血管功能反應：連接急性生理刺激與長期血管適應的機制窗口",
@@ -3629,7 +3538,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 118
+      "rank": 115
     },
     {
       "title": "急性發作的1型糖尿病患者中，哪些特徵會使部分緩解長期持續？ 日本第 1 型糖尿病資料庫研究中顯示的預測因子｜急性発症1型糖尿病で部分寛解が長期持続する患者の特徴とは？ 日本人1型糖尿病データベース研究で予測因子が示唆",
@@ -3656,7 +3565,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 119
+      "rank": 116
     },
     {
       "title": "園遊．杏林｜擴大院前中風分流計劃 爭取中風治療黃金時間",
@@ -3683,7 +3592,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 120
+      "rank": 117
     },
     {
       "title": "巴菲特愛喝可樂...還活到96歲？營養師：別只學自己想學的",
@@ -3714,7 +3623,7 @@
       "academic_capped": false,
       "suggested_department_id": 8,
       "suggested_department_name": "精神科",
-      "rank": 121
+      "rank": 118
     },
     {
       "title": "這家醫院幫員工減重 他甩18公斤工作有效率還穩血壓！45人平均瘦腰3公分",
@@ -3741,7 +3650,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 122
+      "rank": 119
     },
     {
       "title": "小董 - 天然降脂茶 | 輕鬆養生",
@@ -3769,7 +3678,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 123
+      "rank": 120
     },
     {
       "title": "腎病綜合症︱江蘇5歲童發燒頻服布洛芬終患病 醫生嘆家長忽視叮囑",
@@ -3794,7 +3703,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 124
+      "rank": 121
     },
     {
       "title": "離奇！比利時精神科女醫生殺夫獲刑，與15歲女兒換衣後越獄",
@@ -3819,7 +3728,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 125
+      "rank": 122
     },
     {
       "title": "49歲男子醫院猥褻13歲抑鬱女童，女童母親稱在監控中看到女兒三天遭七次猥褻，男子被行拘15日後轉刑事立案，女童回家後多次自傷至今未復學",
@@ -3844,7 +3753,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 126
+      "rank": 123
     },
     {
       "title": "社區流動服務車免費健康檢查、中醫及復康運動指導！檢測血壓、血氧、BMI、InBody 附12月時間表",
@@ -3871,34 +3780,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 127
-    },
-    {
-      "title": "健康中國看山西丨大同大學附屬中西醫結合醫院血管外科專家談靜脈性潰瘍與慢性感染的規範診治",
-      "title_zh": "健康中國看山西丨大同大學附屬中西醫結合醫院血管外科專家談靜脈性潰瘍與慢性感染的規範診治",
-      "title_original": "健康中国看山西丨大同大学附属中西医结合医院血管外科专家谈静脉性溃疡与慢性感染的规范诊治",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOLUtkQVRZQ0tNQUZ0aHc0cXl2Z2FUdk9qU1BCelhEVUxiNHM5VTgwTU5ZTm5aT1F2V0ZPUVhBU0g3QkNPTTV0dUFlclYtVmxVMk9Zd1pHX2ZmMXgzMGZkakZsVWdxMC13cmVTWmd0UUMwbWc0WXlUWmhWOFlVd1M3WnpfR2NscmhiZjhNWg?oc=5",
-      "source": "健康報・健康中國・Sohu",
-      "lang": "zh-CN",
-      "published_at": "2026-12-08T16:35:00+08:00",
-      "published_display": "12/08 16:35",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 2,
-      "score": 3.0,
-      "matched_categories": [
-        "三高心血管與慢性病"
-      ],
-      "matched_keywords": [
-        "血管"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 128
+      "rank": 124
     },
     {
       "title": "你的愛犬也會罹患失智症 有幾個跡象要注意",
@@ -3925,7 +3807,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 129
+      "rank": 125
     },
     {
       "title": "半年有感！糖尿病患日做2事：糖化血色素低於6.5％",
@@ -3952,7 +3834,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 130
+      "rank": 126
     },
     {
       "title": "股市最近流行養生法 邱沁宜喜曝：少看一點盤",
@@ -3981,7 +3863,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 131
+      "rank": 127
     },
     {
       "title": "印度高齡關節炎患者破千萬 機器人輔助手術精準度成新解方",
@@ -4009,7 +3891,7 @@
       "academic_capped": false,
       "suggested_department_id": 2,
       "suggested_department_name": "骨科復健科",
-      "rank": 132
+      "rank": 128
     },
     {
       "title": "發布更新版第 2 型糖尿病照護指南｜Updated Guidance Released for Type 2 Diabetes Care",
@@ -4036,7 +3918,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 133
+      "rank": 129
     },
     {
       "title": "冬季出門前多做這一步，給血管加層「防護罩」！很多人都忽略了",
@@ -4063,7 +3945,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 134
+      "rank": 130
     },
     {
       "title": "IVUS 或血管攝影引導複雜的高風險 PCI｜IVUS or Angiography to Guide Complex High-Risk PCI",
@@ -4090,7 +3972,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 135
+      "rank": 131
     },
     {
       "title": "重症臥床照護難在哪？上海重症康復院 壓瘡預防護理機構推薦",
@@ -4117,7 +3999,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 136
+      "rank": 132
     },
     {
       "title": "華裔廚師紐約遇害 德州媽媽嘆亞洲人之死「社會聲量比黑人低」",
@@ -4145,7 +4027,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 137
+      "rank": 133
     },
     {
       "title": "「孫割」孫宇晨宣布捐500萬給梁傑財家人 谷愛凌被罵自私反擊：說法惡毒",
@@ -4172,7 +4054,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 138
+      "rank": 134
     },
     {
       "title": "《六燈獎》寇紹恩心臟動大刀2月 久違露面燦笑近況曝",
@@ -4201,7 +4083,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 139
+      "rank": 135
     },
     {
       "title": "華裔廚師在美遭青少年圍毆「踩頭」致死！周杰倫、王力宏悲痛發聲",
@@ -4228,7 +4110,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 140
+      "rank": 136
     },
     {
       "title": "今彩539第115296期 頭獎6注中獎",
@@ -4251,7 +4133,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 141
+      "rank": 137
     },
     {
       "title": "大樂透第115112期 頭獎槓龜",
@@ -4274,7 +4156,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 142
+      "rank": 138
     },
     {
       "title": "【测】近期，引起急性呼吸道感染的病毒容易趁虛而入，預防辦法→",
@@ -4301,7 +4183,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 143
+      "rank": 139
     },
     {
       "title": "本月這三種健康風險一定嚴防！石家莊市疾控中心發布提示",
@@ -4324,7 +4206,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 144
+      "rank": 140
     },
     {
       "title": "光電板破損影響飲用水？ 環境部：水質檢測合格",
@@ -4352,7 +4234,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 145
+      "rank": 141
     },
     {
       "title": "又燒又拉以為腸胃炎 30多歲男遊越南返台3度就醫確診麻疹，匡列120人",
@@ -4379,7 +4261,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 146
+      "rank": 142
     },
     {
       "title": "「生活」文章列表（523/523）－《PRESIDENT Online》（《PRESIDENT Online》）｜「ライフ」の記事一覧（523/523） - PRESIDENT Online（プレジデントオンライン）",
@@ -4402,7 +4284,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 147
+      "rank": 143
     },
     {
       "title": "聖嬰暖冬蚊子不休 登革熱今年282例",
@@ -4429,7 +4311,30 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 148
+      "rank": 144
+    },
+    {
+      "title": "「」文章列表 - PRESIDENT Online（《PRESIDENT》線上版）｜「」の記事一覧 - PRESIDENT Online（プレジデントオンライン）",
+      "title_zh": "「」文章列表 - PRESIDENT Online（《PRESIDENT》線上版）",
+      "title_original": "「」の記事一覧 - PRESIDENT Online（プレジデントオンライン）",
+      "summary": "「」文章列表 PRESIDENT Online（《PRESIDENT》線上版）",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9qTHk2eFFvNHBXZ1dGQjJhVlIwOWJrS2U1VWdPeWV3bURSLWZvc3FVTEdZOTBfeDVyeTJGbjVrU0hJVUtCellOYURtT3A?oc=5",
+      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
+      "lang": "ja",
+      "published_at": "2026-12-08T16:19:08+08:00",
+      "published_display": "12/08 16:19",
+      "other_sources": [],
+      "is_followup": true,
+      "previous_date": "2026-12-08",
+      "previous_title": "有關「巖田良平」的文章列表 - PRESIDENT Online",
+      "stars": 2,
+      "score": 2.5,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心腦血管神經科",
+      "rank": 145
     },
     {
       "title": "130年來最熱！超強聖嬰暖冬防登革熱，5大症狀快就醫",
@@ -4456,7 +4361,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 149
+      "rank": 146
     },
     {
       "title": "試管嬰兒補助最高15萬！逾8.7萬對已申請 國健署揭2情況快就醫",
@@ -4483,7 +4388,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 150
+      "rank": 147
     },
     {
       "title": "石崇良：2027年健康幣擴大兌換通路 研議結合運動幣",
@@ -4510,7 +4415,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 151
+      "rank": 148
     },
     {
       "title": "回應網傳人類免疫缺乏病毒感染者捐血貼文 疾病管制署表示相關訊息將依法移送法辦 並澄清我國捐血已具多重安全把關機制",
@@ -4537,30 +4442,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 152
-    },
-    {
-      "title": "求子不能只靠太太！夫妻同步中醫調理 研究顯示自然懷孕率達3倍",
-      "title_zh": "求子不能只靠太太！夫妻同步中醫調理 研究顯示自然懷孕率達3倍",
-      "title_original": "求子不能只靠太太！夫妻同步中醫調理 研究顯示自然懷孕率達3倍",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE4xcy1sbTlrQmh4MVpBbFB0elhNRmRkeXpSaEZkWUJxM18yX3FzX1VRRmxuV1NzRGw3ZDc5cFEwckFEN28wZG5RYUw5NXVKd0lzNXRnUmhHUXJsZEJLaWVCSi1ZdUFhMERxU2RB?oc=5",
-      "source": "中醫養生・穴道食療專搜・高雄市淡江大學校友會",
-      "lang": "zh",
-      "published_at": "2026-12-08T12:52:23+08:00",
-      "published_display": "12/08 12:52",
-      "other_sources": [],
-      "is_followup": true,
-      "previous_date": "2026-12-08",
-      "previous_title": "求子不能只靠太太！夫妻同步市醫中醫調理 研究顯示自然懷孕率達3倍",
-      "stars": 2,
-      "score": 2.5,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 6,
-      "suggested_department_name": "婦產兒科",
-      "rank": 153
+      "rank": 149
     },
     {
       "title": "國內新增1例越南麻疹境外移入確定病例 請民眾出國若前往流行地區注意加強防護",
@@ -4587,7 +4469,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 154
+      "rank": 150
     },
     {
       "title": "今年為聖嬰年 暖冬有利病媒蚊孳生 國內尚有2起本土登革熱群聚事件於監測期 呼籲民眾落實清除孳生源 降低蚊媒病傳播風險",
@@ -4614,7 +4496,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 155
+      "rank": 151
     },
     {
       "title": "印度立百病毒疑釀3死 南部55人隔離",
@@ -4641,7 +4523,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 156
+      "rank": 152
     },
     {
       "title": "國民健康署不孕症試管嬰兒補助3.0 把握生育機會圓夢再圓夢",
@@ -4668,7 +4550,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 157
+      "rank": 153
     },
     {
       "title": "流感高發季，別靠維C 硬扛，抗生素也不能先吃上|人民日報健康客戶端|中國疾控中心|抗生素|流感|感冒|用藥_新浪新聞",
@@ -4695,7 +4577,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 158
+      "rank": 154
     },
     {
       "title": "如何應用兒童生長發育系統，兒童保健數智化場景建設思路",
@@ -4722,7 +4604,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 159
+      "rank": 155
     },
     {
       "title": "腸道代謝生態位與代謝物-迴路調控LEE（locus of enterocyte effacement）陽性STEC（Shiga toxin-producing Escherichia coli）毒力的整合機制與安全性審視",
@@ -4749,7 +4631,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 160
+      "rank": 156
     },
     {
       "title": "每天一杯化瘀水，8毫米的結節不用再焦慮了，不注意容易吃虧#結節##健康#",
@@ -4776,7 +4658,7 @@
       "academic_capped": false,
       "suggested_department_id": 8,
       "suggested_department_name": "精神科",
-      "rank": 161
+      "rank": 157
     },
     {
       "title": "【堺市中區】半夜突然「耳朵好痛！」這是中耳炎嗎？在家中的處理方法與就診的參考標準｜請教健司醫師＠陽光兒童診所｜【堺市中区】夜中に突然「耳が痛い！」これって中耳炎？お家での対処法と受診の目安｜おしえてけんじ先生＠ひだまりこども診療所",
@@ -4803,7 +4685,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 162
+      "rank": 158
     },
     {
       "title": "寧波更年期快速減肥怎麼選？先搞懂「科學減重」，再看專業門診怎麼幫",
@@ -4830,7 +4712,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 163
+      "rank": 159
     },
     {
       "title": "冷凍藍莓花青素多20%！營養師推「2吃法」抗發炎、養好菌",
@@ -4857,7 +4739,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 164
+      "rank": 160
     },
     {
       "title": "小兒科－免疫學與過敏科－加拿大薩斯喀徹溫省的工作機會｜872595｜Pediatric - Immunology and Allergy - Saskatchewan (CA) job with Saskatchewan Canada | 872595",
@@ -4884,7 +4766,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 165
+      "rank": 161
     },
     {
       "title": "規律的生活作息，可能有助減輕疼痛與憂鬱症狀",
@@ -4911,7 +4793,7 @@
       "academic_capped": false,
       "suggested_department_id": 8,
       "suggested_department_name": "精神科",
-      "rank": 166
+      "rank": 162
     },
     {
       "title": "英國醫師的保護培訓未能跟上兒童玩線上遊戲的風險｜UK doctors' safeguarding training hasn't kept up with kids' online gaming risks",
@@ -4938,7 +4820,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 167
+      "rank": 163
     },
     {
       "title": "睡不好的原因找到了！研究：缺這種「陽光維生素」的人，每晚少睡23分鐘",
@@ -4965,7 +4847,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 168
+      "rank": 164
     },
     {
       "title": "咖啡真是天然通便神器？ 研究：常飲咖啡可刺激大腸收縮 附便秘常見5大原因",
@@ -4992,7 +4874,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 169
+      "rank": 165
     },
     {
       "title": "顳顎關節的守護者：受體能維持顳顎關節軟骨的健康｜Guardian of the jaw: Receptor keeps temporomandibular joint cartilage healthy",
@@ -5019,7 +4901,7 @@
       "academic_capped": false,
       "suggested_department_id": 2,
       "suggested_department_name": "骨科復健科",
-      "rank": 170
+      "rank": 166
     },
     {
       "title": "孩子做心理諮商前該怎麼說明 石崇良將訂指引讓孩子表達意願",
@@ -5046,7 +4928,7 @@
       "academic_capped": false,
       "suggested_department_id": 8,
       "suggested_department_name": "精神科",
-      "rank": 171
+      "rank": 167
     },
     {
       "title": "每晚翻來覆去睡不好？研究指出缺乏「維生素D」恐是罪魁禍首",
@@ -5073,7 +4955,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 172
+      "rank": 168
     },
     {
       "title": "賴總統盼跨部會合作打造完善支持體系 健全兒少健康",
@@ -5102,7 +4984,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 173
+      "rank": 169
     },
     {
       "title": "衛福部持續布建花蓮地區公共化長照資源 玉里溪口院區、花蓮豐濱分院拓展住宿式機構服務",
@@ -5129,7 +5011,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 174
+      "rank": 170
     },
     {
       "title": "東區地區康健中心開幕 設長者/婦女/中醫/營養師等諮詢室 提供政府資助基層醫療服務",
@@ -5156,7 +5038,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 175
+      "rank": 171
     },
     {
       "title": "扁豆怎麼煮才好吃？主廚教2道蔬食料理 補充蛋白質與膳食纖維",
@@ -5183,7 +5065,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 176
+      "rank": 172
     },
     {
       "title": "不只肥胖有影響 研究：高脂飲食恐誘發身體發炎",
@@ -5210,7 +5092,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 177
+      "rank": 173
     },
     {
       "title": "冬天減肥也能吃火鍋？關鍵在選對鍋底蘸料和食材",
@@ -5237,7 +5119,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 178
+      "rank": 174
     },
     {
       "title": "長輩愛散步別忽略鞋子！年紀增長腳恐有5變化 物理治療師揭選鞋重點",
@@ -5264,7 +5146,7 @@
       "academic_capped": false,
       "suggested_department_id": 2,
       "suggested_department_name": "骨科復健科",
-      "rank": 179
+      "rank": 175
     },
     {
       "title": "老得快不只因年紀！「9大習慣」延緩老化 每天多走千步也有用",
@@ -5296,7 +5178,7 @@
       "academic_capped": false,
       "suggested_department_id": 2,
       "suggested_department_name": "骨科復健科",
-      "rank": 180
+      "rank": 176
     },
     {
       "title": "【照顧者】調查：逾八成被評「高壓力」以老護老雙重負擔 ６個月個人化支援助紓壓",
@@ -5323,7 +5205,7 @@
       "academic_capped": false,
       "suggested_department_id": 8,
       "suggested_department_name": "精神科",
-      "rank": 181
+      "rank": 177
     },
     {
       "title": "在濟南面對血小板減少症怎樣選擇專業就醫路徑",
@@ -5350,7 +5232,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 182
+      "rank": 178
     },
     {
       "title": "常見的甜味劑可能具有持續數代的潛在影響｜Popular sweeteners may have hidden effects that last for generations",
@@ -5379,7 +5261,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 183
+      "rank": 179
     },
     {
       "title": "「探討男性接種 HPV 疫苗的意義：中咽癌病例激增與疫苗的作用」折舘伸彥教授演講詳情（上篇）｜「HPVワクチンの男性接種の意義を考える 急増する中咽頭がんとワクチンの役割」 折舘伸彦教授の講演を詳報（前編）",
@@ -5406,7 +5288,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 184
+      "rank": 180
     },
     {
       "title": "小腿沉脹發癢頻發，靜脈不適的評估與管理參考",
@@ -5433,7 +5315,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 185
+      "rank": 181
     },
     {
       "title": "科學家曾認為這些身體部位毫無用處，但現在他們正在探索這些部位的作用。｜Scientists once dismissed these body parts as useless—now they're finding out what they do",
@@ -5460,7 +5342,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 186
+      "rank": 182
     },
     {
       "title": "CGM 是魔法棒嗎？ CONNECT 研究揭示「人與人之間」醫療的價值（解說：永井聰先生）－2196｜CareNet.com｜CGMは魔法の杖？ CONNECT試験が教える「人対人」の医療の価値（解説：永井 聡 氏）－2196｜CareNet.com",
@@ -5487,7 +5369,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 187
+      "rank": 183
     },
     {
       "title": "科學家發現人體潛藏的「關閉發炎」開關｜Scientists discover the body’s hidden “off switch” for inflammation",
@@ -5514,7 +5396,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 188
+      "rank": 184
     },
     {
       "title": "承擔臨床試驗費用－挑戰擬議的界限｜Covering Clinical Trial Costs — Challenging Proposed Boundaries",
@@ -5541,7 +5423,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 189
+      "rank": 185
     },
     {
       "title": "[世界報道]新型結核病疫苗：準備工作與陷阱｜[World Report] New tuberculosis vaccines: preparations and pitfalls",
@@ -5568,7 +5450,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 190
+      "rank": 186
     },
     {
       "title": "A肝防控，把住入「口」關",
@@ -5595,7 +5477,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 191
+      "rank": 187
     },
     {
       "title": "女自稱染愛滋還捐血 血基會揭「4道防線」至今無感染案例",
@@ -5622,7 +5504,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 192
+      "rank": 188
     },
     {
       "title": "守護高風險獨老 已訪22萬人、2萬人裝緊急救援裝置",
@@ -5649,7 +5531,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 193
+      "rank": 189
     },
     {
       "title": "內毛細胞標靶 AAV 基因治療 DFNB9 先天性耳聾：單臂試驗｜Inner hair cell-targeted AAV gene therapy in DFNB9 congenital deafness: a single-arm trial",
@@ -5676,7 +5558,32 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 194
+      "rank": 190
+    },
+    {
+      "title": "健康中國看山西丨下肢靜脈性潰瘍是「發炎」？ 專家提示：根源多在靜脈高壓，抗感染不是全部",
+      "title_zh": "健康中國看山西丨下肢靜脈性潰瘍是「發炎」？ 專家提示：根源多在靜脈高壓，抗感染不是全部",
+      "title_original": "健康中国看山西丨下肢静脉性溃疡是“发炎”？ 专家提示：根源多在静脉高压，抗感染不是全部",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOb3JtcHNJS3NhV3loekdoME10SmlmcFdaUzVEVTRSMEhwNUtacm1wbUZBd3I1UGhtUTZhNXUzS01FTGM2OFU3b1plTnNzWE1vYzdLaFAxeGF2a2NIbWRKX2dKN2E0dFdsUHI1dHdJQnhqTU5tUkd1c3VYY0szMk1DaHBDRE11ekYxX19KcA?oc=5",
+      "source": "健康報・健康中國・Sohu",
+      "lang": "zh-CN",
+      "published_at": "2026-12-09T09:39:16+08:00",
+      "published_display": "12/09 09:39",
+      "other_sources": [
+        "健康報・健康中國・QQ News"
+      ],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 1,
+      "score": 1.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 3,
+      "suggested_department_name": "胸腔感染科",
+      "rank": 191
     },
     {
       "title": "精細化養老照護：科學評估運動能力，守護長者安穩晚年",
@@ -5703,32 +5610,7 @@
       "academic_capped": false,
       "suggested_department_id": 2,
       "suggested_department_name": "骨科復健科",
-      "rank": 195
-    },
-    {
-      "title": "信澳健康中國混合A淨值上漲2.05%",
-      "title_zh": "信澳健康中國混合A淨值上漲2.05%",
-      "title_original": "信澳健康中国混合A净值上涨2.05%",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE85VmNJUjVTWmRLV1NWbW4zdUg4WFpUcUlTX1hJc0haSWpnQy1paFBCclpjMVAzbTNIUWR3RTYxaUlkSUttRmxoeUxJb0dBcW9KUW95NThB?oc=5",
-      "source": "健康報・健康中國・Sohu",
-      "lang": "zh-CN",
-      "published_at": "2026-12-09T05:13:32+08:00",
-      "published_display": "12/09 05:13",
-      "other_sources": [
-        "健康報・健康中國・手機網易網"
-      ],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 1,
-      "score": 1.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 196
+      "rank": 192
     },
     {
       "title": "平安健康險董事長朱友剛：將自身發展融入「健康中國」建設大局",
@@ -5753,7 +5635,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 197
+      "rank": 193
     },
     {
       "title": "推學齡前散瞳驗光 小四視力不良率拚2030年降至45%",
@@ -5780,7 +5662,7 @@
       "academic_capped": false,
       "suggested_department_id": 4,
       "suggested_department_name": "耳鼻喉眼牙",
-      "rank": 198
+      "rank": 194
     },
     {
       "title": "新北心衛中心增至9處 躍居全國布建數最多城市",
@@ -5807,7 +5689,7 @@
       "academic_capped": false,
       "suggested_department_id": 8,
       "suggested_department_name": "精神科",
-      "rank": 199
+      "rank": 195
     },
     {
       "title": "爸媽逼娶外籍配偶「生完就離」！男煩到後腦禿一塊 醫聽傻眼",
@@ -5834,7 +5716,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 200
+      "rank": 196
     },
     {
       "title": "關閉賭博場所與自殺率下降有關｜Closing gambling venues linked to fewer suicides",
@@ -5861,7 +5743,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 201
+      "rank": 197
     },
     {
       "title": "您的大腦有一個隱藏的篩選機制，有助於決定要保留哪些記憶｜Your brain has a hidden filter that helps decide which memories to keep",
@@ -5888,7 +5770,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 202
+      "rank": 198
     },
     {
       "title": "「殭屍細胞」揭示了一個潛在的弱點，可能會有助於抗老。｜“Zombie cells” reveal a hidden weakness that could help fight aging",
@@ -5915,7 +5797,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 203
+      "rank": 199
     },
     {
       "title": "吳德榮：東北季風接力報到 北、東部轉濕涼有雨",
@@ -5938,7 +5820,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 204
+      "rank": 200
     },
     {
       "title": "根據最新分析，紐約的單一支付人計畫每年將減少近 450 億美元的醫療支出。｜New York single-payer plan would cut health spending by nearly $45 billion annually, according to new analysis",
@@ -5961,7 +5843,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 205
+      "rank": 201
     },
     {
       "title": "謝東閔新歡︱謝東閔疑被張振朗透露新戀情家底厚被封「娛圈隱形富二代」 新女友孭約5萬元手袋成焦點",
@@ -5984,7 +5866,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 206
+      "rank": 202
     },
     {
       "title": "YouTube香港2026年度十大榜單出爐 MC張天賦霸氣衛冕MV冠軍",
@@ -6007,7 +5889,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 207
+      "rank": 203
     },
     {
       "title": "勞工缺錢先別借高利貸！勞保局宣布10萬元紓困貸款開辦 4條件先確認",
@@ -6030,7 +5912,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 208
+      "rank": 204
     },
     {
       "title": "港精神健康保險存缺口 保監局倡四大建議望推動產品創新及早介入",
@@ -6053,7 +5935,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 209
+      "rank": 205
     },
     {
       "title": "20多歲男子僅食一次檳榔患口腔癌！醫生：一次也可能引發慢性炎症",
@@ -6076,7 +5958,7 @@
       "academic_capped": false,
       "suggested_department_id": 4,
       "suggested_department_name": "耳鼻喉眼牙",
-      "rank": 210
+      "rank": 206
     },
     {
       "title": "何家勁自組籃球隊惠州大搞「勁家莊盃」 66歲落場「散步」零贅肉",
@@ -6099,7 +5981,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 211
+      "rank": 207
     },
     {
       "title": "邯鄲頸肩腰腿痛反覆發作該怎樣選擇中醫思路",
@@ -6122,7 +6004,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 212
+      "rank": 208
     },
     {
       "title": "肛周膿腫怎麼區分，濰坊肛腸專科就診方向參考",
@@ -6145,7 +6027,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 213
+      "rank": 209
     },
     {
       "title": "FGF15過表達通過抑制膽汁酸蓄積和致癌信號阻止FXR缺失小鼠衰老相關自發性肝細胞癌",
@@ -6168,7 +6050,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 214
+      "rank": 210
     },
     {
       "title": "運動神經元疾病中初級纖毛功能障礙的機制與治療策略",
@@ -6191,7 +6073,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 215
+      "rank": 211
     },
     {
       "title": "喀什睪丸疼哪裡看更有效果",
@@ -6214,7 +6096,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 216
+      "rank": 212
     },
     {
       "title": "成年人的疲憊，常常藏在那些不起眼的酸痛裡，讀懂松果之光傳遞的疼痛管理",
@@ -6237,7 +6119,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 217
+      "rank": 213
     },
     {
       "title": "人類丘腦通過低維情境編碼選擇性表徵並更新動態環境中的任務情境",
@@ -6260,7 +6142,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 218
+      "rank": 214
     },
     {
       "title": "高發！常州疾控最新提醒",
@@ -6283,7 +6165,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 219
+      "rank": 215
     },
     {
       "title": "阿德唐人街附近這塊空地要蓋大樓；阿德兩名私校學生在印度遊學感染水痘；南澳今年蚊子數量激增；澳大利亞新生兒被打錯針！-yeeyi",
@@ -6306,7 +6188,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 220
+      "rank": 216
     },
     {
       "title": "自身免疫性疾病中的T細胞糖酵解及其治療意義",
@@ -6329,7 +6211,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 221
+      "rank": 217
     },
     {
       "title": "跨部會攜手推動健康職場 共創健康永續典範 80家健康職場及6位優良推動人員獲表揚",
@@ -6352,7 +6234,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 222
+      "rank": 218
     },
     {
       "title": "中井美穗，想不到自己竟要「造ostomy口」……因腹膜炎而改變的一年ostomy生活｜中井美穂、まさか自分が「人工肛門」に… 腹膜炎で一変した1年間のオストメイト生活とは",
@@ -6375,7 +6257,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 223
+      "rank": 219
     },
     {
       "title": "蘇州更年期怎麼過？讀懂身體的信號，科學應對不硬扛",
@@ -6398,7 +6280,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 224
+      "rank": 220
     },
     {
       "title": "你的肝臟還好嗎？專家講解潛藏在日常生活中的「現代肝病」——料理研究家土井善晴先生將出席特別演講——｜あなたの肝臓は大丈夫？日常生活に潜む「現代の肝臓病」を専門家が解説 ―特別講演に料理研究家・土井善晴氏が登壇―",
@@ -6421,7 +6303,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 225
+      "rank": 221
     },
     {
       "title": "沐浴不當恐惹病上身 揭3大錯誤習慣 冬季頻繁熱水洗澡有反效果",
@@ -6444,7 +6326,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 226
+      "rank": 222
     },
     {
       "title": "日常護心新選項：「接地」自然保健法",
@@ -6467,7 +6349,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 227
+      "rank": 223
     },
     {
       "title": "抑酸胃藥，嚼著吃還是整片吞",
@@ -6490,30 +6372,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 228
-    },
-    {
-      "title": "這樣就能培養出「有毅力的孩子」……名門升學補習班推薦的「家庭晨間習慣」—— PRESIDENT Online（《PRESIDENT》線上版）｜そりゃ｢継続力のある子｣が育つわ…お受験の名門塾がすすめる｢家庭のモーニングルーティン｣ - PRESIDENT Online（プレジデントオンライン）",
-      "title_zh": "這樣就能培養出「有毅力的孩子」……名門升學補習班推薦的「家庭晨間習慣」—— PRESIDENT Online（《PRESIDENT》線上版）",
-      "title_original": "そりゃ｢継続力のある子｣が育つわ…お受験の名門塾がすすめる｢家庭のモーニングルーティン｣ - PRESIDENT Online（プレジデントオンライン）",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5WdnViWWpFcjZjcEdoSk5NZXV6VXNVOWZHcTlySVA3ckcwa3NhZW5RYnNjaTl4RGRpS1ZBT0dnU1Z0VTB0aF9BaVZPZFBYY3M?oc=5",
-      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
-      "lang": "ja",
-      "published_at": "2026-12-09T09:00:00+08:00",
-      "published_display": "12/09 09:00",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 229
+      "rank": 224
     },
     {
       "title": "食物線索感知對攝食行為與膳食偏好形成的allostatic調節：前腦島作為內感受-外感受感覺整合節點的分布式皮層網絡機制",
@@ -6536,7 +6395,30 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 230
+      "rank": 225
+    },
+    {
+      "title": "如果你覺得「一切都很辛苦」，不妨試試看……只要把「我已經不行了」換成「另一個說法」，就能有所改變 - PRESIDENT Online（總統線上）｜｢全部しんどい｣と感じたら､一度試してほしい…｢私はもう無理だ｣を\"別の言葉\"に言い換えるだけで変わること - PRESIDENT Online（プレジデントオンライン）",
+      "title_zh": "如果你覺得「一切都很辛苦」，不妨試試看……只要把「我已經不行了」換成「另一個說法」，就能有所改變 - PRESIDENT Online（總統線上）",
+      "title_original": "｢全部しんどい｣と感じたら､一度試してほしい…｢私はもう無理だ｣を\"別の言葉\"に言い換えるだけで変わること - PRESIDENT Online（プレジデントオンライン）",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBUdUdLN21pSTFNSHJxQ0NXemloSDN1NTd6MDJqQUdkdk1Ldi1MUDRCOTFXbGRMd2QxT2piRHJ5c3llbEpkYnRBME9wRmFCWEZkTjlDY3llcXN2eHc?oc=5",
+      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
+      "lang": "ja",
+      "published_at": "2026-12-09T08:46:27+08:00",
+      "published_display": "12/09 08:46",
+      "other_sources": [],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心腦血管神經科",
+      "rank": 226
     },
     {
       "title": "中老年群體面對頸椎病腰間盤問題該了解哪些常識",
@@ -6559,7 +6441,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 231
+      "rank": 227
     },
     {
       "title": "美國防癌權威引數據呼籲：八成挽救生命靠預防而非治療",
@@ -6582,7 +6464,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 232
+      "rank": 228
     },
     {
       "title": "身體不會突然出問題，別等腎臟「喊救命」才後悔|腎臟|腎病|求救信號_新浪新聞",
@@ -6605,7 +6487,7 @@
       "academic_capped": false,
       "suggested_department_id": 7,
       "suggested_department_name": "泌尿腎臟科",
-      "rank": 233
+      "rank": 229
     },
     {
       "title": "智齒不痛就不用拔嗎？看了這篇你就懂了！",
@@ -6628,7 +6510,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 234
+      "rank": 230
     },
     {
       "title": "Leeds Teaching Hospitals NHS Trust 的職能治療師職缺 (醫療職涯) | 872793｜Occupational Therapist job with Leeds Teaching Hospitals NHS Trust (Health Careers) | 872793",
@@ -6651,7 +6533,30 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 235
+      "rank": 231
+    },
+    {
+      "title": "瑞典的家庭醫學 (GP) 工作機會 | 專科診所，BMJ Careers | 2026 年 12 月 | BMJ Careers｜GP jobs in Sweden | Specialist clinic, BMJ Careers | December 2026 | BMJ Careers",
+      "title_zh": "瑞典的家庭醫學 (GP) 工作機會 | 專科診所，BMJ Careers | 2026 年 12 月 | BMJ Careers",
+      "title_original": "GP jobs in Sweden | Specialist clinic, BMJ Careers | December 2026 | BMJ Careers",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9UYWtNcUN6dFJ1Rjd0aEwxM2RwVDFzNk1hcEhoS0R0V2wxb0llSHd4M3ExeG54MTZySVhFN0JMOUhjUVhOREU0YmlTWnBMek1FejJka3ZBVTJncGZMYzNwZGZpT3lzQXI0bHV0NmFn?oc=5",
+      "source": "BMJ 英國醫學期刊・The BMJ",
+      "lang": "en",
+      "published_at": "2026-12-09T08:17:48+08:00",
+      "published_display": "12/09 08:17",
+      "other_sources": [],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心腦血管神經科",
+      "rank": 232
     },
     {
       "title": "基於 NeuroFusion-TGMNet 多模態融合框架的阿爾茨海默病早期識別模型研究",
@@ -6674,30 +6579,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 236
-    },
-    {
-      "title": "雖然熱量低，但吃太多「芋頭」會導致「意想不到的風險」【醫生解說】（Otonanswer）｜カロリー低いけど…「サトイモ」食べ過ぎが招く“意外なリスク”とは【医師が解説】（オトナンサー）",
-      "title_zh": "雖然熱量低，但吃太多「芋頭」會導致「意想不到的風險」【醫生解說】（Otonanswer）",
-      "title_original": "カロリー低いけど…「サトイモ」食べ過ぎが招く“意外なリスク”とは【医師が解説】（オトナンサー）",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBpbzhLNHVTUENGQ3BycTVqRlZZa05Uc1JsdFN2eXN2WEJrOXN0dDFLUXNPMHlDN3pvUlNLQ3FYeVpZNzlmX2xaLWEwejZvZ2had1FCN2w5QlhQV18yWDdXMXZld3o4eU5qV0VoNjVfdHhqWG1MR2VueU1uQTU0Ym8?oc=5",
-      "source": "日本健康焦點・Yahoo!ニュース",
-      "lang": "ja",
-      "published_at": "2026-12-09T08:15:00+08:00",
-      "published_display": "12/09 08:15",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 237
+      "rank": 233
     },
     {
       "title": "真菌來源代謝物作為侵襲性麴黴病早期檢測的無創生物標誌物：TAFC與膠黴毒素（GT）互補作用的評估",
@@ -6720,7 +6602,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 238
+      "rank": 234
     },
     {
       "title": "石蠟分隔一鍋法RPA-PfAgo生物傳感器用於華支睪吸蟲（Clonorchis sinensis）免儀器與抗汙染檢測",
@@ -6743,7 +6625,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 239
+      "rank": 235
     },
     {
       "title": "放射科醫師 - 乳房 - 薩克其萬省（加拿大）工作機會｜薩克其萬省，加拿大 | 872598｜Radiologist - Breast - Saskatchewan (CA) job with Saskatchewan Canada | 872598",
@@ -6766,7 +6648,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 240
+      "rank": 236
     },
     {
       "title": "六國慢性炎性脫髓鞘性多發性神經根神經病（CIDP）患者與照護者生活體驗的定性主題分析：診斷延遲、日常生活負擔、醫患關係與免疫球蛋白治療經驗",
@@ -6789,7 +6671,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 241
+      "rank": 237
     },
     {
       "title": "喀麥隆女性高危型HPV基因型分布及其與HIV感染和宮頸高級別鱗狀上皮內病變及宮頸癌的關聯研究",
@@ -6812,7 +6694,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 242
+      "rank": 238
     },
     {
       "title": "金科股份：董事長兼總裁郭偉因健康原因無法履職，副董事長王曉晴代行董事長職責",
@@ -6835,7 +6717,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 243
+      "rank": 239
     },
     {
       "title": "悅心聲｜丈夫明明愛妻深切，為何卻想「一齊解脫」？",
@@ -6858,7 +6740,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 244
+      "rank": 240
     },
     {
       "title": "她想「1周2、3次」男友1次就嫌累 醫：別急著分手",
@@ -6881,7 +6763,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 245
+      "rank": 241
     },
     {
       "title": "財經新聞_最新財經要聞",
@@ -6904,7 +6786,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 246
+      "rank": 242
     },
     {
       "title": "護士長／值班護理師 - West Suffolk NHS Foundation Trust（國民保健署西薩福克基金會信託）早期介入團隊職缺（醫療職涯）| 870120｜Sister/Charge Nurse - Early Intervention Team job with West Suffolk NHS Foundation Trust (Health Careers) | 870120",
@@ -6927,7 +6809,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 247
+      "rank": 243
     },
     {
       "title": "運動可能會降低多發性硬化症的復發風險｜Exercise likely lessens relapse risk in multiple sclerosis",
@@ -6950,7 +6832,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 248
+      "rank": 244
     },
     {
       "title": "逆倫謀財！日女為奪產多次下毒圖殺害70歲父 致父腎衰竭終落網",
@@ -6973,7 +6855,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 249
+      "rank": 245
     },
     {
       "title": "格洛斯特郡醫院 NHS 基金會信託 (Health Careers) 非執行董事職位 | 872737｜Non Executive Director job with Gloucestershire Hospitals NHS Foundation Trust (Health Careers) | 872737",
@@ -6996,7 +6878,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 250
+      "rank": 246
     },
     {
       "title": "為啥一到醫院就要抽血？抽出來的血，最後去哪了？",
@@ -7019,7 +6901,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 251
+      "rank": 247
     },
     {
       "title": "陳皮的6種常見搭配！經常泡水喝，健脾理氣、利水滲溼，脾胃好了",
@@ -7042,7 +6924,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 252
+      "rank": 248
     },
     {
       "title": "夜間腿抽筋，九成不是缺鈣！先把常吃的藥看一遍",
@@ -7065,7 +6947,7 @@
       "academic_capped": false,
       "suggested_department_id": 2,
       "suggested_department_name": "骨科復健科",
-      "rank": 253
+      "rank": 249
     },
     {
       "title": "膀胱切除後，是掛尿袋還是造新膀胱？兩種方式怎麼選",
@@ -7088,30 +6970,7 @@
       "academic_capped": false,
       "suggested_department_id": 7,
       "suggested_department_name": "泌尿腎臟科",
-      "rank": 254
-    },
-    {
-      "title": "罷工：蘇格蘭的顧問和 SAS 醫生投票贊成採取工業行動｜Strikes: Scotland’s consultants and SAS doctors vote for industrial action",
-      "title_zh": "罷工：蘇格蘭的顧問和 SAS 醫生投票贊成採取工業行動",
-      "title_original": "Strikes: Scotland’s consultants and SAS doctors vote for industrial action",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1GZUY0QzNlN1YxZ3YzZnNUX3UwNzlocVNMcUYxZ3hPdEFfNFp0Q0gwTGRHQTlOTVY4X0Y5WVFlUEh4bHhvV0FGQkJiSWQzVzM2alBQNDhSdnFmblU?oc=5",
-      "source": "BMJ 英國醫學期刊・The BMJ",
-      "lang": "en",
-      "published_at": "2026-12-09T06:23:52+08:00",
-      "published_display": "12/09 06:23",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 255
+      "rank": 250
     },
     {
       "title": "一種類似果凍的支架有助於實驗室培養的組織更貼近人類大腦早期發展的樣貌。｜A Jell-O-like scaffold helps lab-grown tissue better mimic early human brain development",
@@ -7134,7 +6993,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 256
+      "rank": 251
     },
     {
       "title": "退休後仍「天天開心」的人，從上班族時期就偷偷去的那個地方是哪裡？ | 肌肉就是一切｜定年後も「毎日が楽しい人」が、会社員時代からひそかに通っている場所とは？ | 筋肉が全て",
@@ -7157,7 +7016,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 257
+      "rank": 252
     },
     {
       "title": "14醫學會提肥胖防治建言 推十年行動藍圖",
@@ -7180,18 +7039,18 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 258
+      "rank": 253
     },
     {
-      "title": "儘管每晚都與她幽會，卻被瞧不起，說他是「最醜的」……天才作家因宇野千代「欲擒故縱」的態度而痛苦不已，最後的下場令人唏噓（第 4 頁）——《PRESIDENT Online》（《PRESIDENT》線上版）｜毎晩逢瀬を重ねたのに｢一番ブサイク｣と見下され…宇野千代の｢思わせぶり｣に身悶え続けた天才作家の哀れな最期 (4ページ目) - PRESIDENT Online（プレジデントオンライン）",
-      "title_zh": "儘管每晚都與她幽會，卻被瞧不起，說他是「最醜的」……天才作家因宇野千代「欲擒故縱」的態度而痛苦不已，最後的下場令人唏噓（第 4 頁）——《PRESIDENT Online》（《PRESIDENT》線上版）",
-      "title_original": "毎晩逢瀬を重ねたのに｢一番ブサイク｣と見下され…宇野千代の｢思わせぶり｣に身悶え続けた天才作家の哀れな最期 (4ページ目) - PRESIDENT Online（プレジデントオンライン）",
+      "title": "健康報下載，官方客戶端指南",
+      "title_zh": "健康報下載，官方客戶端指南",
+      "title_original": "健康报下载，官方客户端指南",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5FZVRMUFFMRG1pWV9Vb1hjQmRwWjdVaHNFT25yc1d0bkRTM25pMkswSXRmWHpLcTh4TGtJdGR1YXVicFAtNkgzODEtUGphZFdNTGhGdUppX1g?oc=5",
-      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
-      "lang": "ja",
-      "published_at": "2026-12-09T05:00:00+08:00",
-      "published_display": "12/09 05:00",
+      "link": "https://news.google.com/rss/articles/CBMiQ0FVX3lxTE9wQmpUd3llZmc4d1RYQUNRVno4a0xUVkhxVGlSQ2dRQUlHTkVtUE9RUVctclE4MTliWm1wSFdEYW4wYmc?oc=5",
+      "source": "健康報・健康中國・應用寶官網",
+      "lang": "zh-CN",
+      "published_at": "2026-12-09T04:18:17+08:00",
+      "published_display": "12/09 04:18",
       "other_sources": [],
       "is_followup": false,
       "previous_date": null,
@@ -7203,7 +7062,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 259
+      "rank": 254
     },
     {
       "title": "名牌補習班直接講授！親子習慣文章一覽，讓你自然學會問候、回復、感謝 - 總統在線｜名門塾直伝！挨拶・返事・お礼が自然に身につく親子習慣記事一覧 - PRESIDENT Online（プレジデントオンライン）",
@@ -7226,7 +7085,30 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 260
+      "rank": 255
+    },
+    {
+      "title": "職業婦女長期流鼻水、鼻塞超困擾 「內視鏡後鼻神經阻斷手術」助鼻通",
+      "title_zh": "職業婦女長期流鼻水、鼻塞超困擾 「內視鏡後鼻神經阻斷手術」助鼻通",
+      "title_original": "職業婦女長期流鼻水、鼻塞超困擾 「內視鏡後鼻神經阻斷手術」助鼻通",
+      "summary": "台中一名39歲職業婦女，長期受打噴嚏、流鼻水與鼻塞困擾，因藥物治療效果有限，前往耳鼻喉科求診，醫師為她進行「內視鏡後鼻神經阻斷手術（PNN）」合併微創下鼻甲手術，成功改善神經敏感與鼻道阻塞，且無傳統手術副作用，為頑固型鼻炎治療提供新選擇。長安醫院耳鼻喉科醫師黃鈺婷表示，該名患者多年來飽受打噴嚏、流鼻",
+      "link": "https://tw.news.yahoo.com/%E8%81%B7%E6%A5%AD%E5%A9%A6%E5%A5%B3%E9%95%B7%E6%9C%9F%E6%B5%81%E9%BC%BB%E6%B0%B4-%E9%BC%BB%E5%A1%9E%E8%B6%85%E5%9B%B0%E6%93%BE-%E5%85%A7%E8%A6%96%E9%8F%A1%E5%BE%8C%E9%BC%BB%E7%A5%9E%E7%B6%93%E9%98%BB%E6%96%B7%E6%89%8B%E8%A1%93-%E5%8A%A9%E9%BC%BB%E9%80%9A-021516264.html",
+      "source": "Yahoo 奇摩健康",
+      "lang": "zh",
+      "published_at": "2026-12-09T02:15:16+08:00",
+      "published_display": "12/09 02:15",
+      "other_sources": [],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 4,
+      "suggested_department_name": "耳鼻喉眼牙",
+      "rank": 256
     },
     {
       "title": "洗衣機漂洗有泡沫殘留正常嗎？3個維度說清判斷標準+用量對照+FAQ",
@@ -7249,7 +7131,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 261
+      "rank": 257
     },
     {
       "title": "女神配對計劃2｜與李爾晨感情升溫Po浪漫合照 陳星妤為男方取1愛稱隔空傳情",
@@ -7272,7 +7154,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 262
+      "rank": 258
     },
     {
       "title": "吃補鐵軟糖能治經痛？有效靠這2招！補鐵隨餐喝「2飲料」最雷",
@@ -7295,7 +7177,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 263
+      "rank": 259
     },
     {
       "title": "TVB花旦｜張曦雯餐廳碟餵愛犬風波後被捕獲 現身首爾獲心情靚網民狂追問1事",
@@ -7318,7 +7200,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 264
+      "rank": 260
     },
     {
       "title": "復仇者聯盟5︱古天樂與基斯伊雲斯基斯咸士禾夫世紀合照 與Marvel Studios總裁奇雲費治會面",
@@ -7341,7 +7223,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 265
+      "rank": 261
     },
     {
       "title": "女神配對計劃2最後約會｜陳星妤一見李爾晨即忍唔住狂窒Kyle揭「Chok霸」背後真相監製強調絕不可能有劇本",
@@ -7364,7 +7246,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 266
+      "rank": 262
     },
     {
       "title": "確認了！超強厄爾尼諾事件仍在持續，請廣大南京市民及時做好防寒保暖和健康防護",
@@ -7387,7 +7269,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 267
+      "rank": 263
     },
     {
       "title": "「零入住房費」的安養院真的划算嗎……安養院挑選專家揭露宣傳手冊上未提及的費用真相 - PRESIDENT Online（《PRESIDENT》線上版）｜｢入居金0円｣の老人ホームは本当にお得か…施設選びのプロが明かす､パンフレットに載らない費用の正体 - PRESIDENT Online（プレジデントオンライン）",
@@ -7410,7 +7292,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 268
+      "rank": 264
     },
     {
       "title": "耳朵藏著全身健康密碼 中醫師教你認識耳穴保健",
@@ -7433,7 +7315,30 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 269
+      "rank": 265
+    },
+    {
+      "title": "雷海潮會見美國藥品研究與製造企業協會董事會主席戴福睿",
+      "title_zh": "雷海潮會見美國藥品研究與製造企業協會董事會主席戴福睿",
+      "title_original": "雷海潮会见美国药品研究与制造企业协会董事会主席戴福睿",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9tbkl5R0phckhHTHNzX3g0R2pRWmtEY3oyb280ZTdteHlNUVRpRGJsQXpHMnU2Z3ljT3BydnBKNTBoMkJGVzJmNmdWeEhsOUZERE5FbTJ3?oc=5",
+      "source": "健康報・健康中國・news.qq.com",
+      "lang": "zh-CN",
+      "published_at": "2026-12-08T21:49:23+08:00",
+      "published_display": "12/08 21:49",
+      "other_sources": [],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心腦血管神經科",
+      "rank": 266
     },
     {
       "title": "被當成缺陷的裂縫拿來殺菌：9 伏特電池通電1 分鐘，三小時內實驗室受測細菌逾80% 死亡（含 MRSA）",
@@ -7456,7 +7361,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 270
+      "rank": 267
     },
     {
       "title": "叱咤樂壇流行榜2026︱蔡俊彥首度入校園獻唱 親手製作曲奇為同學打氣",
@@ -7479,7 +7384,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 271
+      "rank": 268
     },
     {
       "title": "舌頭反映五臟六腑健康！中醫師拆解港人4大常見舌象",
@@ -7502,7 +7407,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 272
+      "rank": 269
     },
     {
       "title": "男子戴著它睡了一夜，導致永久失明！是不少人的「剛需品」，醫生提醒",
@@ -7525,7 +7430,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 273
+      "rank": 270
     },
     {
       "title": "容祖兒床哥︱Joey聯手床哥拍廣告 現場只得綠幕及瑜伽球拍攝全靠想像力",
@@ -7548,7 +7453,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 274
+      "rank": 271
     },
     {
       "title": "浸大新校長｜陳家亮曾付不起$8校巴費棄讀名校 屋邨出身不忘人情味：育人行醫要有同理心",
@@ -7571,7 +7476,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 275
+      "rank": 272
     },
     {
       "title": "冬季門窗緊閉容易「攢」病！這3個表現提醒你該開窗通風",
@@ -7594,7 +7499,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 276
+      "rank": 273
     },
     {
       "title": "女神配對計劃2最後約會｜何沛珈街市買魚遭檔主催婚勁爆笑Roxanne親揭曾因負評緊繃：唔知應該要點做好",
@@ -7617,30 +7522,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 277
-    },
-    {
-      "title": "《健康中國》：關於眼睛你應該知道的事！",
-      "title_zh": "《健康中國》：關於眼睛你應該知道的事！",
-      "title_original": "《健康中国》：关于眼睛你应该知道的事！",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9qdEVVRFZaR0MxUGpPVUNmVTVzblVsRktxeE56bXQ5ZUdSSjZ4SlpiLWoySFVhUXA1VjExWV9TOVQwaUYxb0dpTVluYkEwTndlajgydTFB?oc=5",
-      "source": "健康報・健康中國・Sohu",
-      "lang": "zh-CN",
-      "published_at": "2026-12-08T20:22:00+08:00",
-      "published_display": "12/08 20:22",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 278
+      "rank": 274
     },
     {
       "title": "眼科醫師科普：眼藥水開封後使用期限與正確滴用方法",
@@ -7663,7 +7545,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 279
+      "rank": 275
     },
     {
       "title": "恭喜經常唱歌的人，你又積攢了一個長壽優勢",
@@ -7686,7 +7568,30 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 280
+      "rank": 276
+    },
+    {
+      "title": "3個動作改善圓肩駝背 低頭族收藏練習",
+      "title_zh": "3個動作改善圓肩駝背 低頭族收藏練習",
+      "title_original": "3个动作改善圆肩驼背 低头族收藏练习",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9Zei00QmUzaUwwMENyc3pHVEZDS0NudEVwZ1JyYWhWcy03V0RXQUNjRkpsdmdnM3BfSm9FRmhZeUJlRC1HVjBiUDVoNVZ3c211bjhsZzVn?oc=5",
+      "source": "生命時報・健康時報・微博",
+      "lang": "zh-CN",
+      "published_at": "2026-12-08T19:54:53+08:00",
+      "published_display": "12/08 19:54",
+      "other_sources": [],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心腦血管神經科",
+      "rank": 277
     },
     {
       "title": "比「髒亂的家」和「東西很多的家」還要棘手……想存錢的人在「年末大掃除」時應該優先整理的「地方」——《PRESIDENT Online》（《PRESIDENT》線上版）｜｢汚い家｣｢モノが多い家｣よりずっと厄介…お金を貯めたい人が｢年末の大掃除｣で真っ先に片付けるべき\"場所\" - PRESIDENT Online（プレジデントオンライン）",
@@ -7709,7 +7614,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 281
+      "rank": 278
     },
     {
       "title": "新制勞退委外投資500億元 5家代操業者出爐",
@@ -7732,7 +7637,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 282
+      "rank": 279
     },
     {
       "title": "台灣智慧航管全面升級 桃機將建第二塔台",
@@ -7755,7 +7660,30 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 283
+      "rank": 280
+    },
+    {
+      "title": "從「中國製造」到「中國信任」——寫在「十五五」開局之年：一個案例的時代答案",
+      "title_zh": "從「中國製造」到「中國信任」——寫在「十五五」開局之年：一個案例的時代答案",
+      "title_original": "从“中国制造”到“中国信任”——写在“十五五”开局之年：一个案例的时代答案",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFAxUk1YOVFHWHh2NVpLZzNOMjVGdzBXbkhPQ0xFNWRJUllERlFqdFptTDhJc3pzdFYwSEZ3RnItNktvUXI2YWV6UQ?oc=5",
+      "source": "健康報・健康中國・鳳凰網",
+      "lang": "zh-CN",
+      "published_at": "2026-12-08T18:02:31+08:00",
+      "published_display": "12/08 18:02",
+      "other_sources": [],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心腦血管神經科",
+      "rank": 281
     },
     {
       "title": "助染愛滋泰籍母子返鄉 柯淑瑜獲頒防疫績優獎",
@@ -7778,7 +7706,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 284
+      "rank": 282
     },
     {
       "title": "圖片 | 進軍美國→成為沒落商場的救世主……將空置區域改造成一日遊樂園的日本「娛樂設施」名稱 - PRESIDENT Online（社長線上）｜画像 | アメリカ進出→廃れたモールの救世主に…空き区画を一日遊べる場所に変えた日本の｢娯楽施設｣の名前 - PRESIDENT Online（プレジデントオンライン）",
@@ -7801,7 +7729,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 285
+      "rank": 283
     },
     {
       "title": "【全民提素養 肥衛話健康】中國公民健康素養66條——基本知識與技能（55）",
@@ -7824,7 +7752,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 286
+      "rank": 284
     },
     {
       "title": "台北12月連4天破30度寫歷史 9日起轉涼有雨",
@@ -7847,7 +7775,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 287
+      "rank": 285
     },
     {
       "title": "中國醫學科學院成立70周年高質量發展會議舉行 劉國中出席並講話",
@@ -7870,7 +7798,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 288
+      "rank": 286
     },
     {
       "title": "唐氏症基金會推4款春節公益禮盒 年節送禮支持身心障礙者",
@@ -7893,6 +7821,52 @@
       "academic_capped": false,
       "suggested_department_id": 8,
       "suggested_department_name": "精神科",
+      "rank": 287
+    },
+    {
+      "title": "12月8日普蕊斯漲5.50%，信澳健康中國混合A基金重倉該股",
+      "title_zh": "12月8日普蕊斯漲5.50%，信澳健康中國混合A基金重倉該股",
+      "title_original": "12月8日普蕊斯涨5.50%，信澳健康中国混合A基金重仓该股",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE5HRTQzbUZ6Z2lIX3pUcGlLX0F5N3k5aTRTNmJHUDdlTHFobW12Y2l6ZkxDc3VCX1VlTDhFM1lXbTZneXJGT0R2bmpaYVVHbERmSmJFQnVJdDNmQ1JPeVktaW5B?oc=5",
+      "source": "健康報・健康中國・手機網易網",
+      "lang": "zh-CN",
+      "published_at": "2026-12-08T17:34:41+08:00",
+      "published_display": "12/08 17:34",
+      "other_sources": [],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心腦血管神經科",
+      "rank": 288
+    },
+    {
+      "title": "健康報丨楊建林：讓百姓健康有人管 看病有依靠",
+      "title_zh": "健康報丨楊建林：讓百姓健康有人管 看病有依靠",
+      "title_original": "健康报丨杨建林：让百姓健康有人管 看病有依靠",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE0tUEpZT2l3NkNLbm9WRUNqRk5ZMFJJN1pzS1c0SVJmd244T21LTVBmampDTG03ZElVOVhGc2R5SEt5Xzc1Z25RcUZITkNYWjFacWVEMUFn?oc=5",
+      "source": "健康報・健康中國・news.qq.com",
+      "lang": "zh-CN",
+      "published_at": "2026-12-08T17:33:32+08:00",
+      "published_display": "12/08 17:33",
+      "other_sources": [],
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心腦血管神經科",
       "rank": 289
     },
     {
@@ -7988,15 +7962,15 @@
       "rank": 293
     },
     {
-      "title": "久坐後2個活血動作 坐著可做改善血液循環",
-      "title_zh": "久坐後2個活血動作 坐著可做改善血液循環",
-      "title_original": "久坐后2个活血动作 坐着可做改善血液循环",
+      "title": "圖片 | 昭和電視劇中看到的「白煙」去哪了……超過 100 年的火葬場投訴促成了「連氣味都能消除的另一座焚化爐」——《PRESIDENT Online》（《PRESIDENT Online》）｜画像 | 昭和ドラマで見た｢白い煙｣はどこへ消えたのか…火葬場への100年超の苦情が生んだ｢臭いまで消すもう一つの炉｣ - PRESIDENT Online（プレジデントオンライン）",
+      "title_zh": "圖片 | 昭和電視劇中看到的「白煙」去哪了……超過 100 年的火葬場投訴促成了「連氣味都能消除的另一座焚化爐」——《PRESIDENT Online》（《PRESIDENT Online》）",
+      "title_original": "画像 | 昭和ドラマで見た｢白い煙｣はどこへ消えたのか…火葬場への100年超の苦情が生んだ｢臭いまで消すもう一つの炉｣ - PRESIDENT Online（プレジデントオンライン）",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5jcGIxN2lJSDB3WGZyV3p2SFIwUnozR0NNNDVWczZqUmZGTFdFMnRMTHJub2tGckltYWtmTkdCekk4R2xvUzRZUWRnNHhjVl90bmNxVjZ3?oc=5",
-      "source": "生命時報・健康時報・微博",
-      "lang": "zh-CN",
-      "published_at": "2026-12-08T16:58:42+08:00",
-      "published_display": "12/08 16:58",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOU2ZFTkRRSUVDanJnYzJ6blNzQV9BS290VEY3bHlGMlBOZVFKMWtPMGMtZFF0M0o5QWVqTWRlQ2xPbWNKbFhhYzV0WWRkbGRlMXR4VTRwUmQtWkR5U0FqWWVTc1d6emppSDZ1ajRBN2RDbzUtei1EM3ozRUd1eWIzZzhEcWg3OGhWNlg4MlRJWTdwZlk3VUhxZWZOUHhNWDZnbTlxNXJISklKUFhh?oc=5",
+      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
+      "lang": "ja",
+      "published_at": "2026-12-08T17:00:00+08:00",
+      "published_display": "12/08 17:00",
       "other_sources": [],
       "is_followup": false,
       "previous_date": null,
@@ -8034,29 +8008,6 @@
       "rank": 295
     },
     {
-      "title": "喜報 | 喜獲四項殊榮！浙大婦院吉林醫院受邀出席2026健康中國傳播大會",
-      "title_zh": "喜報 | 喜獲四項殊榮！浙大婦院吉林醫院受邀出席2026健康中國傳播大會",
-      "title_original": "喜报 | 喜获四项殊荣！浙大妇院吉林医院受邀出席2026健康中国传播大会",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE55VUhneDNrRUR0RHpkSkZlNmRPYXVfWFVoaU9PeGhGMHgtSXZRbjJkaGpMeS1aTURGWUFlMlVMai1FcEFFWVlWU1JSRlE2ZGIySS1qYUdB?oc=5",
-      "source": "健康報・健康中國・Sohu",
-      "lang": "zh-CN",
-      "published_at": "2026-12-08T16:35:00+08:00",
-      "published_display": "12/08 16:35",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 296
-    },
-    {
       "title": "每人每天吃掉約127克油！這些病，就是這麼吃出來的",
       "title_zh": "每人每天吃掉約127克油！這些病，就是這麼吃出來的",
       "title_original": "每人每天吃掉约127克油！这些病，就是这么吃出来的",
@@ -8077,7 +8028,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 297
+      "rank": 296
     },
     {
       "title": "「普栓達」可穩定供應 尚無缺藥疑慮",
@@ -8100,7 +8051,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 298
+      "rank": 297
     },
     {
       "title": "「同心共守護 防疫罩得住」疾病管制署感謝76個全國防疫績優個人及團體，匯聚力量共築防疫守護網",
@@ -8123,7 +8074,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 299
+      "rank": 298
     },
     {
       "title": "洗腎免常跑醫院！57歲導演「睡前10分鐘」洗肚子 5年存活近7成",
@@ -8146,7 +8097,7 @@
       "academic_capped": false,
       "suggested_department_id": 7,
       "suggested_department_name": "泌尿腎臟科",
-      "rank": 300
+      "rank": 299
     },
     {
       "title": "網傳「木薯助眠」是誤區！吃完就昏睡其實是你「中毒」了",
@@ -8169,7 +8120,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 301
+      "rank": 300
     },
     {
       "title": "咳嗽也會咳到頭痛！合併4種症狀小心是腦部有病灶",
@@ -8192,7 +8143,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 302
+      "rank": 301
     },
     {
       "title": "受創兒少連好好睡覺都奢侈？專家談寄養陪伴修復、重建安全感",
@@ -8215,7 +8166,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 303
+      "rank": 302
     },
     {
       "title": "女稱罹愛滋約砲捐血 疾管署已報案「真假都可罰」",
@@ -8238,7 +8189,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 304
+      "rank": 303
     },
     {
       "title": "年末總是提不起勁，起床困難、工作效率降？中醫傳授 2 招助遠離年末倦怠症",
@@ -8261,7 +8212,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 305
+      "rank": 304
     },
     {
       "title": "暖冬加劇經前症候群中醫教4招調理- 樂活",
@@ -8284,7 +8235,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 306
+      "rank": 305
     },
     {
       "title": "《美國醫學會期刊》(JAMA) 編輯摘要播客 2026 年 11 月 13 日｜JAMA Editors' Summary Podcast November 13, 2026",
@@ -8307,7 +8258,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 307
+      "rank": 306
     },
     {
       "title": "美國健康保險覆蓋率下降｜US Health Insurance Coverage Declines",
@@ -8330,7 +8281,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 308
+      "rank": 307
     },
     {
       "title": "遊泳耳鼻喉衛生委員會報告｜Report of Committee on Otorhinologic Hygiene of Swimming",
@@ -8353,7 +8304,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 309
+      "rank": 308
     },
     {
       "title": "經核准的通知書格式｜Approved Form of Notice",
@@ -8376,7 +8327,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 310
+      "rank": 309
     },
     {
       "title": "髖部骨折回顧｜A Review of Hip Fractures",
@@ -8399,7 +8350,7 @@
       "academic_capped": false,
       "suggested_department_id": 2,
       "suggested_department_name": "骨科復健科",
-      "rank": 311
+      "rank": 310
     },
     {
       "title": "中醫：大魚際變化可反映脾胃功能 晨起可初步判斷",
@@ -8422,7 +8373,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 312
+      "rank": 311
     },
     {
       "title": "菜市場裡被低估的「健腦高手」！研究：每周吃點，認知受損風險降58%",
@@ -8445,7 +8396,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 313
+      "rank": 312
     },
     {
       "title": "國家臨床研究計畫：巴西臨床研究的新篇章｜The National Clinical Research Program: a new chapter for clinical research in Brazil",
@@ -8468,7 +8419,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 314
+      "rank": 313
     },
     {
       "title": "急性感染和長期病症｜Acute infections and long-term conditions",
@@ -8491,7 +8442,7 @@
       "academic_capped": false,
       "suggested_department_id": 3,
       "suggested_department_name": "胸腔感染科",
-      "rank": 315
+      "rank": 314
     },
     {
       "title": "把說故事的人帶回來｜Bring Back the Storytellers",
@@ -8514,7 +8465,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 316
+      "rank": 315
     },
     {
       "title": "超越單一悲劇－重新思考美國的產後護理｜Beyond a Single Tragedy — Rethinking Postpartum Care in the United States",
@@ -8537,7 +8488,7 @@
       "academic_capped": false,
       "suggested_department_id": 6,
       "suggested_department_name": "婦產兒科",
-      "rank": 317
+      "rank": 316
     },
     {
       "title": "酸造成的化學性眼損傷｜Chemical Ocular Injury from Acid",
@@ -8560,7 +8511,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 318
+      "rank": 317
     },
     {
       "title": "【評論】線下：為什麼《渥太華憲章》仍然重要｜[Comment] Offline: Why the Ottawa Charter still matters",
@@ -8583,7 +8534,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 319
+      "rank": 318
     },
     {
       "title": "[世界報道]紀念薩布拉和莎蒂拉｜[World Report] Remembering Sabra and Shatila",
@@ -8606,7 +8557,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 320
+      "rank": 319
     },
     {
       "title": "[觀點] Ramani Atkuri：印度農村永遠的樂觀主義者｜[Perspectives] Ramani Atkuri: a forever optimist in rural India",
@@ -8629,7 +8580,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 321
+      "rank": 320
     },
     {
       "title": "[觀點] 呼籲行動主義與健康正義｜[Perspectives] A call for activism and health justice",
@@ -8652,7 +8603,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 322
+      "rank": 321
     },
     {
       "title": "[觀點] 不當影響｜[Perspectives] Unwarranted influence",
@@ -8675,7 +8626,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 323
+      "rank": 322
     },
     {
       "title": "【通訊】停火一年：加薩病人仍在等待｜[Correspondence] One year since the ceasefire: Gaza's patients are still waiting",
@@ -8698,7 +8649,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 324
+      "rank": 323
     },
     {
       "title": "不要讓公共衛生領導人孤立和暴露｜Don’t leave public health leaders isolated and exposed",
@@ -8721,7 +8672,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 325
+      "rank": 324
     },
     {
       "title": "CAR T 後小腸結腸炎和活體藥物的風險｜Post-CAR T enterocolitis and the risks of living drugs",
@@ -8744,7 +8695,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 326
+      "rank": 325
     },
     {
       "title": "2026 年顯著進步｜Notable advances 2026",
@@ -8767,7 +8718,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 327
+      "rank": 326
     },
     {
       "title": "醫學準備好迎接代理人工智慧了嗎？｜Is medicine ready for agentic AI?",
@@ -8790,7 +8741,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 328
+      "rank": 327
     },
     {
       "title": "他克他單抗-達雷妥尤單抗治療復發性或難治性骨髓瘤｜Talquetamab–Daratumumab in Relapsed or Refractory Myeloma",
@@ -8813,30 +8764,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 329
-    },
-    {
-      "title": "JR東日本不再是「鐵路公司」……一邊說「鐵路不是成本」，一邊持續造成通勤、通學不便的矛盾——《PRESIDENT Online》（《PRESIDENT》線上版）｜JR東日本はもはや｢鉄道会社｣ではない…｢鉄道はコストではない｣と言いながら通勤･通学を不便にし続ける矛盾 - PRESIDENT Online（プレジデントオンライン）",
-      "title_zh": "JR東日本不再是「鐵路公司」……一邊說「鐵路不是成本」，一邊持續造成通勤、通學不便的矛盾——《PRESIDENT Online》（《PRESIDENT》線上版）",
-      "title_original": "JR東日本はもはや｢鉄道会社｣ではない…｢鉄道はコストではない｣と言いながら通勤･通学を不便にし続ける矛盾 - PRESIDENT Online（プレジデントオンライン）",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5oNW9fWnhrZ1hpTFAwZGFzQzBxNmE0NUxULS04WTlSVnZUZGlhRlI1X1lxQTE5eDNseHRGeDM2TjdPVl9yd2FmZ3VNYnJpcVoyNDd2RHRLaF8?oc=5",
-      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
-      "lang": "ja",
-      "published_at": "2026-12-09T06:00:00+08:00",
-      "published_display": "12/09 06:00",
-      "other_sources": [],
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "stars": 1,
-      "score": -2.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心腦血管神經科",
-      "rank": 330
+      "rank": 328
     },
     {
       "title": "高鐵新世代列車N700ST 首次全線測試成功",
@@ -8859,7 +8787,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 331
+      "rank": 329
     },
     {
       "title": "長榮航空推會員共享帳戶 機票兌換及升等更靈活",
@@ -8882,7 +8810,7 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心腦血管神經科",
-      "rank": 332
+      "rank": 330
     },
     {
       "title": "氣象預報濕度不等於家中濕度！醫籲過敏、乾眼族群家中必備「這物」",
@@ -8905,7 +8833,7 @@
       "academic_capped": false,
       "suggested_department_id": 4,
       "suggested_department_name": "耳鼻喉眼牙",
-      "rank": 333
+      "rank": 331
     }
   ]
 }
