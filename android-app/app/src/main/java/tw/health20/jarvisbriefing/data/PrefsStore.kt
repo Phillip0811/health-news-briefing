@@ -11,6 +11,7 @@ import java.util.TimeZone
 
 /**
  * 使用者設定與「我的題庫」儲存中心（使用 Android SharedPreferences）
+ * 支援離線保留與 Google Drive 雙向同步（含刪除墓碑追蹤、最後更新時間合併）
  */
 class PrefsStore(context: Context) {
 
@@ -58,7 +59,7 @@ class PrefsStore(context: Context) {
         get() = prefs.getBoolean(KEY_LIGHT_THEME, false)
         set(value) = prefs.edit().putBoolean(KEY_LIGHT_THEME, value).apply()
 
-    /** Google Apps Script 自動備份網址（留空代表尚未啟用雲端自動備份） */
+    /** Google Apps Script 雙向同步＆備份網址 */
     var gdriveWebhookUrl: String
         get() = prefs.getString(KEY_GDRIVE_WEBHOOK_URL, "") ?: ""
         set(value) = prefs.edit().putString(KEY_GDRIVE_WEBHOOK_URL, value.trim()).apply()
@@ -73,6 +74,11 @@ class PrefsStore(context: Context) {
         get() = prefs.getString(KEY_LAST_BACKUP_STATUS, "尚未備份") ?: "尚未備份"
         set(value) = prefs.edit().putString(KEY_LAST_BACKUP_STATUS, value).apply()
 
+    /** 最近一次題庫雲端雙向同步狀態 */
+    var lastSyncStatus: String
+        get() = prefs.getString(KEY_LAST_SYNC_STATUS, "尚未同步") ?: "尚未同步"
+        set(value) = prefs.edit().putString(KEY_LAST_SYNC_STATUS, value).apply()
+
     /** 讀取所有已收入「我的題庫」的新聞清單（依收錄時間由新到舊排序） */
     fun getSavedTopics(): List<SavedTopicItem> {
         val raw = prefs.getString(KEY_SAVED_TOPICS_JSON, null) ?: return emptyList()
@@ -83,6 +89,10 @@ class PrefsStore(context: Context) {
                     val o = arr.optJSONObject(i) ?: continue
                     val link = o.optString("link", "")
                     if (link.isBlank()) continue
+                    val savedAtMs = o.optLong("savedAtMs", 0L)
+                    val updatedAtMs = o.optLong("updatedAtMs", savedAtMs).let {
+                        if (it > 0L) it else savedAtMs
+                    }
                     add(
                         SavedTopicItem(
                             link = link,
@@ -96,7 +106,9 @@ class PrefsStore(context: Context) {
                             deptId = o.optInt("deptId", 1),
                             deptName = o.optString("deptName", "心腦血管神經科"),
                             savedDate = o.optString("savedDate", ""),
-                            savedAtMs = o.optLong("savedAtMs", 0L)
+                            savedAtMs = savedAtMs,
+                            updatedAtMs = updatedAtMs,
+                            note = o.optString("note", "")
                         )
                     )
                 }
@@ -113,8 +125,10 @@ class PrefsStore(context: Context) {
     /** 切換收入或移出「我的題庫」 */
     fun toggleTopicBank(article: NewsArticle, deptId: Int, deptName: String): Map<String, SavedTopicItem> {
         val current = getSavedTopics().associateBy { it.link }.toMutableMap()
+        val nowMs = System.currentTimeMillis()
         if (current.containsKey(article.link)) {
             current.remove(article.link)
+            markDeletedTombstone(article.link, nowMs)
         } else {
             val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
                 timeZone = TimeZone.getTimeZone("Asia/Taipei")
@@ -130,9 +144,12 @@ class PrefsStore(context: Context) {
                 stars = article.stars,
                 deptId = deptId,
                 deptName = deptName,
-                savedDate = sdf.format(Date()),
-                savedAtMs = System.currentTimeMillis()
+                savedDate = sdf.format(Date(nowMs)),
+                savedAtMs = nowMs,
+                updatedAtMs = nowMs,
+                note = ""
             )
+            clearDeletedTombstone(article.link)
         }
         persistSavedTopics(current.values.toList())
         return current
@@ -142,7 +159,11 @@ class PrefsStore(context: Context) {
     fun updateTopicDepartment(link: String, deptId: Int, deptName: String): Map<String, SavedTopicItem> {
         val current = getSavedTopics().associateBy { it.link }.toMutableMap()
         val existing = current[link] ?: return current
-        current[link] = existing.copy(deptId = deptId, deptName = deptName)
+        current[link] = existing.copy(
+            deptId = deptId,
+            deptName = deptName,
+            updatedAtMs = System.currentTimeMillis()
+        )
         persistSavedTopics(current.values.toList())
         return current
     }
@@ -151,8 +172,160 @@ class PrefsStore(context: Context) {
     fun removeTopic(link: String): Map<String, SavedTopicItem> {
         val current = getSavedTopics().associateBy { it.link }.toMutableMap()
         current.remove(link)
+        markDeletedTombstone(link, System.currentTimeMillis())
         persistSavedTopics(current.values.toList())
         return current
+    }
+
+    /** 組合要上傳給 Google Drive 雙向同步的 JSON 物件（含有效題庫與 30 天內刪除標記） */
+    fun buildSyncTopicsJson(): JSONObject {
+        val topicsObj = JSONObject()
+        val savedMap = getSavedTopicMap()
+        savedMap.values.forEach { itItem ->
+            topicsObj.put(
+                itItem.link,
+                JSONObject().apply {
+                    put("link", itItem.link)
+                    put("titleZh", itItem.titleZh)
+                    put("titleOriginal", itItem.titleOriginal)
+                    put("summary", itItem.summary)
+                    put("source", itItem.source)
+                    put("lang", itItem.lang)
+                    put("publishedDisplay", itItem.publishedDisplay)
+                    put("stars", itItem.stars)
+                    put("deptId", itItem.deptId)
+                    put("deptName", itItem.deptName)
+                    put("savedDate", itItem.savedDate)
+                    put("savedAtMs", itItem.savedAtMs)
+                    put("updatedAtMs", itItem.updatedAtMs)
+                    put("note", itItem.note)
+                    put("deleted", false)
+                }
+            )
+        }
+
+        val tombstones = getDeletedTombstones()
+        tombstones.forEach { (link, delTs) ->
+            val active = savedMap[link]
+            if (active == null || delTs > active.updatedAtMs) {
+                topicsObj.put(
+                    link,
+                    JSONObject().apply {
+                        put("link", link)
+                        put("deleted", true)
+                        put("updatedAtMs", delTs)
+                    }
+                )
+            }
+        }
+        return topicsObj
+    }
+
+    /**
+     * 套用雲端回傳的合併題庫結果（依 updatedAtMs 最後異動者勝出，不蓋掉同步期間的新操作）
+     */
+    fun applyCloudSyncTopics(cloudTopicsObj: JSONObject): Map<String, SavedTopicItem> {
+        val localSaved = getSavedTopicMap()
+        val localDeleted = getDeletedTombstones()
+        val nextSaved = linkedMapOf<String, SavedTopicItem>()
+        val nextDeleted = linkedMapOf<String, Long>()
+        val validDeptMap = DEFAULT_DEPARTMENTS.associateBy { it.id }
+
+        val keys = cloudTopicsObj.keys()
+        while (keys.hasNext()) {
+            val link = keys.next()
+            val rec = cloudTopicsObj.optJSONObject(link) ?: continue
+            val cloudTs = rec.optLong("updatedAtMs", rec.optLong("savedAtMs", 0L))
+            val locActive = localSaved[link]
+            val locActiveTs = locActive?.updatedAtMs ?: -1L
+            val locDelTs = localDeleted[link] ?: 0L
+            val locMaxTs = maxOf(locActiveTs, locDelTs)
+
+            if (locMaxTs > cloudTs) {
+                if (locDelTs >= locActiveTs) {
+                    nextDeleted[link] = locDelTs
+                } else if (locActive != null) {
+                    nextSaved[link] = locActive
+                }
+                continue
+            }
+
+            if (rec.optBoolean("deleted", false)) {
+                if (cloudTs > 0L) {
+                    nextDeleted[link] = cloudTs
+                }
+                continue
+            }
+
+            val rawDeptId = rec.optInt("deptId", 1)
+            val resolvedDept = validDeptMap[rawDeptId] ?: DEFAULT_DEPARTMENTS.first()
+            val sMs = rec.optLong("savedAtMs", cloudTs).let {
+                if (it > 0L) it else System.currentTimeMillis()
+            }
+            val uMs = rec.optLong("updatedAtMs", sMs).let {
+                if (it > 0L) it else sMs
+            }
+
+            nextSaved[link] = SavedTopicItem(
+                link = link,
+                titleZh = rec.optString("titleZh", ""),
+                titleOriginal = rec.optString("titleOriginal", ""),
+                summary = rec.optString("summary", ""),
+                source = rec.optString("source", ""),
+                lang = rec.optString("lang", "zh"),
+                publishedDisplay = rec.optString("publishedDisplay", ""),
+                stars = rec.optInt("stars", 1).coerceIn(1, 5),
+                deptId = resolvedDept.id,
+                deptName = resolvedDept.name,
+                savedDate = rec.optString("savedDate", ""),
+                savedAtMs = sMs,
+                updatedAtMs = uMs,
+                note = rec.optString("note", "")
+            )
+        }
+
+        persistSavedTopics(nextSaved.values.toList())
+        persistDeletedTombstones(nextDeleted)
+        return getSavedTopicMap()
+    }
+
+    private fun getDeletedTombstones(): Map<String, Long> {
+        val raw = prefs.getString(KEY_DELETED_TOPICS_JSON, null) ?: return emptyMap()
+        return try {
+            val obj = JSONObject(raw)
+            val nowMs = System.currentTimeMillis()
+            val out = linkedMapOf<String, Long>()
+            val keys = obj.keys()
+            while (keys.hasNext()) {
+                val k = keys.next()
+                val ts = obj.optLong(k, 0L)
+                if (ts > 0L && (nowMs - ts) <= TOMBSTONE_TTL_MS) {
+                    out[k] = ts
+                }
+            }
+            out
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
+    private fun markDeletedTombstone(link: String, deletedAtMs: Long) {
+        val current = getDeletedTombstones().toMutableMap()
+        current[link] = deletedAtMs
+        persistDeletedTombstones(current)
+    }
+
+    private fun clearDeletedTombstone(link: String) {
+        val current = getDeletedTombstones().toMutableMap()
+        if (current.remove(link) != null) {
+            persistDeletedTombstones(current)
+        }
+    }
+
+    private fun persistDeletedTombstones(map: Map<String, Long>) {
+        val obj = JSONObject()
+        map.forEach { (k, v) -> obj.put(k, v) }
+        prefs.edit().putString(KEY_DELETED_TOPICS_JSON, obj.toString()).apply()
     }
 
     private fun persistSavedTopics(items: List<SavedTopicItem>) {
@@ -171,6 +344,8 @@ class PrefsStore(context: Context) {
                 put("deptName", itItem.deptName)
                 put("savedDate", itItem.savedDate)
                 put("savedAtMs", itItem.savedAtMs)
+                put("updatedAtMs", itItem.updatedAtMs)
+                put("note", itItem.note)
             }
             arr.put(obj)
         }
@@ -190,9 +365,13 @@ class PrefsStore(context: Context) {
         private const val KEY_ONBOARDING_DONE = "onboarding_done"
         private const val KEY_LIGHT_THEME = "light_theme"
         private const val KEY_SAVED_TOPICS_JSON = "saved_topics_json"
+        private const val KEY_DELETED_TOPICS_JSON = "deleted_topics_json"
         private const val KEY_GDRIVE_WEBHOOK_URL = "gdrive_webhook_url"
         private const val KEY_GDRIVE_AUTO_BACKUP = "gdrive_auto_backup"
         private const val KEY_LAST_BACKUP_STATUS = "last_backup_status"
+        private const val KEY_LAST_SYNC_STATUS = "last_sync_status"
+
+        private const val TOMBSTONE_TTL_MS = 30L * 24L * 60L * 60L * 1000L
 
         const val DEFAULT_BASE_URL = "https://phillip0811.github.io/health-news-briefing/"
     }

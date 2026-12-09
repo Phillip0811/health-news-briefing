@@ -531,8 +531,9 @@
         
         <span>🌤️ 台北有毛毛雨，氣溫 21 到 24 度，降雨機率百分之 63</span>
         
-        <span>🕒 更新：12/09 21:03</span>
+        <span>🕒 更新：12/09 21:51</span>
         <span>📰 共 319 則（24 小時內）</span>
+        <span id="headerSyncBadge" style="cursor:pointer;color:#93c5fd;" title="點此設定或檢視雲端同步狀態">☁️ 雲端同步：未設定</span>
       </div>
     </header>
 
@@ -29238,6 +29239,18 @@
           </select>
           <input id="savedSearchInput" class="search-input" type="search" placeholder="搜尋已存標題、來源或備註…">
         </div>
+        <div class="sync-box" style="background:#0f172a;border:1px solid #2a344a;border-radius:12px;padding:12px 14px;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+            <strong style="font-size:16px;color:#38bdf8;">☁️ 電腦＆手機全自動雙向同步</strong>
+            <span id="syncStatusText" style="font-size:14px;color:var(--text-muted);">尚未設定雲端同步網址</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <input id="syncUrlInput" class="search-input" type="url" style="flex:1 1 260px;" placeholder="貼上 Google Apps Script 同步網址 (https://script.google.com/macros/s/.../exec)">
+            <button class="tool-btn primary" id="saveSyncUrlBtn" type="button">儲存並同步</button>
+            <button class="tool-btn" id="syncNowBtn" type="button">🔄 立即同步</button>
+          </div>
+        </div>
+
         <div class="action-row">
           <button class="tool-btn primary" id="exportCsvBtn" type="button">📊 匯出 Excel (CSV)</button>
           <button class="tool-btn" id="copyListBtn" type="button">📋 複製文字清單</button>
@@ -29263,6 +29276,9 @@
   <script>
     (function () {
       const STORAGE_KEY = 'health20_saved_topics_v1';
+      const DELETED_KEY = 'health20_deleted_topics_v1';
+      const SYNC_URL_KEY = 'health20_sync_url_v1';
+      const TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
       const TODAY_DATE = "2026-12-09";
       const DEPARTMENTS = [{"id": 1, "name": "\u5fc3\u8166\u8840\u7ba1\u795e\u7d93\u79d1"}, {"id": 2, "name": "\u9aa8\u79d1\u5fa9\u5065\u79d1"}, {"id": 3, "name": "\u809d\u81bd\u8178\u80c3\u65b0\u9673\u4ee3\u8b1d"}, {"id": 4, "name": "\u80f8\u8154\u611f\u67d3\u79d1"}, {"id": 5, "name": "\u8033\u9f3b\u5589\u773c\u7259"}, {"id": 6, "name": "\u76ae\u819a\u79d1"}, {"id": 7, "name": "\u5a66\u7522\u5152\u79d1"}, {"id": 8, "name": "\u6ccc\u5c3f\u814e\u81df\u79d1"}, {"id": 9, "name": "\u7cbe\u795e\u79d1"}];
 
@@ -29276,7 +29292,15 @@
       const savedGroupsContainer = document.getElementById('savedGroupsContainer');
       const savedDeptFilter = document.getElementById('savedDeptFilter');
       const savedSearchInput = document.getElementById('savedSearchInput');
+      const headerSyncBadge = document.getElementById('headerSyncBadge');
+      const syncStatusText = document.getElementById('syncStatusText');
+      const syncUrlInput = document.getElementById('syncUrlInput');
+      const saveSyncUrlBtn = document.getElementById('saveSyncUrlBtn');
+      const syncNowBtn = document.getElementById('syncNowBtn');
       const toastEl = document.getElementById('toast');
+
+      let syncTimer = null;
+      let syncInFlight = false;
 
       let toastTimer = null;
       function showToast(msg) {
@@ -29305,12 +29329,19 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           const parsed = raw ? JSON.parse(raw) : {};
           if (!parsed || typeof parsed !== 'object') return {};
-          // 若遇到舊版超過 9 科的編號，自動對應到第 1 科避免遺失
+          // 若遇到舊版超過 9 科的編號，自動對應到第 1 科避免遺失，並補齊雙向同步時間戳記
           Object.keys(parsed).forEach(function (k) {
             if (parsed[k] && typeof parsed[k] === 'object') {
               const nid = normalizeDeptId(parsed[k].deptId);
               parsed[k].deptId = nid;
               parsed[k].deptName = deptNameById(nid);
+              if (!parsed[k].savedAtMs) {
+                const parsedMs = parsed[k].savedAt ? Date.parse(parsed[k].savedAt) : 0;
+                parsed[k].savedAtMs = Number.isFinite(parsedMs) && parsedMs > 0 ? parsedMs : 1000;
+              }
+              if (!parsed[k].updatedAtMs) {
+                parsed[k].updatedAtMs = parsed[k].savedAtMs;
+              }
             }
           });
           return parsed;
@@ -29322,6 +29353,205 @@
       function saveSavedMap(map) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(map));
         updateBadgeCount(map);
+      }
+
+      function loadDeletedMap() {
+        try {
+          const raw = localStorage.getItem(DELETED_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          if (!parsed || typeof parsed !== 'object') return {};
+          const now = Date.now();
+          const cleaned = {};
+          Object.keys(parsed).forEach(function (k) {
+            const ts = Number(parsed[k]) || 0;
+            if (ts > 0 && (now - ts) <= TOMBSTONE_TTL_MS) {
+              cleaned[k] = ts;
+            }
+          });
+          return cleaned;
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveDeletedMap(map) {
+        localStorage.setItem(DELETED_KEY, JSON.stringify(map));
+      }
+
+      function markDeletedLink(link) {
+        const del = loadDeletedMap();
+        del[link] = Date.now();
+        saveDeletedMap(del);
+      }
+
+      function clearDeletedLink(link) {
+        const del = loadDeletedMap();
+        if (Object.prototype.hasOwnProperty.call(del, link)) {
+          delete del[link];
+          saveDeletedMap(del);
+        }
+      }
+
+      function setSyncStatus(text, isOk) {
+        if (syncStatusText) {
+          syncStatusText.textContent = text;
+          syncStatusText.style.color = isOk === true ? '#4ade80' : (isOk === false ? '#f87171' : 'var(--text-muted)');
+        }
+        if (headerSyncBadge) {
+          headerSyncBadge.textContent = '☁️ ' + text;
+          headerSyncBadge.style.color = isOk === true ? '#4ade80' : (isOk === false ? '#f87171' : '#93c5fd');
+        }
+      }
+
+      function buildCloudSyncPayload() {
+        const savedMap = loadSavedMap();
+        const delMap = loadDeletedMap();
+        const topics = {};
+        Object.keys(savedMap).forEach(function (link) {
+          const it = savedMap[link];
+          if (!it) return;
+          topics[link] = {
+            link: link,
+            titleZh: it.titleZh || '',
+            titleOriginal: it.titleOrig || it.titleOriginal || '',
+            summary: it.summary || '',
+            source: it.source || '',
+            lang: it.lang || 'zh',
+            publishedDisplay: it.published || it.publishedDisplay || '',
+            stars: Number(it.stars) || 1,
+            deptId: normalizeDeptId(it.deptId),
+            deptName: deptNameById(it.deptId),
+            savedDate: it.savedDate || TODAY_DATE,
+            savedAtMs: Number(it.savedAtMs) || 1000,
+            updatedAtMs: Number(it.updatedAtMs) || Number(it.savedAtMs) || 1000,
+            note: it.note || '',
+            deleted: false
+          };
+        });
+        Object.keys(delMap).forEach(function (link) {
+          const delTs = Number(delMap[link]) || 0;
+          const active = topics[link];
+          if (!active || delTs > (Number(active.updatedAtMs) || 0)) {
+            topics[link] = { link: link, deleted: true, updatedAtMs: delTs };
+          }
+        });
+        return topics;
+      }
+
+      function applyCloudMergedTopics(cloudTopics) {
+        if (!cloudTopics || typeof cloudTopics !== 'object') return;
+        const localSaved = loadSavedMap();
+        const localDeleted = loadDeletedMap();
+        const nextSaved = {};
+        const nextDeleted = {};
+
+        Object.keys(cloudTopics).forEach(function (link) {
+          const rec = cloudTopics[link];
+          if (!rec || typeof rec !== 'object') return;
+          const cloudTs = Number(rec.updatedAtMs || rec.savedAtMs || 0);
+          const locActive = localSaved[link];
+          const locActiveTs = locActive ? Number(locActive.updatedAtMs || locActive.savedAtMs || 0) : -1;
+          const locDelTs = Number(localDeleted[link] || 0);
+          const locMaxTs = Math.max(locActiveTs, locDelTs);
+
+          // 若本機在同步請求期間剛好又有更新異動，保留較新那一方
+          if (locMaxTs > cloudTs) {
+            if (locDelTs >= locActiveTs) {
+              nextDeleted[link] = locDelTs;
+            } else if (locActive) {
+              nextSaved[link] = locActive;
+            }
+            return;
+          }
+
+          if (rec.deleted) {
+            if (cloudTs > 0) nextDeleted[link] = cloudTs;
+            return;
+          }
+
+          const nid = normalizeDeptId(rec.deptId);
+          const sMs = Number(rec.savedAtMs || cloudTs || Date.now());
+          const uMs = Number(rec.updatedAtMs || sMs);
+          nextSaved[link] = {
+            link: link,
+            titleZh: rec.titleZh || '',
+            titleOrig: rec.titleOriginal || rec.titleOrig || '',
+            summary: rec.summary || '',
+            source: rec.source || '',
+            lang: rec.lang || 'zh',
+            published: rec.publishedDisplay || rec.published || '',
+            stars: Number(rec.stars) || 1,
+            deptId: nid,
+            deptName: deptNameById(nid),
+            savedDate: rec.savedDate || TODAY_DATE,
+            savedAt: new Date(sMs).toISOString(),
+            savedAtMs: sMs,
+            updatedAtMs: uMs,
+            note: rec.note || ''
+          };
+        });
+
+        saveSavedMap(nextSaved);
+        saveDeletedMap(nextDeleted);
+        syncDailyCardsUI();
+        if (savedPanel.style.display === 'block') {
+          renderSavedGroups();
+        }
+      }
+
+      function syncTopicsWithCloud(showUserToast) {
+        const syncUrl = (localStorage.getItem(SYNC_URL_KEY) || '').trim();
+        if (!syncUrl) {
+          setSyncStatus('尚未設定雲端同步', null);
+          return Promise.resolve(false);
+        }
+        if (syncInFlight) return Promise.resolve(false);
+        syncInFlight = true;
+        setSyncStatus('正在雙向同步…', null);
+
+        const bodyPayload = JSON.stringify({
+          action: 'sync_topics',
+          topics: buildCloudSyncPayload()
+        });
+
+        return fetch(syncUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: bodyPayload
+        })
+          .then(function (resp) {
+            if (!resp.ok) throw new Error('HTTP ' + resp.status);
+            return resp.json();
+          })
+          .then(function (data) {
+            if (!data || !data.ok || !data.topics) {
+              throw new Error((data && data.error) || '雲端回應格式錯誤');
+            }
+            applyCloudMergedTopics(data.topics);
+            const now = new Date();
+            const hhmm = String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+            const totalActive = Object.keys(loadSavedMap()).length;
+            setSyncStatus('已雙向同步（' + hhmm + '｜共 ' + totalActive + ' 則）', true);
+            if (showUserToast) showToast('☁️ 電腦與手機題庫已完成雙向同步（共 ' + totalActive + ' 則）');
+            return true;
+          })
+          .catch(function (err) {
+            setSyncStatus('同步失敗（' + (err.message || '請檢查網址') + '）', false);
+            if (showUserToast) showToast('雲端同步失敗，請確認 Apps Script 已重新部署為最新程式碼');
+            return false;
+          })
+          .finally(function () {
+            syncInFlight = false;
+          });
+      }
+
+      function scheduleCloudSync() {
+        const syncUrl = (localStorage.getItem(SYNC_URL_KEY) || '').trim();
+        if (!syncUrl) return;
+        if (syncTimer) clearTimeout(syncTimer);
+        syncTimer = setTimeout(function () {
+          syncTopicsWithCloud(false);
+        }, 800);
       }
 
       function updateBadgeCount(map) {
@@ -29385,10 +29615,13 @@
           if (savedMap[link]) {
             delete savedMap[link];
             saveSavedMap(savedMap);
+            markDeletedLink(link);
             syncDailyCardsUI();
+            scheduleCloudSync();
             showToast('已從選題庫移除');
           } else {
             const deptId = Number(deptSelect.value) || 1;
+            const nowMs = Date.now();
             savedMap[link] = {
               link: link,
               titleZh: card.getAttribute('data-title-zh') || '',
@@ -29400,11 +29633,15 @@
               deptId: deptId,
               deptName: deptNameById(deptId),
               savedDate: TODAY_DATE,
-              savedAt: new Date().toISOString(),
+              savedAt: new Date(nowMs).toISOString(),
+              savedAtMs: nowMs,
+              updatedAtMs: nowMs,
               note: ''
             };
             saveSavedMap(savedMap);
+            clearDeletedLink(link);
             syncDailyCardsUI();
+            scheduleCloudSync();
             showToast('已收入「' + deptId + ' ' + deptNameById(deptId) + '」');
           }
         });
@@ -29415,7 +29652,9 @@
             const deptId = Number(deptSelect.value) || 1;
             savedMap[link].deptId = deptId;
             savedMap[link].deptName = deptNameById(deptId);
+            savedMap[link].updatedAtMs = Date.now();
             saveSavedMap(savedMap);
+            scheduleCloudSync();
             showToast('已更新科別為「' + deptId + ' ' + deptNameById(deptId) + '」');
           }
         });
@@ -29485,7 +29724,7 @@
             titleLink.textContent = item.titleZh || item.titleOrig;
             cardEl.appendChild(titleLink);
 
-            if (item.lang === 'en' && item.titleOrig && item.titleOrig !== item.titleZh) {
+            if ((item.lang === 'en' || item.lang === 'ja') && item.titleOrig && item.titleOrig !== item.titleZh) {
               const enLink = document.createElement('a');
               enLink.className = 'news-title-en';
               enLink.href = item.link;
@@ -29513,9 +29752,11 @@
                 const newId = Number(deptSelect.value) || 1;
                 map[item.link].deptId = newId;
                 map[item.link].deptName = deptNameById(newId);
+                map[item.link].updatedAtMs = Date.now();
                 saveSavedMap(map);
                 syncDailyCardsUI();
                 renderSavedGroups();
+                scheduleCloudSync();
                 showToast('已改分至「' + newId + ' ' + deptNameById(newId) + '」');
               }
             });
@@ -29529,7 +29770,9 @@
               const map = loadSavedMap();
               if (map[item.link]) {
                 map[item.link].note = noteInput.value;
+                map[item.link].updatedAtMs = Date.now();
                 saveSavedMap(map);
+                scheduleCloudSync();
               }
             });
 
@@ -29541,8 +29784,10 @@
               const map = loadSavedMap();
               delete map[item.link];
               saveSavedMap(map);
+              markDeletedLink(item.link);
               syncDailyCardsUI();
               renderSavedGroups();
+              scheduleCloudSync();
               showToast('已從選題庫移除');
             });
 
@@ -29571,7 +29816,15 @@
         dailyPanel.style.display = 'none';
         savedPanel.style.display = 'block';
         renderSavedGroups();
+        syncTopicsWithCloud(false);
       });
+
+      if (headerSyncBadge) {
+        headerSyncBadge.addEventListener('click', function () {
+          tabSavedBtn.click();
+          if (syncUrlInput) syncUrlInput.focus();
+        });
+      }
 
       savedDeptFilter.addEventListener('change', renderSavedGroups);
       savedSearchInput.addEventListener('input', renderSavedGroups);
@@ -29608,7 +29861,7 @@
             deptNameById(it.deptId),
             it.stars + '星',
             it.titleZh,
-            it.lang === 'en' ? it.titleOrig : '',
+            (it.lang === 'en' || it.lang === 'ja') ? it.titleOrig : '',
             it.source,
             it.published,
             it.savedDate,
@@ -29715,6 +29968,59 @@
           });
         });
       }
+
+      // 初始化雲端雙向同步網址（支援從 ?sync=<網址> 快速帶入），並於開頁時自動雙向同步一次
+      (function initCloudSync() {
+        try {
+          const urlParams = new URLSearchParams(window.location.search);
+          const syncParam = (urlParams.get('sync') || '').trim();
+          if (syncParam && syncParam.indexOf('https://') === 0) {
+            localStorage.setItem(SYNC_URL_KEY, syncParam);
+            if (window.history && window.history.replaceState) {
+              urlParams.delete('sync');
+              const cleanQs = urlParams.toString();
+              window.history.replaceState({}, document.title, window.location.pathname + (cleanQs ? '?' + cleanQs : ''));
+            }
+          }
+        } catch (e) {}
+
+        const savedSyncUrl = (localStorage.getItem(SYNC_URL_KEY) || '').trim();
+        if (syncUrlInput) syncUrlInput.value = savedSyncUrl;
+
+        if (saveSyncUrlBtn) {
+          saveSyncUrlBtn.addEventListener('click', function () {
+            const val = (syncUrlInput ? syncUrlInput.value : '').trim();
+            if (!val) {
+              localStorage.removeItem(SYNC_URL_KEY);
+              setSyncStatus('已清除雲端同步網址', null);
+              showToast('已關閉雲端雙向同步');
+              return;
+            }
+            if (val.indexOf('https://') !== 0) {
+              showToast('請輸入有效的 https://script.google.com/... 網址');
+              return;
+            }
+            localStorage.setItem(SYNC_URL_KEY, val);
+            syncTopicsWithCloud(true);
+          });
+        }
+
+        if (syncNowBtn) {
+          syncNowBtn.addEventListener('click', function () {
+            const val = (syncUrlInput ? syncUrlInput.value : '').trim();
+            if (val && val.indexOf('https://') === 0) {
+              localStorage.setItem(SYNC_URL_KEY, val);
+            }
+            syncTopicsWithCloud(true);
+          });
+        }
+
+        if (savedSyncUrl) {
+          syncTopicsWithCloud(false);
+        } else {
+          setSyncStatus('尚未設定雲端同步', null);
+        }
+      })();
 
       // 初次載入頁面時同步狀態
       syncDailyCardsUI();

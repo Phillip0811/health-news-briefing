@@ -63,7 +63,9 @@ data class SavedTopicItem(
     val deptId: Int,
     val deptName: String,
     val savedDate: String,
-    val savedAtMs: Long
+    val savedAtMs: Long,
+    val updatedAtMs: Long = savedAtMs,
+    val note: String = ""
 )
 
 /**

@@ -59,8 +59,8 @@ import kotlin.math.roundToInt
  * 設定頁：
  * - 介面配色切換（深色模式 / 白天明亮模式）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
- * - Google Drive 每日自動備份設定、立即測試與直接存檔到手機 Google 雲端硬碟
- * - 底部「關於健人晨報」版本說明（v1.0.2）與版權宣告
+ * - Google Drive 雙向同步＆每日備份設定、立即測試與直接存檔到手機 Google 雲端硬碟
+ * - 底部「關於健人晨報」版本說明（v1.0.6）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -69,7 +69,8 @@ fun SettingsScreen(
     onSaveSettings: (enabled: Boolean, hour: Int, minute: Int, count: Int, speed: Float, url: String) -> Unit,
     onTestPlayNow: () -> Unit,
     onTestAlarm10Sec: () -> Unit,
-    onOpenOnboarding: () -> Unit
+    onOpenOnboarding: () -> Unit,
+    onTopicsSynced: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val prefs = remember { PrefsStore(context) }
@@ -87,6 +88,8 @@ fun SettingsScreen(
     var gdriveWebhookUrl by remember { mutableStateOf(prefs.gdriveWebhookUrl) }
     var backupStatus by remember { mutableStateOf(prefs.lastBackupStatus) }
     var isBackingUp by remember { mutableStateOf(false) }
+    var syncStatus by remember { mutableStateOf(prefs.lastSyncStatus) }
+    var isSyncing by remember { mutableStateOf(false) }
 
     var feedbackMsg by remember { mutableStateOf<String?>(null) }
     var showReleaseDialog by remember { mutableStateOf(false) }
@@ -306,7 +309,7 @@ fun SettingsScreen(
             }
         }
 
-        // 3. Google Drive 每日自動備份
+        // 3. Google Drive 雙向同步＆每日自動備份
         Card(
             colors = CardDefaults.cardColors(containerColor = palette.card),
             border = BorderStroke(1.dp, palette.border),
@@ -324,13 +327,13 @@ fun SettingsScreen(
                 ) {
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
-                            text = "☁️ Google Drive 每日自動備份",
+                            text = "☁️ Google Drive 雙向同步＆每日備份",
                             color = palette.text,
                             fontSize = 17.sp,
                             fontWeight = FontWeight.Bold
                         )
                         Text(
-                            text = "播報結束後自動把「我的題庫」與今日新聞備份到雲端硬碟",
+                            text = "填入同一組 Apps Script 網址，即可自動與電腦網頁版雙向同步「我的題庫」，並於每日播報後自動備份",
                             color = palette.textMuted,
                             fontSize = 13.sp
                         )
@@ -344,14 +347,44 @@ fun SettingsScreen(
                 OutlinedTextField(
                     value = gdriveWebhookUrl,
                     onValueChange = { gdriveWebhookUrl = it },
-                    label = { Text("Google Apps Script 備份網址") },
+                    label = { Text("Google Apps Script 同步／備份網址") },
                     placeholder = { Text("https://script.google.com/macros/s/.../exec") },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
 
                 Text(
-                    text = "狀態：$backupStatus",
+                    text = "題庫同步：$syncStatus",
+                    color = palette.primary,
+                    fontSize = 14.sp,
+                    fontWeight = FontWeight.SemiBold
+                )
+
+                Button(
+                    onClick = {
+                        prefs.gdriveWebhookUrl = gdriveWebhookUrl
+                        scope.launch {
+                            isSyncing = true
+                            val (ok, msg) = GoogleDriveBackup.syncTopicsTwoWay(context)
+                            syncStatus = msg
+                            if (ok) onTopicsSynced()
+                            isSyncing = false
+                        }
+                    },
+                    enabled = !isSyncing,
+                    colors = ButtonDefaults.buttonColors(containerColor = palette.primary),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = if (isSyncing) "雙向同步題庫中…" else "🔄 立即雲端雙向同步題庫",
+                        color = palette.onPrimary,
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+
+                Text(
+                    text = "每日備份：$backupStatus",
                     color = palette.textMuted,
                     fontSize = 14.sp
                 )
@@ -518,7 +551,10 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.5（目前版本）\n" +
+                    text = "● v1.0.6（目前版本）\n" +
+                        "・新增「電腦網頁版 ↔ 手機 App」全自動雲端雙向同步題庫（透過 Google Drive Apps Script）\n" +
+                        "・支援跨裝置新增、改科別、備註保留與移除同步（自動防衝突合併）\n\n" +
+                        "● v1.0.5\n" +
                         "・新增第 3 科「肝膽腸胃新陳代謝」（共 9 大醫療科別）\n" +
                         "・修正並強化《神隱少女・千與千尋》開場進場音樂播放相容性\n" +
                         "・語音晨報升級為精選前 60 則且不報來源，節省收聽時間\n" +
@@ -623,7 +659,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.5）",
+                        text = "Release 版本說明（v1.0.6）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

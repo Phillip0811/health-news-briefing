@@ -15,9 +15,10 @@ import java.util.Locale
 import java.util.TimeZone
 
 /**
- * Google Drive 備份工具：
- * 1. 可產生包含「我的題庫（含 8 大科別）」與今日最新晨報 JSON 的完整備份檔案。
- * 2. 若使用者在設定頁填寫 Google Apps Script 備份網址，每日播報結束後自動上傳到 Google Drive。
+ * Google Drive 雙向同步＆備份工具：
+ * 1. 可產生包含「我的題庫（含 9 大科別）」與今日最新晨報 JSON 的完整備份檔案。
+ * 2. 若使用者在設定頁填寫 Google Apps Script 網址，除每日播報後自動備份外，
+ *    也能與電腦網頁版進行「全自動雲端雙向同步題庫」。
  */
 object GoogleDriveBackup {
 
@@ -47,6 +48,7 @@ object GoogleDriveBackup {
                     put("publishedDisplay", t.publishedDisplay)
                     put("savedDate", t.savedDate)
                     put("link", t.link)
+                    put("note", t.note)
                 }
             )
         }
@@ -123,6 +125,48 @@ object GoogleDriveBackup {
         }
     }
 
+    /**
+     * 與電腦網頁版共用 Google Drive 題庫檔案，進行全自動雙向合併同步（LWW 防衝突）
+     */
+    suspend fun syncTopicsTwoWay(context: Context): Pair<Boolean, String> = withContext(Dispatchers.IO) {
+        val prefs = PrefsStore(context)
+        val webhookUrl = prefs.gdriveWebhookUrl.trim()
+        if (webhookUrl.isBlank()) {
+            return@withContext Pair(false, "尚未設定雲端同步網址")
+        }
+
+        val payload = JSONObject().apply {
+            put("action", "sync_topics")
+            put("topics", prefs.buildSyncTopicsJson())
+        }.toString()
+
+        return@withContext try {
+            val responseText = postJsonFollowingRedirects(webhookUrl, payload)
+            val root = JSONObject(responseText)
+            val ok = root.optBoolean("ok", false)
+            val cloudTopics = root.optJSONObject("topics")
+            val timeNow = SimpleDateFormat("MM/dd HH:mm", Locale.US).apply {
+                timeZone = TimeZone.getTimeZone("Asia/Taipei")
+            }.format(Date())
+
+            if (ok && cloudTopics != null) {
+                val merged = prefs.applyCloudSyncTopics(cloudTopics)
+                val msg = "已與雲端雙向同步（$timeNow，共 ${merged.size} 則）"
+                prefs.lastSyncStatus = msg
+                Pair(true, msg)
+            } else {
+                val errDetail = root.optString("error", "回應異常")
+                val msg = "同步回應異常（$timeNow：$errDetail）"
+                prefs.lastSyncStatus = msg
+                Pair(false, msg)
+            }
+        } catch (e: Exception) {
+            val msg = "同步失敗：${e.javaClass.simpleName}"
+            prefs.lastSyncStatus = msg
+            Pair(false, msg)
+        }
+    }
+
     private fun postJsonFollowingRedirects(urlStr: String, jsonBody: String): String {
         var currentUrl = urlStr
         var method = "POST"
@@ -135,7 +179,8 @@ object GoogleDriveBackup {
                 setRequestProperty("User-Agent", "JianRenBriefingAndroid/1.0")
                 if (method == "POST") {
                     doOutput = true
-                    setRequestProperty("Content-Type", "application/json; charset=utf-8")
+                    // 採 text/plain; charset=utf-8 與網頁版一致，避免 Apps Script CORS 問題
+                    setRequestProperty("Content-Type", "text/plain; charset=utf-8")
                 }
             }
             if (method == "POST") {

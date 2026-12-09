@@ -38,6 +38,7 @@ import tw.health20.jarvisbriefing.alarm.AlarmScheduler
 import tw.health20.jarvisbriefing.data.BriefingRepository
 import tw.health20.jarvisbriefing.data.DEFAULT_DEPARTMENTS
 import tw.health20.jarvisbriefing.data.DailyBriefing
+import tw.health20.jarvisbriefing.data.GoogleDriveBackup
 import tw.health20.jarvisbriefing.data.NewsArticle
 import tw.health20.jarvisbriefing.data.PrefsStore
 import tw.health20.jarvisbriefing.service.BriefingPlaybackService
@@ -120,6 +121,16 @@ private fun BriefingAppRoot(
 
     val playbackState by BriefingPlaybackService.playbackState.collectAsState()
 
+    fun syncTopicsWithCloud() {
+        if (prefs.gdriveWebhookUrl.isBlank()) return
+        scope.launch {
+            val (ok, _) = GoogleDriveBackup.syncTopicsTwoWay(context)
+            if (ok) {
+                savedTopicMap = prefs.getSavedTopicMap()
+            }
+        }
+    }
+
     fun refreshTodayData() {
         scope.launch {
             isLoading = true
@@ -134,6 +145,7 @@ private fun BriefingAppRoot(
             }
             isLoading = false
         }
+        syncTopicsWithCloud()
     }
 
     LaunchedEffect(Unit) {
@@ -191,6 +203,7 @@ private fun BriefingAppRoot(
                     onClick = {
                         historyDates = repository.listHistoryDates()
                         currentTab = 1
+                        syncTopicsWithCloud()
                     },
                     icon = { Icon(Icons.Filled.Bookmark, contentDescription = "我的題庫") },
                     label = { Text("我的題庫") }
@@ -220,9 +233,11 @@ private fun BriefingAppRoot(
                     onStopPlayback = { sendPlaybackAction(BriefingPlaybackService.ACTION_STOP) },
                     onToggleTopicBank = { art: NewsArticle, deptId: Int, deptName: String ->
                         savedTopicMap = prefs.toggleTopicBank(art, deptId, deptName)
+                        syncTopicsWithCloud()
                     },
                     onUpdateTopicDepartment = { link: String, deptId: Int, deptName: String ->
                         savedTopicMap = prefs.updateTopicDepartment(link, deptId, deptName)
+                        syncTopicsWithCloud()
                     },
                     onOpenUrl = { url -> openExternalUrl(url) }
                 )
@@ -244,18 +259,22 @@ private fun BriefingAppRoot(
                     onOpenUrl = { url -> openExternalUrl(url) },
                     onToggleTopicBank = { art: NewsArticle, deptId: Int, deptName: String ->
                         savedTopicMap = prefs.toggleTopicBank(art, deptId, deptName)
+                        syncTopicsWithCloud()
                     },
                     onUpdateTopicDepartment = { link: String, deptId: Int, deptName: String ->
                         savedTopicMap = prefs.updateTopicDepartment(link, deptId, deptName)
+                        syncTopicsWithCloud()
                     },
                     onRemoveTopic = { link: String ->
                         savedTopicMap = prefs.removeTopic(link)
+                        syncTopicsWithCloud()
                     }
                 )
 
                 2 -> SettingsScreen(
                     isLightTheme = isLightTheme,
                     onSetLightTheme = { light -> onChangeLightTheme(light) },
+                    onTopicsSynced = { savedTopicMap = prefs.getSavedTopicMap() },
                     onSaveSettings = { enabled, hour, minute, count, speed, url ->
                         prefs.alarmEnabled = enabled
                         prefs.alarmHour = hour
