@@ -551,7 +551,12 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.6（目前版本）\n" +
+                    text = "● v1.0.7（目前版本）\n" +
+                        "・開場音樂換新並優化快取更新機制\n" +
+                        "・晨報語音開場改為「飛哥早安」\n" +
+                        "・排除「後續最新進展」與藥廠公關新聞稿，每日上限 300 則\n" +
+                        "・我的題庫（收藏）自動清理超過 1 年的舊新聞\n\n" +
+                        "● v1.0.6\n" +
                         "・新增「電腦網頁版 ↔ 手機 App」全自動雲端雙向同步題庫（透過 Google Drive Apps Script）\n" +
                         "・支援跨裝置新增、改科別、備註保留與移除同步（自動防衝突合併）\n\n" +
                         "● v1.0.5\n" +
@@ -659,7 +664,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.6）",
+                        text = "Release 版本說明（v1.0.7）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

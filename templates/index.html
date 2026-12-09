@@ -541,7 +541,7 @@
     <section class="audio-box" aria-label="語音晨報">
       <div class="audio-title">🎧 今日語音簡報（前 {{ audio_top_n }} 則重點新聞・精簡免報來源）</div>
       <audio id="introAudio" preload="auto" src="briefing_intro.mp3" style="display:none;"></audio>
-      <button class="intro-play-btn" id="playWithIntroBtn" type="button">🎵 播放晨報（含《神隱少女》開場音樂）</button>
+      <button class="intro-play-btn" id="playWithIntroBtn" type="button">🎵 播放晨報（含開場音樂）</button>
       <audio id="briefingAudio" controls preload="none" src="briefing.mp3">
         您的瀏覽器不支援語音播放，請直接下載 <a href="briefing.mp3">briefing.mp3</a>。
       </audio>
@@ -701,6 +701,7 @@
       const DELETED_KEY = 'health20_deleted_topics_v1';
       const SYNC_URL_KEY = 'health20_sync_url_v1';
       const TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+      const TOPIC_RETENTION_MS = 365 * 24 * 60 * 60 * 1000;
       const TODAY_DATE = {{ date_display | tojson }};
       const DEPARTMENTS = {{ departments | tojson }};
 
@@ -746,26 +747,50 @@
         return found ? Number(found.id) : (DEPARTMENTS[0] ? Number(DEPARTMENTS[0].id) : 1);
       }
 
+      function isTopicExpiredOverOneYear(item, nowMs) {
+        if (!item || typeof item !== 'object') return false;
+        let ts = Number(item.savedAtMs || 0);
+        if (!ts && item.savedAt) {
+          const parsed = Date.parse(item.savedAt);
+          if (Number.isFinite(parsed) && parsed > 0) ts = parsed;
+        }
+        if (!ts && item.savedDate) {
+          const parsedDate = Date.parse(item.savedDate + 'T00:00:00+08:00');
+          if (Number.isFinite(parsedDate) && parsedDate > 0) ts = parsedDate;
+        }
+        return ts > 0 && (nowMs - ts) > TOPIC_RETENTION_MS;
+      }
+
       function loadSavedMap() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           const parsed = raw ? JSON.parse(raw) : {};
           if (!parsed || typeof parsed !== 'object') return {};
-          // 若遇到舊版超過 9 科的編號，自動對應到第 1 科避免遺失，並補齊雙向同步時間戳記
+          const nowMs = Date.now();
+          let pruned = false;
+          // 若遇到舊版超過 9 科的編號，自動對應到第 1 科；並自動清理超過 1 年（365 天）的舊新聞
           Object.keys(parsed).forEach(function (k) {
             if (parsed[k] && typeof parsed[k] === 'object') {
-              const nid = normalizeDeptId(parsed[k].deptId);
-              parsed[k].deptId = nid;
-              parsed[k].deptName = deptNameById(nid);
               if (!parsed[k].savedAtMs) {
                 const parsedMs = parsed[k].savedAt ? Date.parse(parsed[k].savedAt) : 0;
                 parsed[k].savedAtMs = Number.isFinite(parsedMs) && parsedMs > 0 ? parsedMs : 1000;
               }
+              if (isTopicExpiredOverOneYear(parsed[k], nowMs)) {
+                delete parsed[k];
+                pruned = true;
+                return;
+              }
+              const nid = normalizeDeptId(parsed[k].deptId);
+              parsed[k].deptId = nid;
+              parsed[k].deptName = deptNameById(nid);
               if (!parsed[k].updatedAtMs) {
                 parsed[k].updatedAtMs = parsed[k].savedAtMs;
               }
             }
           });
+          if (pruned) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(parsed));
+          }
           return parsed;
         } catch (e) {
           return {};
@@ -866,6 +891,7 @@
         const localDeleted = loadDeletedMap();
         const nextSaved = {};
         const nextDeleted = {};
+        const nowMs = Date.now();
 
         Object.keys(cloudTopics).forEach(function (link) {
           const rec = cloudTopics[link];
@@ -880,7 +906,7 @@
           if (locMaxTs > cloudTs) {
             if (locDelTs >= locActiveTs) {
               nextDeleted[link] = locDelTs;
-            } else if (locActive) {
+            } else if (locActive && !isTopicExpiredOverOneYear(locActive, nowMs)) {
               nextSaved[link] = locActive;
             }
             return;
@@ -888,6 +914,10 @@
 
           if (rec.deleted) {
             if (cloudTs > 0) nextDeleted[link] = cloudTs;
+            return;
+          }
+
+          if (isTopicExpiredOverOneYear(rec, nowMs)) {
             return;
           }
 

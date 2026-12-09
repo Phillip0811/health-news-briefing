@@ -79,10 +79,12 @@ class PrefsStore(context: Context) {
         get() = prefs.getString(KEY_LAST_SYNC_STATUS, "尚未同步") ?: "尚未同步"
         set(value) = prefs.edit().putString(KEY_LAST_SYNC_STATUS, value).apply()
 
-    /** 讀取所有已收入「我的題庫」的新聞清單（依收錄時間由新到舊排序） */
+    /** 讀取所有已收入「我的題庫」的新聞清單（自動移除超過 1 年的舊新聞，依收錄時間由新到舊排序） */
     fun getSavedTopics(): List<SavedTopicItem> {
         val raw = prefs.getString(KEY_SAVED_TOPICS_JSON, null) ?: return emptyList()
-        return try {
+        val nowMs = System.currentTimeMillis()
+        var prunedExpired = false
+        val items = try {
             val arr = JSONArray(raw)
             buildList {
                 for (i in 0 until arr.length()) {
@@ -90,6 +92,11 @@ class PrefsStore(context: Context) {
                     val link = o.optString("link", "")
                     if (link.isBlank()) continue
                     val savedAtMs = o.optLong("savedAtMs", 0L)
+                    val savedDate = o.optString("savedDate", "")
+                    if (isExpiredOverOneYear(savedAtMs, savedDate, nowMs)) {
+                        prunedExpired = true
+                        continue
+                    }
                     val updatedAtMs = o.optLong("updatedAtMs", savedAtMs).let {
                         if (it > 0L) it else savedAtMs
                     }
@@ -105,7 +112,7 @@ class PrefsStore(context: Context) {
                             stars = o.optInt("stars", 1),
                             deptId = o.optInt("deptId", 1),
                             deptName = o.optString("deptName", "心腦血管神經科"),
-                            savedDate = o.optString("savedDate", ""),
+                            savedDate = savedDate,
                             savedAtMs = savedAtMs,
                             updatedAtMs = updatedAtMs,
                             note = o.optString("note", "")
@@ -116,6 +123,10 @@ class PrefsStore(context: Context) {
         } catch (_: Exception) {
             emptyList()
         }
+        if (prunedExpired) {
+            persistSavedTopics(items)
+        }
+        return items
     }
 
     /** 取得以原文網址為 Key 的題庫查詢表 */
@@ -230,6 +241,7 @@ class PrefsStore(context: Context) {
         val nextSaved = linkedMapOf<String, SavedTopicItem>()
         val nextDeleted = linkedMapOf<String, Long>()
         val validDeptMap = DEFAULT_DEPARTMENTS.associateBy { it.id }
+        val nowMs = System.currentTimeMillis()
 
         val keys = cloudTopicsObj.keys()
         while (keys.hasNext()) {
@@ -244,7 +256,7 @@ class PrefsStore(context: Context) {
             if (locMaxTs > cloudTs) {
                 if (locDelTs >= locActiveTs) {
                     nextDeleted[link] = locDelTs
-                } else if (locActive != null) {
+                } else if (locActive != null && !isExpiredOverOneYear(locActive.savedAtMs, locActive.savedDate, nowMs)) {
                     nextSaved[link] = locActive
                 }
                 continue
@@ -260,7 +272,11 @@ class PrefsStore(context: Context) {
             val rawDeptId = rec.optInt("deptId", 1)
             val resolvedDept = validDeptMap[rawDeptId] ?: DEFAULT_DEPARTMENTS.first()
             val sMs = rec.optLong("savedAtMs", cloudTs).let {
-                if (it > 0L) it else System.currentTimeMillis()
+                if (it > 0L) it else nowMs
+            }
+            val savedDate = rec.optString("savedDate", "")
+            if (isExpiredOverOneYear(sMs, savedDate, nowMs)) {
+                continue
             }
             val uMs = rec.optLong("updatedAtMs", sMs).let {
                 if (it > 0L) it else sMs
@@ -277,7 +293,7 @@ class PrefsStore(context: Context) {
                 stars = rec.optInt("stars", 1).coerceIn(1, 5),
                 deptId = resolvedDept.id,
                 deptName = resolvedDept.name,
-                savedDate = rec.optString("savedDate", ""),
+                savedDate = savedDate,
                 savedAtMs = sMs,
                 updatedAtMs = uMs,
                 note = rec.optString("note", "")
@@ -287,6 +303,24 @@ class PrefsStore(context: Context) {
         persistSavedTopics(nextSaved.values.toList())
         persistDeletedTombstones(nextDeleted)
         return getSavedTopicMap()
+    }
+
+    /** 檢查收藏新聞是否已超過 1 年（365 天） */
+    private fun isExpiredOverOneYear(savedAtMs: Long, savedDate: String, nowMs: Long): Boolean {
+        if (savedAtMs > 0L) {
+            return (nowMs - savedAtMs) > TOPIC_RETENTION_MS
+        }
+        if (savedDate.isNotBlank()) {
+            val parsedMs = runCatching {
+                SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+                    timeZone = TimeZone.getTimeZone("Asia/Taipei")
+                }.parse(savedDate)?.time
+            }.getOrNull()
+            if (parsedMs != null && parsedMs > 0L) {
+                return (nowMs - parsedMs) > TOPIC_RETENTION_MS
+            }
+        }
+        return false
     }
 
     private fun getDeletedTombstones(): Map<String, Long> {
@@ -372,6 +406,7 @@ class PrefsStore(context: Context) {
         private const val KEY_LAST_SYNC_STATUS = "last_sync_status"
 
         private const val TOMBSTONE_TTL_MS = 30L * 24L * 60L * 60L * 1000L
+        private const val TOPIC_RETENTION_MS = 365L * 24L * 60L * 60L * 1000L
 
         const val DEFAULT_BASE_URL = "https://phillip0811.github.io/health-news-briefing/"
     }

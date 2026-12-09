@@ -47,8 +47,8 @@ import java.util.Locale
 
 /**
  * 健人晨報前景播放服務：
- * 1. 播報開始先播放內建「神隱少女・千與千尋」進場音樂，期間於背景同步預載今日 briefing.mp3，
- *    音樂結束即在同一組持續 AudioFocus（USAGE_MEDIA）下無縫接續「製作人早安」，徹底消除 Fade-in。
+ * 1. 播報開始先播放內建「晨報開場音樂」，期間於背景同步預載今日 briefing.mp3，
+ *    音樂結束即在同一組持續 AudioFocus（USAGE_MEDIA）下無縫接續「飛哥早安」，徹底消除 Fade-in。
  * 2. 若今日 MP3 尚未產出或無網路，退回昨日快取 MP3 或系統中文 TTS 念標題。
  * 3. 播報結束後，若有設定 Google Drive 備份網址，自動執行雲端備份。
  */
@@ -88,7 +88,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         when (intent?.action) {
             ACTION_PLAY_MORNING -> {
-                startForegroundWithNotification("健人晨報啟動中…", "準備播放神隱少女進場音樂")
+                startForegroundWithNotification("健人晨報啟動中…", "準備播放晨報開場音樂")
                 playMorningBriefing()
             }
 
@@ -154,14 +154,14 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         audioFocusRequest = null
     }
 
-    /** 播放晨報總入口：先播神隱少女進場音樂，同時背景預下載 briefing.mp3 */
+    /** 播放晨報總入口：先播晨報開場音樂，同時背景預下載 briefing.mp3 */
     private fun playMorningBriefing() {
         loadJob?.cancel()
         preloadedAudioDeferred?.cancel()
         stopPlayersOnly()
         ensureContinuousAudioFocus()
 
-        // 在播放神隱少女進場音樂的同時預先下載好今日 MP3，確保結束後零延遲接軌「製作人早安」
+        // 在播放開場音樂的同時預先下載好今日 MP3，確保結束後零延遲接軌「飛哥早安」
         preloadedAudioDeferred = serviceScope.async {
             repository.getAudioFileForTodayOrYesterday()
         }
@@ -172,20 +172,25 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 isPlaying = true,
                 isPaused = false,
                 mode = PlaybackMode.MP3,
-                currentTitle = "神隱少女・千與千尋進場音樂",
-                statusNote = "🎵 播放神隱少女進場音樂…"
+                currentTitle = "晨報開場音樂",
+                statusNote = "🎵 播放晨報開場音樂…"
             )
-            updateNotification("健人晨報進場音樂", "神隱少女・千與千尋播放中…")
+            updateNotification("健人晨報開場音樂", "晨報開場音樂播放中…")
         } else {
             isPlayingIntroMusic = false
             startMainBriefingContent()
         }
     }
 
-    /** 播放內建 R.raw.briefing_intro，先複製至快取再以檔案路徑播放（相容 Release 壓縮與各種機型），維持滿音量不 Fade-in */
+    /** 播放內建 R.raw.briefing_intro，先清理舊版快取並寫入新檔後以實體路徑播放，維持滿音量不 Fade-in */
     private fun playIntroMusic(): Boolean {
         return try {
-            val introFile = File(cacheDir, "briefing_intro_spirited_v105.mp3")
+            val targetName = "briefing_intro_v107.mp3"
+            cacheDir.listFiles { f ->
+                f.isFile && f.name.startsWith("briefing_intro_") && f.name != targetName
+            }?.forEach { it.delete() }
+
+            val introFile = File(cacheDir, targetName)
             if (!introFile.exists() || introFile.length() < 1024L) {
                 resources.openRawResource(R.raw.briefing_intro).use { input ->
                     introFile.outputStream().use { output ->
@@ -229,7 +234,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         }
     }
 
-    /** 進場音樂結束（或跳過）後，立即以滿音量接續播放「製作人早安…」新聞簡報 */
+    /** 進場音樂結束（或跳過）後，立即以滿音量接續播放「飛哥早安…」新聞簡報 */
     private fun startMainBriefingContent() {
         loadJob?.cancel()
         stopPlayersOnly()
@@ -286,7 +291,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         }
     }
 
-    /** 播放晨報語音 MP3：採用 USAGE_MEDIA ＋ 滿音量，確保「製作人早安」字正腔圓無 Fade-in */
+    /** 播放晨報語音 MP3：採用 USAGE_MEDIA ＋ 滿音量，確保「飛哥早安」字正腔圓無 Fade-in */
     private fun playMp3File(file: File): Boolean {
         return try {
             val mp = MediaPlayer().apply {
@@ -327,7 +332,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     ) {
         val queue = buildList {
             val opener = buildString {
-                append("製作人早安，現在改以手機內建語音為您播報 $briefingDate 的健康新聞重點。")
+                append("飛哥早安，現在改以手機內建語音為您播報 $briefingDate 的健康新聞重點。")
                 if (solarTerm.isNotBlank()) append("$solarTerm。")
                 if (weather.isNotBlank()) append("天氣預報$weather。")
             }
@@ -434,7 +439,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 updateNotification("《健人晨報》（已暫停）", state.currentTitle)
             } else {
                 mp.start()
-                val note = if (isPlayingIntroMusic) "🎵 播放神隱少女進場音樂…" else "繼續播報中"
+                val note = if (isPlayingIntroMusic) "🎵 播放晨報開場音樂…" else "繼續播報中"
                 _playbackState.value = state.copy(isPaused = false, statusNote = note)
                 updateNotification("《健人晨報》播報中", state.currentTitle)
             }

@@ -4,7 +4,7 @@
 功能說明：
 1. 讀取 docs/today.json（由第 2 步產生）。
 2. 產生冷靜、專業、口語化的繁體中文晨報講稿，輸出文字檔 docs/briefing.txt：
-   - 開場：製作人早安，今天是 x 年 x 月 x 日，星期 x，節氣是 xx，天氣預報 xx。
+   - 開場：飛哥早安，今天是 x 年 x 月 x 日，星期 x，節氣是 xx，天氣預報 xx。
    - 中段：播報題材價值最高的前 60 則標題（不報出新聞來源以節省播報時間，若有跨日後續進展會特別提示；絕不念網址）
    - 結尾：一句專業收尾
 3. 使用 edge-tts（微軟台灣中文語音，語速 +8%）產生 docs/briefing.mp3。
@@ -91,7 +91,7 @@ def build_briefing_script(today_data: Dict[str, Any], top_n: int = TOP_N) -> str
     total_count = int(today_data.get("total_count", 0))
     articles = today_data.get("articles", [])[:top_n]
 
-    opening_parts = [f"製作人早安，今天是 {spoken_date}，{weekday}"]
+    opening_parts = [f"飛哥早安，今天是 {spoken_date}，{weekday}"]
     if solar_term_spoken:
         opening_parts.append(solar_term_spoken)
     elif solar_term:

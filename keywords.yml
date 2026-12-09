@@ -45,6 +45,72 @@ exclude_keywords:
   - 塔羅
   - 一週天氣
   - 手遊平台
+  - 製藥
+  - 藥業
+  - 生技公司
+  - 醫藥股
+  - 生技股
+  - 新藥上市
+  - 藥證申請
+  - 藥證審查
+  - 適應症核准
+  - 新藥給付
+  - 適應症新藥
+  - 臨床三期
+  - 臨床二期
+  - 臨床一期
+  - 三期臨床
+  - 解盲
+  - 授權協議
+  - 合作開發
+  - 新聞稿
+  - 公關稿
+  - 商傳媒
+  - 美通社
+  - pr newswire
+  - globenewswire
+  - business wire
+  - cision
+  - press release
+  - fda approves
+  - fda approval
+  - phase 3 trial
+  - phase 2 trial
+  - phase 1 trial
+  - 輝瑞
+  - 羅氏
+  - 諾華
+  - 阿斯特捷利康
+  - 默沙東
+  - 禮來
+  - 賽諾菲
+  - 武田
+  - 必治妥
+  - 嬌生
+  - 安進
+  - 拜耳
+  - 葛蘭素史克
+  - 百靈佳殷格翰
+  - 艾伯維
+  - 第一三共
+  - 衛采
+  - 莫德納
+  - 諾和諾德
+  - pfizer
+  - roche
+  - novartis
+  - astrazeneca
+  - merck
+  - eli lilly
+  - sanofi
+  - takeda
+  - abbvie
+  - amgen
+  - glaxosmithkline
+  - bristol myers squibb
+  - moderna
+  - novo nordisk
+  - boehringer ingelheim
 
 star_thresholds:
   five_stars: 8.5

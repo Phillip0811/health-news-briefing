@@ -31,6 +31,9 @@ if hasattr(sys.stdout, "reconfigure"):
 # 台灣時區 (UTC+8)
 TW_TZ = timezone(timedelta(hours=8))
 
+# 每日清單新聞總數上限（超過則僅保留評分與發布時間排在最前方的 300 則）
+MAX_DAILY_ARTICLES = 300
+
 # 中文星期對照表（Monday=0 ~ Sunday=6）
 WEEKDAYS_ZH = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
 
@@ -427,14 +430,21 @@ def suggest_department(article: Dict[str, Any], departments: List[Dict[str, Any]
 
 
 def is_excluded_article(article: Dict[str, Any], kw_config: Dict[str, Any]) -> bool:
-    """檢查是否命中完全排除清單（例如藥廠公關通稿、特定健保給付呼籲文）。"""
-    exclude_kws = kw_config.get("exclude_keywords", [])
-    if not exclude_kws:
-        return False
+    """檢查是否命中完全排除清單（藥廠公關通稿、新藥上市/藥證、特定健保呼籲文）。"""
     title_zh = article.get("title_zh") or article.get("title") or ""
     title_orig = article.get("title_original") or ""
     summary = article.get("summary") or ""
-    combined = f"{title_zh} {title_orig} {summary}".lower()
+    source = article.get("source") or ""
+    combined = f"{title_zh} {title_orig} {summary} {source}".lower()
+
+    # 食藥署／疾管署／衛福部發布的產品回收、下架、邊境不合格安全警訊永遠保留，不因提及藥廠名稱而誤殺
+    safety_recall_cues = ("回收", "下架", "警訊", "邊境", "不合格", "抽驗")
+    if any(org in source for org in ("食藥署", "疾管署", "衛福部")) and any(c in combined for c in safety_recall_cues):
+        return False
+
+    exclude_kws = kw_config.get("exclude_keywords", [])
+    if not exclude_kws:
+        return False
     return any(str(ek).strip().lower() in combined for ek in exclude_kws if str(ek).strip())
 
 
@@ -515,10 +525,6 @@ def score_article(
     # 若有多家媒體同時報導同一事件，代表話題熱度高，加 1 分
     if article.get("other_sources"):
         total_score += 1.0
-
-    # 若偵測到是前幾天新聞的最新後續發展，加 2.5 分推上前列
-    if article.get("is_followup"):
-        total_score += 2.5
 
     # 與台灣無關的遙遠國外疫情／地區降權（-4.5 分）
     taiwan_cues = ("台灣", "台人", "赴台", "疾管署", "衛福部", "邊境")
@@ -620,18 +626,19 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
     # 步驟 A：跨媒體同事件合併，挑選最吸引人且非農場誇大的標題
     merged_articles = deduplicate_similar_stories(filtered_articles, kw_config)
 
-    # 步驟 B：偵測跨日後最新發展，並更新 data/history.json
+    # 步驟 B：偵測跨日後重覆話題（「後續最新進展」）並直接排除，避免舊題重複上榜
     detect_followups_and_update_history(merged_articles, date_display, project_dir, kw_config)
+    followup_excluded_count = sum(1 for a in merged_articles if a.get("is_followup"))
+    fresh_articles = [a for a in merged_articles if not a.get("is_followup")]
+    excluded_count += followup_excluded_count
 
     scored_articles: List[Dict[str, Any]] = []
-    star_counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
 
-    for article in merged_articles:
+    for article in fresh_articles:
         stars, score, matched_cats, matched_kws, academic_capped = score_article(
             article, kw_config, solar_term=active_solar_term
         )
         dept_id, dept_name = suggest_department(article, departments)
-        star_counts[stars] += 1
 
         enriched = {k: v for k, v in article.items() if k != "_tokens"}
         enriched["stars"] = stars
@@ -643,14 +650,17 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
         enriched["suggested_department_name"] = dept_name
         scored_articles.append(enriched)
 
-    # 依「星等 → 分數 → 發布時間」由高到低排序
+    # 依「星等 → 分數 → 發布時間」由高到低排序，並限制每日總數上限最多 300 則
     scored_articles.sort(
         key=lambda item: (item["stars"], item["score"], item.get("published_at", "")),
         reverse=True,
     )
+    scored_articles = scored_articles[:MAX_DAILY_ARTICLES]
 
+    star_counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
     for idx, item in enumerate(scored_articles, start=1):
         item["rank"] = idx
+        star_counts[item["stars"]] += 1
 
     audio_path = docs_dir / "briefing.mp3"
     has_audio = audio_path.exists() and audio_path.stat().st_size > 0

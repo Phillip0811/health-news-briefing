@@ -14,17 +14,36 @@
 var ROOT_FOLDER_NAME = "健人晨報備份";
 var TOPIC_SYNC_FILENAME = "健人晨報_雲端題庫同步.json";
 var TOMBSTONE_RETENTION_MS = 30 * 24 * 60 * 60 * 1000;
+var TOPIC_RETENTION_MS = 365 * 24 * 60 * 60 * 1000;
+
+function isTopicExpiredOverOneYear_(rec, nowMs) {
+  if (!rec || rec.deleted) return false;
+  var ts = Number(rec.savedAtMs || 0);
+  if (!ts && rec.savedDate) {
+    var parsed = Date.parse(rec.savedDate + "T00:00:00+08:00");
+    if (!isNaN(parsed) && parsed > 0) ts = parsed;
+  }
+  return ts > 0 && (nowMs - ts) > TOPIC_RETENTION_MS;
+}
 
 function doGet(e) {
   try {
+    var nowMs = new Date().getTime();
     var rootFolder = getOrCreateFolder_(DriveApp.getRootFolder(), ROOT_FOLDER_NAME);
     var state = loadTopicSyncState_(rootFolder);
+    var cleaned = {};
+    var topics = state.topics || {};
+    for (var k in topics) {
+      if (Object.prototype.hasOwnProperty.call(topics, k) && topics[k] && !isTopicExpiredOverOneYear_(topics[k], nowMs)) {
+        cleaned[k] = topics[k];
+      }
+    }
     return jsonResponse_({
       ok: true,
       service: "健人晨報雲端雙向同步",
       updatedAtMs: state.updatedAtMs || 0,
-      count: countActiveTopics_(state.topics),
-      topics: state.topics
+      count: countActiveTopics_(cleaned),
+      topics: cleaned
     });
   } catch (err) {
     return jsonResponse_({ ok: false, error: String(err) });
@@ -111,13 +130,16 @@ function handleTopicSync_(payload) {
       }
     }
 
-    // 清理超過 30 天的刪除標記（墓碑紀錄），避免檔案體積無限增長
+    // 清理超過 30 天的刪除標記，以及超過 1 年（365 天）的舊收藏新聞
     var cleaned = {};
     for (var mLink in merged) {
       if (!Object.prototype.hasOwnProperty.call(merged, mLink)) continue;
       var rec = merged[mLink];
       var recTs = Number(rec.updatedAtMs || rec.savedAtMs || 0);
       if (rec.deleted && recTs > 0 && (nowMs - recTs) > TOMBSTONE_RETENTION_MS) {
+        continue;
+      }
+      if (isTopicExpiredOverOneYear_(rec, nowMs)) {
         continue;
       }
       cleaned[mLink] = rec;
