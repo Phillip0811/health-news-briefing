@@ -274,7 +274,7 @@ class BriefingRepository(private val context: Context) {
                 updatedDisplay = root.optString("updated_display", ""),
                 totalCount = root.optInt("total_count", articles.size),
                 hasAudio = root.optBoolean("has_audio", false),
-                audioTopN = root.optInt("audio_top_n", 45),
+                audioTopN = root.optInt("audio_top_n", 60),
                 departments = departments,
                 articles = articles,
                 isCachedFallback = isFallback

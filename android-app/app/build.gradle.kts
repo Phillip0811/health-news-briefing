@@ -27,8 +27,13 @@ android {
         applicationId = "tw.health20.jarvisbriefing"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.0.4"
+        versionCode = 6
+        versionName = "1.0.5"
+    }
+
+    androidResources {
+        // 避免壓縮內建 MP3 音檔，確保 MediaPlayer 在各款手機皆能穩定解碼播放
+        noCompress += listOf("mp3")
     }
 
     signingConfigs {

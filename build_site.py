@@ -392,7 +392,7 @@ def detect_followups_and_update_history(
 def suggest_department(article: Dict[str, Any], departments: List[Dict[str, Any]]) -> Tuple[int, str]:
     """
     依標題（權重 2）與摘要（權重 1）命中科別關鍵字的程度，
-    為新聞自動推薦 8 大醫療科別之一；若無明顯命中則預設第 1 個科別。
+    為新聞自動推薦 9 大醫療科別之一；若無明顯命中則預設第 1 個科別。
     """
     title_zh = article.get("title_zh") or article.get("title") or ""
     title_orig = article.get("title_original") or ""
@@ -654,7 +654,7 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
 
     audio_path = docs_dir / "briefing.mp3"
     has_audio = audio_path.exists() and audio_path.stat().st_size > 0
-    audio_top_n = 45
+    audio_top_n = 60
 
     today_payload = {
         "date": date_display,
@@ -718,8 +718,8 @@ if __name__ == "__main__":
     for s in [5, 4, 3, 2, 1]:
         print(f"  {'★' * s}{'☆' * (5 - s)} ({s}星): {payload['star_counts'][str(s)]} 則")
 
-    print("\n=== 評分前 45 則（語音簡報將播報這 45 則）===")
-    for item in payload["articles"][:45]:
+    print("\n=== 評分前 60 則（語音簡報將播報這 60 則）===")
+    for item in payload["articles"][:60]:
         follow = "｜🔄後續進展" if item.get("is_followup") else ""
         cap_note = "｜學術封頂3星" if item.get("academic_capped") else ""
         print(

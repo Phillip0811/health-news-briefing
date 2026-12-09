@@ -9,17 +9,18 @@ data class DepartmentItem(
 )
 
 /**
- * 預設 8 大民眾直覺醫療科別（離線時亦可供下拉選單使用）
+ * 預設 9 大民眾直覺醫療科別（離線時亦可供下拉選單使用）
  */
 val DEFAULT_DEPARTMENTS: List<DepartmentItem> = listOf(
     DepartmentItem(1, "心腦血管神經科"),
     DepartmentItem(2, "骨科復健科"),
-    DepartmentItem(3, "胸腔感染科"),
-    DepartmentItem(4, "耳鼻喉眼牙"),
-    DepartmentItem(5, "皮膚科"),
-    DepartmentItem(6, "婦產兒科"),
-    DepartmentItem(7, "泌尿腎臟科"),
-    DepartmentItem(8, "精神科")
+    DepartmentItem(3, "肝膽腸胃新陳代謝"),
+    DepartmentItem(4, "胸腔感染科"),
+    DepartmentItem(5, "耳鼻喉眼牙"),
+    DepartmentItem(6, "皮膚科"),
+    DepartmentItem(7, "婦產兒科"),
+    DepartmentItem(8, "泌尿腎臟科"),
+    DepartmentItem(9, "精神科")
 )
 
 /**

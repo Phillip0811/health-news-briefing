@@ -182,10 +182,20 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         }
     }
 
-    /** 播放內建 R.raw.briefing_intro，採用 USAGE_MEDIA 並維持固定滿音量（不 Fade-in） */
+    /** 播放內建 R.raw.briefing_intro，先複製至快取再以檔案路徑播放（相容 Release 壓縮與各種機型），維持滿音量不 Fade-in */
     private fun playIntroMusic(): Boolean {
         return try {
-            val afd = resources.openRawResourceFd(R.raw.briefing_intro)
+            val introFile = File(cacheDir, "briefing_intro_spirited_v105.mp3")
+            if (!introFile.exists() || introFile.length() < 1024L) {
+                resources.openRawResource(R.raw.briefing_intro).use { input ->
+                    introFile.outputStream().use { output ->
+                        input.copyTo(output)
+                    }
+                }
+            }
+            if (!introFile.exists() || introFile.length() < 1024L) {
+                return false
+            }
             val mp = MediaPlayer().apply {
                 setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
                 setAudioAttributes(
@@ -194,8 +204,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                         .setUsage(AudioAttributes.USAGE_MEDIA)
                         .build()
                 )
-                setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-                afd.close()
+                setDataSource(introFile.absolutePath)
                 prepare()
                 setVolume(1.0f, 1.0f)
                 setOnCompletionListener {
@@ -327,7 +336,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 val cleanTitle = art.titleZh
                     .replace("ETtoday", "ET today", ignoreCase = true)
                     .replace(Regex("https?://\\S+"), "")
-                add("第 ${idx + 1} 則，來自 ${art.source}：$cleanTitle。")
+                add("第 ${idx + 1} 則：$cleanTitle。")
             }
             add("以上是今天的健人晨報。")
         }

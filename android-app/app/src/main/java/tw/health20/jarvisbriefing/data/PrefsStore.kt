@@ -29,10 +29,10 @@ class PrefsStore(context: Context) {
         get() = prefs.getInt(KEY_ALARM_MINUTE, 15)
         set(value) = prefs.edit().putInt(KEY_ALARM_MINUTE, value.coerceIn(0, 59)).apply()
 
-    /** TTS 備援播報則數（預設 45 則） */
+    /** TTS 備援播報則數（預設 60 則） */
     var briefingCount: Int
-        get() = prefs.getInt(KEY_BRIEFING_COUNT, 45)
-        set(value) = prefs.edit().putInt(KEY_BRIEFING_COUNT, value.coerceIn(5, 60)).apply()
+        get() = prefs.getInt(KEY_BRIEFING_COUNT, 60)
+        set(value) = prefs.edit().putInt(KEY_BRIEFING_COUNT, value.coerceIn(5, 80)).apply()
 
     /** 語音播報速度（0.85x ~ 1.50x，預設 1.0x） */
     var speechSpeed: Float

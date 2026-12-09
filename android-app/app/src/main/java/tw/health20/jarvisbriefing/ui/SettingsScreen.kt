@@ -271,7 +271,7 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    listOf(15, 30, 45).forEach { countOption ->
+                    listOf(30, 45, 60).forEach { countOption ->
                         OutlinedButton(
                             onClick = { briefingCount = countOption },
                             border = BorderStroke(
@@ -518,7 +518,12 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.4（目前版本）\n" +
+                    text = "● v1.0.5（目前版本）\n" +
+                        "・新增第 3 科「肝膽腸胃新陳代謝」（共 9 大醫療科別）\n" +
+                        "・修正並強化《神隱少女・千與千尋》開場進場音樂播放相容性\n" +
+                        "・語音晨報升級為精選前 60 則且不報來源，節省收聽時間\n" +
+                        "・更換全新立體書本版《健人晨報》APP LOGO\n\n" +
+                        "● v1.0.4\n" +
                         "・開場進場音樂更換為《神隱少女・千與千尋》\n" +
                         "・強化雲端抓取防快取機制（每次更新即時取得最新晨報與語音）\n\n" +
                         "● v1.0.3\n" +
@@ -618,7 +623,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.4）",
+                        text = "Release 版本說明（v1.0.5）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

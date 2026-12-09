@@ -5,7 +5,7 @@
 1. 讀取 docs/today.json（由第 2 步產生）。
 2. 產生冷靜、專業、口語化的繁體中文晨報講稿，輸出文字檔 docs/briefing.txt：
    - 開場：製作人早安，今天是 x 年 x 月 x 日，星期 x，節氣是 xx，天氣預報 xx。
-   - 中段：播報題材價值最高的前 45 則「來源＋標題」（若有跨日後續進展會特別提示；絕不念網址）
+   - 中段：播報題材價值最高的前 60 則標題（不報出新聞來源以節省播報時間，若有跨日後續進展會特別提示；絕不念網址）
    - 結尾：一句專業收尾
 3. 使用 edge-tts（微軟台灣中文語音，語速 +8%）產生 docs/briefing.mp3。
 4. 若 edge-tts 連線失敗，會記錄錯誤到 log.txt 並提供備案說明，不中斷整體流程。
@@ -38,7 +38,7 @@ VOICE_NAME = "zh-TW-HsiaoChenNeural"
 VOICE_RATE = "+8%"
 
 # 語音播報前幾則重點新聞
-TOP_N = 45
+TOP_N = 60
 
 # 台灣時區 (UTC+8)
 TW_TZ = timezone(timedelta(hours=8))
@@ -105,18 +105,17 @@ def build_briefing_script(today_data: Dict[str, Any], top_n: int = TOP_N) -> str
     lines = [opening + intro]
 
     for idx, item in enumerate(articles, start=1):
-        source = clean_for_speech(item.get("source", "健康媒體"))
-        # 優先使用繁體中文標題（英文新聞也會念出翻譯後的中文標題）
+        # 優先使用繁體中文標題（外語新聞也會念出翻譯後的中文標題），不報出新聞來源以節省時間
         title = clean_for_speech(item.get("title_zh") or item.get("title") or "")
         if not title:
             continue
         end_punct = "" if title.endswith(("。", "！", "？", "!", "?")) else "。"
         if item.get("is_followup"):
-            lines.append(f"第 {idx} 則，追蹤最新後續發展，來自 {source}：{title}{end_punct}")
+            lines.append(f"第 {idx} 則，追蹤最新後續發展：{title}{end_punct}")
         else:
-            lines.append(f"第 {idx} 則，來自 {source}：{title}{end_punct}")
+            lines.append(f"第 {idx} 則：{title}{end_punct}")
 
-    lines.append("以上是今天的健康新聞晨報，完整清單與科別篩選已整理在網頁中，祝您選題順利。")
+    lines.append("以上是今天的健康新聞晨報，完整清單與九大科別篩選已整理在網頁中，祝您選題順利。")
     return "\n".join(lines)
 
 

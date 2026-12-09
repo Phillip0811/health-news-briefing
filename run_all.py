@@ -5,7 +5,7 @@
 
 執行流程：
 1. 抓取最新 24 小時健康新聞（fetch_news.py）
-2. 進行關鍵字評分與 8 大科別推薦，產出 docs/today.json（build_site.py）
+2. 進行關鍵字評分與 9 大科別推薦，產出 docs/today.json（build_site.py）
 3. 產生口語講稿與語音簡報 docs/briefing.mp3（generate_audio.py）
 4. 重新整理 docs/index.html，確保網頁頂部正確顯示語音播放器（build_site.py）
 """
@@ -30,7 +30,7 @@ def main() -> None:
     fetch_summary = fetch_all_news(project_dir)
     print(f" -> 共取得過去 24 小時內 {fetch_summary['total_count']} 則不重複新聞。")
 
-    print("【步驟 2/4】正在進行話題評分與 8 大科別分類...")
+    print("【步驟 2/4】正在進行話題評分與 9 大科別分類...")
     site_payload = build_briefing_site(project_dir)
     print(f" -> 已產出 {site_payload['date']}（{site_payload['weekday']}）新聞資料。")
 
