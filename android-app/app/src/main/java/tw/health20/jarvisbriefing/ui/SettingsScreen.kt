@@ -51,21 +51,24 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.launch
 import tw.health20.jarvisbriefing.alarm.AlarmScheduler
 import tw.health20.jarvisbriefing.data.GoogleDriveBackup
+import tw.health20.jarvisbriefing.data.PreferenceInsights
 import tw.health20.jarvisbriefing.data.PrefsStore
+import tw.health20.jarvisbriefing.ui.theme.AppThemeMode
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 import kotlin.math.roundToInt
 
 /**
  * 設定頁：
- * - 介面配色切換（深色模式 / 白天明亮模式）
+ * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
- * - Google Drive 雙向同步＆每日備份設定、立即測試與直接存檔到手機 Google 雲端硬碟
- * - 底部「關於健人晨報」版本說明（v1.0.6）與版權宣告
+ * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
+ * - 底部「關於健人晨報」版本說明（v1.0.8）與版權宣告
  */
 @Composable
 fun SettingsScreen(
-    isLightTheme: Boolean,
-    onSetLightTheme: (Boolean) -> Unit,
+    themeMode: AppThemeMode,
+    onSelectThemeMode: (AppThemeMode) -> Unit,
+    preferenceInsights: PreferenceInsights? = null,
     onSaveSettings: (enabled: Boolean, hour: Int, minute: Int, count: Int, speed: Float, url: String) -> Unit,
     onTestPlayNow: () -> Unit,
     onTestAlarm10Sec: () -> Unit,
@@ -130,7 +133,7 @@ fun SettingsScreen(
             fontWeight = FontWeight.Bold
         )
 
-        // 0. 介面配色切換（深色模式 vs 白天明亮）
+        // 0. 介面配色切換（4 種護眼配色）
         Card(
             colors = CardDefaults.cardColors(containerColor = palette.card),
             border = BorderStroke(1.dp, palette.border),
@@ -139,47 +142,100 @@ fun SettingsScreen(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "介面配色模式",
+                    text = "介面配色模式（對眼睛友善）",
                     color = palette.text,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "可依早上光線或閱讀習慣隨時切換深色與白天明亮模式",
+                    text = "除深色與明亮外，新增「暖紙護眼」與「鼠尾草綠」減藍光配色",
                     color = palette.textMuted,
                     fontSize = 14.sp
                 )
                 Spacer(Modifier.height(10.dp))
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    Button(
-                        onClick = { onSetLightTheme(false) },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = if (!isLightTheme) palette.primary else palette.surfaceSoft,
-                            contentColor = if (!isLightTheme) palette.onPrimary else palette.text
-                        ),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(46.dp)
-                    ) {
-                        Text("🌙 深色模式", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                val themeRows = listOf(
+                    listOf(AppThemeMode.DARK, AppThemeMode.LIGHT),
+                    listOf(AppThemeMode.WARM_PAPER, AppThemeMode.SOFT_SAGE)
+                )
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    themeRows.forEach { rowItems ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            rowItems.forEach { mode ->
+                                val selected = themeMode == mode
+                                Button(
+                                    onClick = { onSelectThemeMode(mode) },
+                                    colors = ButtonDefaults.buttonColors(
+                                        containerColor = if (selected) palette.primary else palette.surfaceSoft,
+                                        contentColor = if (selected) palette.onPrimary else palette.text
+                                    ),
+                                    border = if (selected) null else BorderStroke(1.dp, palette.border),
+                                    shape = RoundedCornerShape(12.dp),
+                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(48.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(12.dp)
+                                            .clip(CircleShape)
+                                            .background(Color(mode.previewColorHex))
+                                    )
+                                    Spacer(Modifier.width(6.dp))
+                                    Text(mode.label, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
+                                }
+                            }
+                        }
                     }
-                    Button(
-                        onClick = { onSetLightTheme(true) },
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = if (isLightTheme) palette.primary else palette.surfaceSoft,
-                            contentColor = if (isLightTheme) palette.onPrimary else palette.text
-                        ),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(46.dp)
-                    ) {
-                        Text("☀️ 白天明亮", fontSize = 15.sp, fontWeight = FontWeight.Bold)
+                }
+            }
+        }
+
+        // 0.5 每 3 日選題學習洞察
+        if (preferenceInsights != null) {
+            Card(
+                colors = CardDefaults.cardColors(containerColor = palette.card),
+                border = BorderStroke(1.dp, palette.border),
+                shape = RoundedCornerShape(16.dp),
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Column(
+                    modifier = Modifier.padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Text(
+                        text = "🧠 每 3 日選題學習分析（下週評分參考）",
+                        color = palette.text,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    if (preferenceInsights.summary.isNotBlank()) {
+                        Text(
+                            text = preferenceInsights.summary,
+                            color = palette.textMuted,
+                            fontSize = 14.sp,
+                            lineHeight = 20.sp
+                        )
+                    }
+                    preferenceInsights.topReasons.forEach { reason ->
+                        Text(
+                            text = "• $reason",
+                            color = palette.primary,
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            lineHeight = 20.sp
+                        )
+                    }
+                    if (preferenceInsights.nextAnalysisDate.isNotBlank()) {
+                        Text(
+                            text = "下次自動分析日：${preferenceInsights.nextAnalysisDate}",
+                            color = palette.textMuted,
+                            fontSize = 13.sp
+                        )
                     }
                 }
             }
@@ -551,34 +607,34 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.7（目前版本）\n" +
-                        "・開場音樂換新並優化快取更新機制\n" +
-                        "・晨報語音開場改為「飛哥早安」\n" +
+                    text = "● v1.0.8（目前版本）\n" +
+                        "・醫療科別擴充為 12 大細分醫療科別\n" +
+                        "・新增「康健雜誌」與「50+」健康媒體來源\n" +
+                        "・新增每 3 日自動分析已選題庫入選原因，作為下週評分參考\n" +
+                        "・介面新增「暖紙護眼風」與「靜謐鼠尾草綠」共 4 種護眼配色\n" +
+                        "・新增手動更新節流保護（每日上限 3 次、間隔須超過 3 小時）\n\n" +
+                        "● v1.0.7\n" +
                         "・排除「後續最新進展」與藥廠公關新聞稿，每日上限 300 則\n" +
                         "・我的題庫（收藏）自動清理超過 1 年的舊新聞\n\n" +
                         "● v1.0.6\n" +
                         "・新增「電腦網頁版 ↔ 手機 App」全自動雲端雙向同步題庫（透過 Google Drive Apps Script）\n" +
                         "・支援跨裝置新增、改科別、備註保留與移除同步（自動防衝突合併）\n\n" +
                         "● v1.0.5\n" +
-                        "・新增第 3 科「肝膽腸胃新陳代謝」（共 9 大醫療科別）\n" +
-                        "・修正並強化《神隱少女・千與千尋》開場進場音樂播放相容性\n" +
                         "・語音晨報升級為精選前 60 則且不報來源，節省收聽時間\n" +
                         "・更換全新立體書本版《健人晨報》APP LOGO\n\n" +
                         "● v1.0.4\n" +
-                        "・開場進場音樂更換為《神隱少女・千與千尋》\n" +
-                        "・強化雲端抓取防快取機制（每次更新即時取得最新晨報與語音）\n\n" +
+                        "・強化雲端抓取防快取機制（每次更新即時取得最新晨報）\n\n" +
                         "● v1.0.3\n" +
                         "・正式改採 Release 最佳化編譯與簽章打包（體積精簡、效能更佳）\n" +
                         "・桌面 Widget「健人晨報：一鍵播報」改為精簡 2×1 尺寸\n" +
                         "・支援日本健康媒體（日翻繁中＋日漢並陳）\n" +
                         "・大幅擴充台灣 TVBS 健康2.0、中港媒體、食藥署紅綠燈、名醫/中醫專搜與國際四大醫學期刊\n\n" +
                         "● v1.0.2\n" +
-                        "・徹底消除「製作人早安」開頭 Fade-in 漸強\n" +
                         "・新增 2 個桌面 Widgets（一鍵播報／今日重點）\n" +
                         "・精確顯示「下一個節氣的日期及名稱」\n" +
                         "・新增每日播報後自動備份至 Google Drive\n\n" +
                         "● v1.0.1\n" +
-                        "・更名「健人晨報」、新 LOGO、山手線發車音樂、白天明亮模式與「我的題庫」\n\n" +
+                        "・更名「健人晨報」、白天明亮模式與「我的題庫」\n\n" +
                         "● v1.0.0-mvp\n" +
                         "・07:15 精確鬧鐘＋07:10 雲端預載＋昨日快取／TTS 備援",
                     fontSize = 15.sp,
@@ -664,7 +720,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.7）",
+                        text = "Release 版本說明（v1.0.8）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

@@ -9,18 +9,21 @@ data class DepartmentItem(
 )
 
 /**
- * 預設 9 大民眾直覺醫療科別（離線時亦可供下拉選單使用）
+ * 預設 12 大民眾直覺醫療科別（離線時亦可供下拉選單使用）
  */
 val DEFAULT_DEPARTMENTS: List<DepartmentItem> = listOf(
-    DepartmentItem(1, "心腦血管神經科"),
-    DepartmentItem(2, "骨科復健科"),
-    DepartmentItem(3, "肝膽腸胃新陳代謝"),
-    DepartmentItem(4, "胸腔感染科"),
-    DepartmentItem(5, "耳鼻喉眼牙"),
-    DepartmentItem(6, "皮膚科"),
-    DepartmentItem(7, "婦產兒科"),
-    DepartmentItem(8, "泌尿腎臟科"),
-    DepartmentItem(9, "精神科")
+    DepartmentItem(1, "心臟腦血管"),
+    DepartmentItem(2, "骨科復健"),
+    DepartmentItem(3, "胃腸肝膽"),
+    DepartmentItem(4, "神經內外科"),
+    DepartmentItem(5, "血液腫瘤"),
+    DepartmentItem(6, "胸腔感染"),
+    DepartmentItem(7, "泌尿腎臟"),
+    DepartmentItem(8, "新陳代謝"),
+    DepartmentItem(9, "風濕免疫"),
+    DepartmentItem(10, "婦產兒科"),
+    DepartmentItem(11, "耳鼻喉眼牙皮膚"),
+    DepartmentItem(12, "精神科")
 )
 
 /**
@@ -69,6 +72,20 @@ data class SavedTopicItem(
 )
 
 /**
+ * 每 3 日從「已選題庫」學到的選題偏好摘要（供下週評分參考與介面呈現）
+ */
+data class PreferenceInsights(
+    val enabled: Boolean = false,
+    val lastAnalyzedDate: String = "",
+    val nextAnalysisDate: String = "",
+    val activeFrom: String = "",
+    val pendingFrom: String = "",
+    val analyzedCount: Int = 0,
+    val topReasons: List<String> = emptyList(),
+    val summary: String = ""
+)
+
+/**
  * 每日晨報整體資料模型（對應 today.json）
  */
 data class DailyBriefing(
@@ -82,6 +99,7 @@ data class DailyBriefing(
     val audioTopN: Int,
     val departments: List<DepartmentItem>,
     val articles: List<NewsArticle>,
+    val preferenceInsights: PreferenceInsights? = null,
     val isCachedFallback: Boolean = false
 )
 

@@ -115,7 +115,7 @@ def build_briefing_script(today_data: Dict[str, Any], top_n: int = TOP_N) -> str
         else:
             lines.append(f"第 {idx} 則：{title}{end_punct}")
 
-    lines.append("以上是今天的健康新聞晨報，完整清單與九大科別篩選已整理在網頁中，祝您選題順利。")
+    lines.append("以上是今天的健康新聞晨報，完整清單與十二大科別篩選已整理在網頁中，祝您選題順利。")
     return "\n".join(lines)
 
 

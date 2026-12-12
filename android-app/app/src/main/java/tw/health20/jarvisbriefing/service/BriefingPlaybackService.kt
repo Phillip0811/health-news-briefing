@@ -185,7 +185,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     /** 播放內建 R.raw.briefing_intro，先清理舊版快取並寫入新檔後以實體路徑播放，維持滿音量不 Fade-in */
     private fun playIntroMusic(): Boolean {
         return try {
-            val targetName = "briefing_intro_v107.mp3"
+            val targetName = "briefing_intro_v108.mp3"
             cacheDir.listFiles { f ->
                 f.isFile && f.name.startsWith("briefing_intro_") && f.name != targetName
             }?.forEach { it.delete() }

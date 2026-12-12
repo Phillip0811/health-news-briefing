@@ -8,7 +8,8 @@
 3. 跨媒體同事件合併：選擇「更吸引人但非農場誇大」的標題優先呈現。
 4. 跨日後續發展偵測：比對近 7 天歷史（data/history.json），若有後續進展則加權並標記。
 5. 自動計算今日台灣二十四節氣，並抓取台北天氣預報（失敗不中斷）。
-6. 輸出含打鉤選題與 8 大科別分類管理功能的深色手機版網頁 docs/index.html 與 docs/today.json。
+6. 支援「每 3 日已選題庫學習」之個人化下週評分參考加權。
+7. 輸出含打鉤選題與 12 大科別分類管理功能的網頁 docs/index.html 與 docs/today.json。
 """
 
 import json
@@ -23,6 +24,8 @@ from typing import Any, Dict, List, Optional, Set, Tuple
 
 import yaml
 from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+from learn_preferences import get_preference_insights
 
 # 設定終端機輸出為 UTF-8，避免 Windows 顯示中文亂碼
 if hasattr(sys.stdout, "reconfigure"):
@@ -395,7 +398,7 @@ def detect_followups_and_update_history(
 def suggest_department(article: Dict[str, Any], departments: List[Dict[str, Any]]) -> Tuple[int, str]:
     """
     依標題（權重 2）與摘要（權重 1）命中科別關鍵字的程度，
-    為新聞自動推薦 9 大醫療科別之一；若無明顯命中則預設第 1 個科別。
+    為新聞自動推薦 12 大醫療科別之一；若無明顯命中則預設第 1 個科別。
     """
     title_zh = article.get("title_zh") or article.get("title") or ""
     title_orig = article.get("title_original") or ""
@@ -403,7 +406,7 @@ def suggest_department(article: Dict[str, Any], departments: List[Dict[str, Any]
     summary_text = (article.get("summary") or "").lower()
 
     best_id = int(departments[0].get("id", 1)) if departments else 1
-    best_name = str(departments[0].get("name", "心腦血管神經科")) if departments else "心腦血管神經科"
+    best_name = str(departments[0].get("name", "心臟腦血管")) if departments else "心臟腦血管"
     best_score = 0
 
     for dept in departments:
@@ -462,7 +465,11 @@ def has_real_case_pattern(title_zh: str) -> bool:
 
 
 def score_article(
-    article: Dict[str, Any], kw_config: Dict[str, Any], solar_term: str = ""
+    article: Dict[str, Any],
+    kw_config: Dict[str, Any],
+    solar_term: str = "",
+    dept_name: str = "",
+    learned_weights: Optional[Dict[str, Any]] = None,
 ) -> Tuple[int, float, List[str], List[str], bool]:
     """
     計算單則新聞的電視題材價值星等 (1-5 星) 與總分。
@@ -525,6 +532,42 @@ def score_article(
     # 若有多家媒體同時報導同一事件，代表話題熱度高，加 1 分
     if article.get("other_sources"):
         total_score += 1.0
+
+    # 每 3 日學習「已選題庫」後套用的下週個人化偏好加權（最高 +2.0 分，維持公信力不壓過食安/急救大題）
+    if isinstance(learned_weights, dict):
+        learned_bonus = 0.0
+        cat_boosts = learned_weights.get("category_boosts") or {}
+        if isinstance(cat_boosts, dict) and matched_categories:
+            best_cat_b = max((float(cat_boosts.get(c, 0.0)) for c in matched_categories), default=0.0)
+            learned_bonus += best_cat_b
+
+        dept_boosts = learned_weights.get("department_boosts") or {}
+        if isinstance(dept_boosts, dict) and dept_name:
+            learned_bonus += float(dept_boosts.get(dept_name, 0.0))
+
+        src_boosts = learned_weights.get("source_boosts") or {}
+        if isinstance(src_boosts, dict) and source_name:
+            for s_key, s_val in src_boosts.items():
+                if s_key and s_key in source_name:
+                    learned_bonus += float(s_val)
+                    break
+
+        kw_boosts = learned_weights.get("keyword_boosts") or {}
+        if isinstance(kw_boosts, dict):
+            kw_b_sum = 0.0
+            for lkw, lval in kw_boosts.items():
+                if lkw and str(lkw).lower() in title_text:
+                    kw_b_sum += float(lval)
+            learned_bonus += min(0.8, kw_b_sum)
+
+        if "真人病例情境" in matched_categories:
+            learned_bonus += float(learned_weights.get("real_case_boost", 0.0))
+
+        learned_bonus = min(2.0, round(learned_bonus, 2))
+        if learned_bonus > 0:
+            total_score += learned_bonus
+            if learned_bonus >= 0.6:
+                matched_categories.append("🧠 選題偏好加權")
 
     # 與台灣無關的遙遠國外疫情／地區降權（-4.5 分）
     taiwan_cues = ("台灣", "台人", "赴台", "疾管署", "衛福部", "邊境")
@@ -632,13 +675,35 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
     fresh_articles = [a for a in merged_articles if not a.get("is_followup")]
     excluded_count += followup_excluded_count
 
+    # 讀取每 3 日從「已選題庫」學到的下週評分參考權重（若已進入生效日即套用）
+    pref_path = project_dir / "data" / "learned_preferences.json"
+    pref_state: Optional[Dict[str, Any]] = None
+    active_learned_weights: Optional[Dict[str, Any]] = None
+    if pref_path.exists():
+        try:
+            loaded_pref = json.loads(pref_path.read_text(encoding="utf-8"))
+            if isinstance(loaded_pref, dict):
+                pref_state = loaded_pref
+                cand_active = loaded_pref.get("active_weights")
+                if isinstance(cand_active, dict):
+                    eff = str(cand_active.get("effective_from") or "")
+                    if not eff or date_display >= eff:
+                        active_learned_weights = cand_active
+        except Exception:
+            pref_state = None
+    pref_insights = get_preference_insights(pref_state, date_display)
+
     scored_articles: List[Dict[str, Any]] = []
 
     for article in fresh_articles:
-        stars, score, matched_cats, matched_kws, academic_capped = score_article(
-            article, kw_config, solar_term=active_solar_term
-        )
         dept_id, dept_name = suggest_department(article, departments)
+        stars, score, matched_cats, matched_kws, academic_capped = score_article(
+            article,
+            kw_config,
+            solar_term=active_solar_term,
+            dept_name=dept_name,
+            learned_weights=active_learned_weights,
+        )
 
         enriched = {k: v for k, v in article.items() if k != "_tokens"}
         enriched["stars"] = stars
@@ -682,6 +747,7 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
         "audio_file": "briefing.mp3" if has_audio else None,
         "audio_top_n": audio_top_n,
         "departments": departments_public,
+        "preference_insights": pref_insights,
         "source_stats": raw_data.get("source_stats", []),
         "articles": scored_articles,
     }
@@ -691,7 +757,7 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
     with today_json_path.open("w", encoding="utf-8") as f:
         json.dump(today_payload, f, ensure_ascii=False, indent=2)
 
-    # 使用 Jinja2 套版產生深色手機版網頁
+    # 使用 Jinja2 套版產生手機版與電腦網頁
     env = Environment(
         loader=FileSystemLoader(str(templates_dir)),
         autoescape=select_autoescape(["html", "xml"]),
@@ -709,6 +775,7 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
         has_audio=has_audio,
         audio_top_n=audio_top_n,
         departments=departments_public,
+        preference_insights=pref_insights,
         articles=scored_articles,
     )
 

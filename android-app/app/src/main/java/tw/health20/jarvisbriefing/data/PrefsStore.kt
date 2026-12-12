@@ -54,10 +54,78 @@ class PrefsStore(context: Context) {
         get() = prefs.getBoolean(KEY_ONBOARDING_DONE, false)
         set(value) = prefs.edit().putBoolean(KEY_ONBOARDING_DONE, value).apply()
 
-    /** 介面配色：true = 白天明亮模式；false = 深色模式（預設） */
-    var isLightTheme: Boolean
-        get() = prefs.getBoolean(KEY_LIGHT_THEME, false)
-        set(value) = prefs.edit().putBoolean(KEY_LIGHT_THEME, value).apply()
+    /** 介面配色模式：dark / light / warm_paper / soft_sage */
+    var themeModeKey: String
+        get() {
+            val stored = prefs.getString(KEY_THEME_MODE, null)
+            if (!stored.isNullOrBlank()) return stored
+            return if (prefs.getBoolean(KEY_LIGHT_THEME, false)) "light" else "dark"
+        }
+        set(value) = prefs.edit().putString(KEY_THEME_MODE, value).apply()
+
+    /** 手動更新節流檢查結果 */
+    data class RefreshLimitResult(
+        val allowed: Boolean,
+        val message: String,
+        val remainingToday: Int
+    )
+
+    /** 檢查是否符合手動【更新】規則：每日上限 3 次、每次間隔必須超過 3 小時 */
+    fun checkManualRefreshAllowed(nowMs: Long = System.currentTimeMillis()): RefreshLimitResult {
+        val tz = TimeZone.getTimeZone("Asia/Taipei")
+        val dateSdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = tz }
+        val todayStr = dateSdf.format(Date(nowMs))
+
+        val savedDate = prefs.getString(KEY_MANUAL_REFRESH_DATE, "") ?: ""
+        val countToday = if (savedDate == todayStr) prefs.getInt(KEY_MANUAL_REFRESH_COUNT, 0) else 0
+        if (countToday >= MAX_MANUAL_REFRESH_PER_DAY) {
+            return RefreshLimitResult(
+                allowed = false,
+                message = "今日手動更新已達上限（$MAX_MANUAL_REFRESH_PER_DAY/$MAX_MANUAL_REFRESH_PER_DAY 次），請明日再試。",
+                remainingToday = 0
+            )
+        }
+
+        val lastMs = prefs.getLong(KEY_LAST_MANUAL_REFRESH_MS, 0L)
+        if (lastMs > 0L) {
+            val elapsed = nowMs - lastMs
+            if (elapsed in 0 until MIN_MANUAL_REFRESH_INTERVAL_MS) {
+                val nextAllowedMs = lastMs + MIN_MANUAL_REFRESH_INTERVAL_MS
+                val nextTimeStr = SimpleDateFormat("HH:mm", Locale.US).apply { timeZone = tz }
+                    .format(Date(nextAllowedMs))
+                val remainMin = ((MIN_MANUAL_REFRESH_INTERVAL_MS - elapsed) / 60000L).coerceAtLeast(1L)
+                return RefreshLimitResult(
+                    allowed = false,
+                    message = "每次更新間隔須超過 3 小時，請於 $nextTimeStr 後再更新（約剩 $remainMin 分鐘）。",
+                    remainingToday = MAX_MANUAL_REFRESH_PER_DAY - countToday
+                )
+            }
+        }
+
+        return RefreshLimitResult(
+            allowed = true,
+            message = "",
+            remainingToday = MAX_MANUAL_REFRESH_PER_DAY - countToday
+        )
+    }
+
+    /** 紀錄一次成功的手動更新次數與時間 */
+    fun recordManualRefresh(nowMs: Long = System.currentTimeMillis()) {
+        val tz = TimeZone.getTimeZone("Asia/Taipei")
+        val todayStr = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply { timeZone = tz }
+            .format(Date(nowMs))
+        val savedDate = prefs.getString(KEY_MANUAL_REFRESH_DATE, "") ?: ""
+        val nextCount = if (savedDate == todayStr) {
+            prefs.getInt(KEY_MANUAL_REFRESH_COUNT, 0) + 1
+        } else {
+            1
+        }
+        prefs.edit()
+            .putString(KEY_MANUAL_REFRESH_DATE, todayStr)
+            .putInt(KEY_MANUAL_REFRESH_COUNT, nextCount)
+            .putLong(KEY_LAST_MANUAL_REFRESH_MS, nowMs)
+            .apply()
+    }
 
     /** Google Apps Script 雙向同步＆備份網址 */
     var gdriveWebhookUrl: String
@@ -111,7 +179,7 @@ class PrefsStore(context: Context) {
                             publishedDisplay = o.optString("publishedDisplay", ""),
                             stars = o.optInt("stars", 1),
                             deptId = o.optInt("deptId", 1),
-                            deptName = o.optString("deptName", "心腦血管神經科"),
+                            deptName = o.optString("deptName", "心臟腦血管"),
                             savedDate = savedDate,
                             savedAtMs = savedAtMs,
                             updatedAtMs = updatedAtMs,
@@ -398,6 +466,12 @@ class PrefsStore(context: Context) {
         private const val KEY_BASE_URL = "base_url"
         private const val KEY_ONBOARDING_DONE = "onboarding_done"
         private const val KEY_LIGHT_THEME = "light_theme"
+        private const val KEY_THEME_MODE = "theme_mode"
+        private const val KEY_MANUAL_REFRESH_DATE = "manual_refresh_date"
+        private const val KEY_MANUAL_REFRESH_COUNT = "manual_refresh_count"
+        private const val KEY_LAST_MANUAL_REFRESH_MS = "last_manual_refresh_ms"
+        private const val MAX_MANUAL_REFRESH_PER_DAY = 3
+        private const val MIN_MANUAL_REFRESH_INTERVAL_MS = 3L * 60L * 60L * 1000L
         private const val KEY_SAVED_TOPICS_JSON = "saved_topics_json"
         private const val KEY_DELETED_TOPICS_JSON = "deleted_topics_json"
         private const val KEY_GDRIVE_WEBHOOK_URL = "gdrive_webhook_url"

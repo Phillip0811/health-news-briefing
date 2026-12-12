@@ -57,12 +57,13 @@ import tw.health20.jarvisbriefing.data.DepartmentItem
 import tw.health20.jarvisbriefing.data.NewsArticle
 import tw.health20.jarvisbriefing.data.PlaybackUiState
 import tw.health20.jarvisbriefing.data.SavedTopicItem
+import tw.health20.jarvisbriefing.ui.theme.AppThemeMode
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 
 /**
  * 主畫面：今日健康新聞晨報清單
- * - 最上方顯示 LOGO ＋「健人晨報」（已移除 JARVIS 字樣）＋ 日夜配色快切
- * - 依星等與 8 大醫療科別篩選
+ * - 最上方顯示 LOGO ＋「健人晨報」＋ 四種護眼配色快切
+ * - 依星等與 12 大醫療科別篩選
  * - 每則新聞下方為大按鈕「☐ 收入題庫／☑ 已收入題庫」＋「科別分類下拉選單」
  */
 @Composable
@@ -70,10 +71,11 @@ fun TodayScreen(
     briefing: DailyBriefing?,
     isLoading: Boolean,
     errorMessage: String?,
+    refreshNotice: String?,
     playbackState: PlaybackUiState,
     savedTopicMap: Map<String, SavedTopicItem>,
-    isLightTheme: Boolean,
-    onToggleTheme: () -> Unit,
+    themeMode: AppThemeMode,
+    onCycleTheme: () -> Unit,
     onRefresh: () -> Unit,
     onPlayMorning: () -> Unit,
     onTogglePause: () -> Unit,
@@ -112,13 +114,32 @@ fun TodayScreen(
                 briefing = briefing,
                 isLoading = isLoading,
                 playbackState = playbackState,
-                isLightTheme = isLightTheme,
-                onToggleTheme = onToggleTheme,
+                themeMode = themeMode,
+                onCycleTheme = onCycleTheme,
                 onRefresh = onRefresh,
                 onPlayMorning = onPlayMorning,
                 onTogglePause = onTogglePause,
                 onStopPlayback = onStopPlayback
             )
+        }
+
+        if (refreshNotice != null) {
+            item {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = palette.primaryDim),
+                    border = BorderStroke(1.dp, palette.primary),
+                    shape = RoundedCornerShape(14.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = refreshNotice,
+                        color = palette.text,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        modifier = Modifier.padding(12.dp)
+                    )
+                }
+            }
         }
 
         if (errorMessage != null) {
@@ -244,8 +265,8 @@ private fun BriefingHeaderCard(
     briefing: DailyBriefing?,
     isLoading: Boolean,
     playbackState: PlaybackUiState,
-    isLightTheme: Boolean,
-    onToggleTheme: () -> Unit,
+    themeMode: AppThemeMode,
+    onCycleTheme: () -> Unit,
     onRefresh: () -> Unit,
     onPlayMorning: () -> Unit,
     onTogglePause: () -> Unit,
@@ -288,10 +309,10 @@ private fun BriefingHeaderCard(
 
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton(
-                        onClick = onToggleTheme,
+                        onClick = onCycleTheme,
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                     ) {
-                        Text(if (isLightTheme) "🌙 深色" else "☀️ 明亮", fontSize = 13.sp)
+                        Text(themeMode.shortLabel, fontSize = 13.sp)
                     }
                     OutlinedButton(
                         onClick = onRefresh,

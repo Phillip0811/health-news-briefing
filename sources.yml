@@ -14,12 +14,28 @@
 # ==============================================================================
 
 sources:
-  # === 一、台灣健康、官方與消費紅綠燈（10 個）===
+  # === 一、台灣健康、官方與消費紅綠燈（12 個）===
   - name: TVBS 健康2.0
     url: https://news.google.com/rss/search?q=site:health.tvbs.com.tw+when:2d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant
     lang: zh
     type: rss
     max_items: 20
+    enabled: true
+
+  - name: 康健雜誌
+    url: https://news.google.com/rss/search?q=site:commonhealth.com.tw+when:2d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant
+    lang: zh
+    type: rss
+    max_items: 15
+    max_age_hours: 48
+    enabled: true
+
+  - name: 50+ 熟齡健康
+    url: https://news.google.com/rss/search?q=site:fiftyplus.com.tw+when:3d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant
+    lang: zh
+    type: rss
+    max_items: 12
+    max_age_hours: 72
     enabled: true
 
   - name: ETtoday 健康雲

@@ -46,6 +46,7 @@ import tw.health20.jarvisbriefing.ui.HistoryScreen
 import tw.health20.jarvisbriefing.ui.OnboardingScreen
 import tw.health20.jarvisbriefing.ui.SettingsScreen
 import tw.health20.jarvisbriefing.ui.TodayScreen
+import tw.health20.jarvisbriefing.ui.theme.AppThemeMode
 import tw.health20.jarvisbriefing.ui.theme.JarvisBriefingTheme
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 import tw.health20.jarvisbriefing.widget.BriefingWidgetUpdater
@@ -63,16 +64,16 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
-            val initialLight = remember { prefs.isLightTheme }
-            var isLightTheme by remember { mutableStateOf(initialLight) }
+            val initialMode = remember { AppThemeMode.fromKey(prefs.themeModeKey) }
+            var themeMode by remember { mutableStateOf(initialMode) }
 
-            JarvisBriefingTheme(isLightTheme = isLightTheme) {
-                ApplySystemBarStyle(isLightTheme = isLightTheme)
+            JarvisBriefingTheme(themeMode = themeMode) {
+                ApplySystemBarStyle()
                 BriefingAppRoot(
-                    isLightTheme = isLightTheme,
-                    onChangeLightTheme = { light ->
-                        prefs.isLightTheme = light
-                        isLightTheme = light
+                    themeMode = themeMode,
+                    onChangeThemeMode = { mode ->
+                        prefs.themeModeKey = mode.key
+                        themeMode = mode
                     }
                 )
             }
@@ -81,7 +82,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-private fun ApplySystemBarStyle(isLightTheme: Boolean) {
+private fun ApplySystemBarStyle() {
     val view = LocalView.current
     val palette = LocalAppPalette.current
     if (!view.isInEditMode) {
@@ -90,16 +91,16 @@ private fun ApplySystemBarStyle(isLightTheme: Boolean) {
             window.statusBarColor = palette.bg.toArgb()
             window.navigationBarColor = palette.card.toArgb()
             val controller = WindowCompat.getInsetsController(window, view)
-            controller.isAppearanceLightStatusBars = isLightTheme
-            controller.isAppearanceLightNavigationBars = isLightTheme
+            controller.isAppearanceLightStatusBars = palette.isLight
+            controller.isAppearanceLightNavigationBars = palette.isLight
         }
     }
 }
 
 @Composable
 private fun BriefingAppRoot(
-    isLightTheme: Boolean,
-    onChangeLightTheme: (Boolean) -> Unit
+    themeMode: AppThemeMode,
+    onChangeThemeMode: (AppThemeMode) -> Unit
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -113,6 +114,7 @@ private fun BriefingAppRoot(
     var todayBriefing by remember { mutableStateOf<DailyBriefing?>(null) }
     var isLoading by remember { mutableStateOf(false) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
+    var refreshNotice by remember { mutableStateOf<String?>(null) }
 
     var savedTopicMap by remember { mutableStateOf(prefs.getSavedTopicMap()) }
     var historyDates by remember { mutableStateOf(repository.listHistoryDates()) }
@@ -131,15 +133,28 @@ private fun BriefingAppRoot(
         }
     }
 
-    fun refreshTodayData() {
+    fun refreshTodayData(manualUserClick: Boolean) {
+        if (manualUserClick) {
+            val check = prefs.checkManualRefreshAllowed()
+            if (!check.allowed) {
+                refreshNotice = check.message
+                return
+            }
+        }
         scope.launch {
             isLoading = true
             errorMessage = null
+            if (manualUserClick) refreshNotice = null
             val loaded = repository.loadTodayOrCached(forceNetwork = true)
             if (loaded != null) {
                 todayBriefing = loaded
                 historyDates = repository.listHistoryDates()
                 BriefingWidgetUpdater.updateAllWidgets(context)
+                if (manualUserClick && !loaded.isCachedFallback) {
+                    prefs.recordManualRefresh()
+                    val after = prefs.checkManualRefreshAllowed()
+                    refreshNotice = "已更新最新晨報（今日剩餘 ${after.remainingToday}/3 次手動更新，需間隔 3 小時）"
+                }
             } else {
                 errorMessage = "無法連線取得雲端晨報，且本機尚無快取資料，請檢查網路或設定頁網址。"
             }
@@ -149,7 +164,14 @@ private fun BriefingAppRoot(
     }
 
     LaunchedEffect(Unit) {
-        refreshTodayData()
+        val cached = repository.loadTodayOrCached(forceNetwork = false)
+        if (cached != null && cached.date == repository.todayDateTaipei()) {
+            todayBriefing = cached
+            historyDates = repository.listHistoryDates()
+            syncTopicsWithCloud()
+        } else {
+            refreshTodayData(manualUserClick = false)
+        }
     }
 
     fun sendPlaybackAction(action: String) {
@@ -223,11 +245,12 @@ private fun BriefingAppRoot(
                     briefing = todayBriefing,
                     isLoading = isLoading,
                     errorMessage = errorMessage,
+                    refreshNotice = refreshNotice,
                     playbackState = playbackState,
                     savedTopicMap = savedTopicMap,
-                    isLightTheme = isLightTheme,
-                    onToggleTheme = { onChangeLightTheme(!isLightTheme) },
-                    onRefresh = { refreshTodayData() },
+                    themeMode = themeMode,
+                    onCycleTheme = { onChangeThemeMode(themeMode.next()) },
+                    onRefresh = { refreshTodayData(manualUserClick = true) },
                     onPlayMorning = { sendPlaybackAction(BriefingPlaybackService.ACTION_PLAY_MORNING) },
                     onTogglePause = { sendPlaybackAction(BriefingPlaybackService.ACTION_TOGGLE_PAUSE) },
                     onStopPlayback = { sendPlaybackAction(BriefingPlaybackService.ACTION_STOP) },
@@ -272,8 +295,9 @@ private fun BriefingAppRoot(
                 )
 
                 2 -> SettingsScreen(
-                    isLightTheme = isLightTheme,
-                    onSetLightTheme = { light -> onChangeLightTheme(light) },
+                    themeMode = themeMode,
+                    onSelectThemeMode = { mode -> onChangeThemeMode(mode) },
+                    preferenceInsights = todayBriefing?.preferenceInsights,
                     onTopicsSynced = { savedTopicMap = prefs.getSavedTopicMap() },
                     onSaveSettings = { enabled, hour, minute, count, speed, url ->
                         prefs.alarmEnabled = enabled
@@ -283,7 +307,7 @@ private fun BriefingAppRoot(
                         prefs.speechSpeed = speed
                         prefs.baseUrl = url
                         AlarmScheduler.rescheduleDailyAlarms(context)
-                        refreshTodayData()
+                        refreshTodayData(manualUserClick = false)
                     },
                     onTestPlayNow = {
                         sendPlaybackAction(BriefingPlaybackService.ACTION_PLAY_MORNING)

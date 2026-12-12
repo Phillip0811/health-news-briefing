@@ -17,6 +17,7 @@ from backup_gdrive import backup_to_gdrive
 from build_site import build_briefing_site
 from fetch_news import fetch_all_news
 from generate_audio import generate_briefing_audio
+from learn_preferences import run_preference_learning
 
 # 設定終端機輸出為 UTF-8，避免 Windows 顯示中文亂碼
 if hasattr(sys.stdout, "reconfigure"):
@@ -30,7 +31,8 @@ def main() -> None:
     fetch_summary = fetch_all_news(project_dir)
     print(f" -> 共取得過去 24 小時內 {fetch_summary['total_count']} 則不重複新聞。")
 
-    print("【步驟 2/4】正在進行話題評分與 9 大科別分類...")
+    print("【步驟 2/4】正在執行 3 日選題學習、話題評分與 12 大科別分類...")
+    run_preference_learning(project_dir)
     site_payload = build_briefing_site(project_dir)
     print(f" -> 已產出 {site_payload['date']}（{site_payload['weekday']}）新聞資料。")
 

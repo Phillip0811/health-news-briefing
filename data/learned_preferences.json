@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "last_analyzed_at": null,
+  "last_analyzed_date": "",
+  "next_analysis_date": "",
+  "analyzed_count": 0,
+  "active_weights": null,
+  "pending_weights": null,
+  "status_note": "每 3 日自動分析已選題庫功能已就緒；待設定雲端同步網址並收錄選題後，系統將自動分析入選原因並於下週套用評分參考。"
+}

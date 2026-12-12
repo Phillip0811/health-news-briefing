@@ -13,7 +13,36 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 /**
- * 雙主題色盤（支援深色模式 與 白天明亮模式）
+ * 四種護眼介面配色模式：
+ * - DARK：深色模式
+ * - LIGHT：白天明亮
+ * - WARM_PAPER：暖紙護眼風（燕麥羊皮紙）
+ * - SOFT_SAGE：靜謐鼠尾草綠（莫蘭迪霧綠）
+ */
+enum class AppThemeMode(
+    val key: String,
+    val label: String,
+    val shortLabel: String,
+    val previewColorHex: Long
+) {
+    DARK("dark", "🌙 深色模式", "🌙 深色", 0xFF22D3EE),
+    LIGHT("light", "☀️ 白天明亮", "☀️ 明亮", 0xFF0284C7),
+    WARM_PAPER("warm_paper", "📜 暖紙護眼風", "📜 暖紙", 0xFFC86D51),
+    SOFT_SAGE("soft_sage", "🌿 鼠尾草綠", "🌿 霧綠", 0xFF4A7C59);
+
+    fun next(): AppThemeMode {
+        val all = entries
+        return all[(ordinal + 1) % all.size]
+    }
+
+    companion object {
+        fun fromKey(key: String?): AppThemeMode =
+            entries.firstOrNull { it.key == key } ?: DARK
+    }
+}
+
+/**
+ * 介面統一色票結構
  */
 data class AppPalette(
     val isLight: Boolean,
@@ -78,6 +107,50 @@ val LightPalette = AppPalette(
     red = Color(0xFFDC2626)
 )
 
+// A. 暖紙護眼風（Warm Paper / 燕麥羊皮紙）
+val WarmPaperPalette = AppPalette(
+    isLight = true,
+    bg = Color(0xFFF7F3EB),
+    card = Color(0xFFEDE6D8),
+    cardSaved = Color(0xFFE9F0E2),
+    surfaceSoft = Color(0xFFE5DEC9),
+    border = Color(0xFFD8CEBC),
+    borderSaved = Color(0xFF5D7A4C),
+    primary = Color(0xFFC86D51),
+    primaryDim = Color(0xFFF5DFD6),
+    onPrimary = Color(0xFFFFFFFF),
+    text = Color(0xFF3D352E),
+    textMuted = Color(0xFF6B5E53),
+    enSubtitle = Color(0xFF8C4A33),
+    amber = Color(0xFFB45309),
+    green = Color(0xFF4E7A44),
+    greenButtonBg = Color(0xFF4E7A44),
+    orange = Color(0xFFC86D51),
+    red = Color(0xFFB91C1C)
+)
+
+// B. 靜謐鼠尾草綠（Soft Sage / 莫蘭迪霧綠）
+val SoftSagePalette = AppPalette(
+    isLight = true,
+    bg = Color(0xFFF2F5F1),
+    card = Color(0xFFE3EAE2),
+    cardSaved = Color(0xFFD8E6DB),
+    surfaceSoft = Color(0xFFDCE5DB),
+    border = Color(0xFFC4D1C3),
+    borderSaved = Color(0xFF4A7C59),
+    primary = Color(0xFF4A7C59),
+    primaryDim = Color(0xFFD5E6DA),
+    onPrimary = Color(0xFFFFFFFF),
+    text = Color(0xFF233329),
+    textMuted = Color(0xFF4F6457),
+    enSubtitle = Color(0xFF2E6B47),
+    amber = Color(0xFFB7791F),
+    green = Color(0xFF2F6B43),
+    greenButtonBg = Color(0xFF4A7C59),
+    orange = Color(0xFFC05621),
+    red = Color(0xFFC53030)
+)
+
 val LocalAppPalette = staticCompositionLocalOf { DarkPalette }
 
 private val DarkColorScheme = darkColorScheme(
@@ -110,13 +183,53 @@ private val LightColorScheme = lightColorScheme(
     error = LightPalette.red
 )
 
+private val WarmPaperColorScheme = lightColorScheme(
+    primary = WarmPaperPalette.primary,
+    onPrimary = WarmPaperPalette.onPrimary,
+    secondary = WarmPaperPalette.green,
+    onSecondary = Color.White,
+    background = WarmPaperPalette.bg,
+    onBackground = WarmPaperPalette.text,
+    surface = WarmPaperPalette.card,
+    onSurface = WarmPaperPalette.text,
+    surfaceVariant = WarmPaperPalette.surfaceSoft,
+    onSurfaceVariant = WarmPaperPalette.textMuted,
+    outline = WarmPaperPalette.border,
+    error = WarmPaperPalette.red
+)
+
+private val SoftSageColorScheme = lightColorScheme(
+    primary = SoftSagePalette.primary,
+    onPrimary = SoftSagePalette.onPrimary,
+    secondary = Color(0xFF6B9080),
+    onSecondary = Color.White,
+    background = SoftSagePalette.bg,
+    onBackground = SoftSagePalette.text,
+    surface = SoftSagePalette.card,
+    onSurface = SoftSagePalette.text,
+    surfaceVariant = SoftSagePalette.surfaceSoft,
+    onSurfaceVariant = SoftSagePalette.textMuted,
+    outline = SoftSagePalette.border,
+    error = SoftSagePalette.red
+)
+
 @Composable
 fun JarvisBriefingTheme(
-    isLightTheme: Boolean = false,
+    themeMode: AppThemeMode = AppThemeMode.DARK,
     content: @Composable () -> Unit
 ) {
-    val palette = if (isLightTheme) LightPalette else DarkPalette
-    val colorScheme = if (isLightTheme) LightColorScheme else DarkColorScheme
+    val palette = when (themeMode) {
+        AppThemeMode.DARK -> DarkPalette
+        AppThemeMode.LIGHT -> LightPalette
+        AppThemeMode.WARM_PAPER -> WarmPaperPalette
+        AppThemeMode.SOFT_SAGE -> SoftSagePalette
+    }
+    val colorScheme = when (themeMode) {
+        AppThemeMode.DARK -> DarkColorScheme
+        AppThemeMode.LIGHT -> LightColorScheme
+        AppThemeMode.WARM_PAPER -> WarmPaperColorScheme
+        AppThemeMode.SOFT_SAGE -> SoftSageColorScheme
+    }
 
     val typography = Typography(
         headlineSmall = TextStyle(

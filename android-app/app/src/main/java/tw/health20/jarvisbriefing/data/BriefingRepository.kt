@@ -260,10 +260,26 @@ class BriefingRepository(private val context: Context) {
                             previousTitle = optNullableString(obj, "previous_title"),
                             otherSources = jsonArrayToStrings(obj.optJSONArray("other_sources")),
                             suggestedDepartmentId = obj.optInt("suggested_department_id", 1),
-                            suggestedDepartmentName = obj.optString("suggested_department_name", "心腦血管神經科")
+                            suggestedDepartmentName = obj.optString("suggested_department_name", "心臟腦血管")
                         )
                     )
                 }
+            }
+
+            val prefObj = root.optJSONObject("preference_insights")
+            val preferenceInsights = if (prefObj != null) {
+                PreferenceInsights(
+                    enabled = prefObj.optBoolean("enabled", false),
+                    lastAnalyzedDate = prefObj.optString("last_analyzed_date", ""),
+                    nextAnalysisDate = prefObj.optString("next_analysis_date", ""),
+                    activeFrom = prefObj.optString("active_from", ""),
+                    pendingFrom = prefObj.optString("pending_from", ""),
+                    analyzedCount = prefObj.optInt("analyzed_count", 0),
+                    topReasons = jsonArrayToStrings(prefObj.optJSONArray("top_reasons")),
+                    summary = prefObj.optString("summary", "")
+                )
+            } else {
+                null
             }
 
             DailyBriefing(
@@ -277,6 +293,7 @@ class BriefingRepository(private val context: Context) {
                 audioTopN = root.optInt("audio_top_n", 60),
                 departments = departments,
                 articles = articles,
+                preferenceInsights = preferenceInsights,
                 isCachedFallback = isFallback
             )
         } catch (_: Exception) {

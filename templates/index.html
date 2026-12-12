@@ -5,15 +5,22 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>《健康2.0》每日健康新聞晨報｜{{ date_display }}</title>
   <style>
-    :root {
+    :root,
+    :root[data-theme="dark"] {
       --bg: #0f1117;
       --card: #1a1d27;
       --card-saved: #16242a;
       --card-border: #2a2f3d;
       --card-saved-border: #0ea5e9;
+      --header-bg: linear-gradient(145deg, #182032 0%, #141824 100%);
+      --surface-soft: #131722;
       --text: #f3f4f6;
+      --title-color: #ffffff;
+      --summary-color: #d1d5db;
+      --sub-title-color: #93c5fd;
       --text-muted: #a1a8b8;
       --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
       --green: #22c55e;
       --star: #fbbf24;
       --pill-bg: #262b38;
@@ -21,6 +28,80 @@
       --btn-bg: #222634;
       --btn-active: #0ea5e9;
       --input-bg: #111520;
+    }
+
+    :root[data-theme="light"] {
+      --bg: #F2F5F9;
+      --card: #FFFFFF;
+      --card-saved: #ECFDF5;
+      --card-border: #D8E1EC;
+      --card-saved-border: #16A34A;
+      --header-bg: linear-gradient(145deg, #FFFFFF 0%, #EAF2FA 100%);
+      --surface-soft: #F1F5F9;
+      --text: #0F172A;
+      --title-color: #0F172A;
+      --summary-color: #334155;
+      --sub-title-color: #1D4ED8;
+      --text-muted: #475569;
+      --accent: #0284C7;
+      --accent-soft: #E0F2FE;
+      --green: #15803D;
+      --star: #D97706;
+      --pill-bg: #E2E8F0;
+      --pill-text: #334155;
+      --btn-bg: #F1F5F9;
+      --btn-active: #0284C7;
+      --input-bg: #FFFFFF;
+    }
+
+    /* A. 暖紙護眼風（Warm Paper / 燕麥羊皮紙） */
+    :root[data-theme="warm_paper"] {
+      --bg: #F7F3EB;
+      --card: #EDE6D8;
+      --card-saved: #E9F0E2;
+      --card-border: #D8CEBC;
+      --card-saved-border: #4E7A44;
+      --header-bg: linear-gradient(145deg, #F3EDE1 0%, #EAE1D0 100%);
+      --surface-soft: #E5DEC9;
+      --text: #3D352E;
+      --title-color: #3D352E;
+      --summary-color: #4F453D;
+      --sub-title-color: #8C4A33;
+      --text-muted: #6B5E53;
+      --accent: #C86D51;
+      --accent-soft: #F5DFD6;
+      --green: #4E7A44;
+      --star: #B45309;
+      --pill-bg: #DDD5C4;
+      --pill-text: #4F453D;
+      --btn-bg: #E5DEC9;
+      --btn-active: #C86D51;
+      --input-bg: #FAF7F0;
+    }
+
+    /* B. 靜謐鼠尾草綠（Soft Sage / 莫蘭迪霧綠） */
+    :root[data-theme="soft_sage"] {
+      --bg: #F2F5F1;
+      --card: #E3EAE2;
+      --card-saved: #D8E6DB;
+      --card-border: #C4D1C3;
+      --card-saved-border: #4A7C59;
+      --header-bg: linear-gradient(145deg, #EDF2EC 0%, #DFEAE0 100%);
+      --surface-soft: #DCE5DB;
+      --text: #233329;
+      --title-color: #233329;
+      --summary-color: #334A3C;
+      --sub-title-color: #2E6B47;
+      --text-muted: #4F6457;
+      --accent: #4A7C59;
+      --accent-soft: #D5E6DA;
+      --green: #2F6B43;
+      --star: #B7791F;
+      --pill-bg: #CFDCD0;
+      --pill-text: #2E4436;
+      --btn-bg: #DCE5DB;
+      --btn-active: #4A7C59;
+      --input-bg: #F7FAF6;
     }
 
     * {
@@ -46,11 +127,35 @@
 
     /* 頂部標頭 */
     .header {
-      background: linear-gradient(145deg, #182032 0%, #141824 100%);
+      background: var(--header-bg);
       border: 1px solid var(--card-border);
       border-radius: 16px;
       padding: 20px 18px;
       margin-bottom: 14px;
+    }
+
+    .theme-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 4px;
+    }
+
+    .theme-pill {
+      background-color: var(--btn-bg);
+      color: var(--text);
+      border: 1px solid var(--card-border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .theme-pill.active {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
     }
 
     .brand {
@@ -59,7 +164,7 @@
       font-weight: 700;
       letter-spacing: 0.06em;
       color: var(--accent);
-      background: rgba(56, 189, 248, 0.14);
+      background: var(--accent-soft);
       padding: 4px 10px;
       border-radius: 999px;
       margin-bottom: 10px;
@@ -69,7 +174,7 @@
       margin: 0 0 8px;
       font-size: 26px;
       line-height: 1.3;
-      color: #ffffff;
+      color: var(--title-color);
     }
 
     .meta-row {
@@ -93,7 +198,7 @@
       font-size: 17px;
       font-weight: 700;
       margin: 0 0 10px;
-      color: #ffffff;
+      color: var(--title-color);
     }
 
     .audio-box audio {
@@ -263,7 +368,7 @@
       font-size: 21px;
       font-weight: 700;
       line-height: 1.45;
-      color: #ffffff;
+      color: var(--title-color);
       text-decoration: none;
       margin-bottom: 6px;
       word-break: break-word;
@@ -279,7 +384,7 @@
       display: block;
       font-size: 16px;
       line-height: 1.45;
-      color: #93c5fd;
+      color: var(--sub-title-color);
       text-decoration: none;
       margin-bottom: 10px;
       word-break: break-word;
@@ -293,7 +398,7 @@
       margin: 0 0 12px;
       font-size: 17px;
       line-height: 1.55;
-      color: #d1d5db;
+      color: var(--summary-color);
       word-break: break-word;
     }
 
@@ -305,14 +410,14 @@
       gap: 8px;
       font-size: 15px;
       color: var(--text-muted);
-      border-top: 1px solid #262b38;
+      border-top: 1px solid var(--card-border);
       padding-top: 10px;
       margin-bottom: 12px;
     }
 
     .source-name {
       font-weight: 600;
-      color: #e2e8f0;
+      color: var(--text);
     }
 
     /* 選題打鉤 ＋ 科別選擇操作列 */
@@ -321,8 +426,8 @@
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      background-color: #131722;
-      border: 1px solid #2a3142;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--card-border);
       border-radius: 12px;
       padding: 10px 12px;
     }
@@ -335,25 +440,25 @@
       gap: 8px;
       padding: 10px 14px;
       border-radius: 10px;
-      border: 1px solid #3a4256;
-      background-color: #202636;
-      color: #f3f4f6;
+      border: 1px solid var(--card-border);
+      background-color: var(--btn-bg);
+      color: var(--text);
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
     }
 
     .pick-btn.saved {
-      background-color: #15803d;
-      border-color: #22c55e;
+      background-color: var(--green);
+      border-color: var(--green);
       color: #ffffff;
     }
 
     .dept-select {
       flex: 1 1 200px;
       background-color: var(--input-bg);
-      color: #f3f4f6;
-      border: 1px solid #3a4256;
+      color: var(--text);
+      border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 16px;
@@ -386,7 +491,7 @@
       flex: 1 1 220px;
       background-color: var(--input-bg);
       color: var(--text);
-      border: 1px solid #3a4256;
+      border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 10px 12px;
       font-size: 16px;
@@ -400,9 +505,9 @@
     }
 
     .tool-btn {
-      background-color: #22293a;
-      color: #f3f4f6;
-      border: 1px solid #3b4459;
+      background-color: var(--btn-bg);
+      color: var(--text);
+      border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 9px 14px;
       font-size: 15px;
@@ -411,13 +516,13 @@
     }
 
     .tool-btn.primary {
-      background-color: #0284c7;
-      border-color: #38bdf8;
+      background-color: var(--accent);
+      border-color: var(--accent);
       color: #ffffff;
     }
 
     .tool-btn:hover {
-      filter: brightness(1.12);
+      filter: brightness(0.95);
     }
 
     .saved-hint {
@@ -434,7 +539,7 @@
       font-size: 19px;
       font-weight: 800;
       color: var(--accent);
-      background-color: #151c2b;
+      background-color: var(--surface-soft);
       border-left: 5px solid var(--accent);
       padding: 10px 14px;
       border-radius: 10px;
@@ -467,7 +572,7 @@
       flex: 1 1 240px;
       background-color: var(--input-bg);
       color: var(--text);
-      border: 1px solid #3a4256;
+      border: 1px solid var(--card-border);
       border-radius: 10px;
       padding: 8px 12px;
       font-size: 15px;
@@ -533,7 +638,13 @@
         {% endif %}
         <span>🕒 更新：{{ updated_display }}</span>
         <span>📰 共 {{ total_count }} 則（24 小時內）</span>
-        <span id="headerSyncBadge" style="cursor:pointer;color:#93c5fd;" title="點此設定或檢視雲端同步狀態">☁️ 雲端同步：未設定</span>
+        <span id="headerSyncBadge" style="cursor:pointer;color:var(--accent);" title="點此設定或檢視雲端同步狀態">☁️ 雲端同步：未設定</span>
+      </div>
+      <div class="theme-switcher" aria-label="切換護眼配色">
+        <button class="theme-pill" data-theme-choice="dark" type="button">🌙 深色</button>
+        <button class="theme-pill" data-theme-choice="light" type="button">☀️ 明亮</button>
+        <button class="theme-pill" data-theme-choice="warm_paper" type="button">📜 暖紙護眼</button>
+        <button class="theme-pill" data-theme-choice="soft_sage" type="button">🌿 鼠尾草綠</button>
       </div>
     </header>
 
@@ -554,7 +665,7 @@
         📰 今日晨報 <span class="badge-count">{{ total_count }}</span>
       </button>
       <button class="tab-btn" id="tabSavedBtn" type="button">
-        📁 已選題庫（9大科別） <span class="badge-count" id="savedCountBadge">0</span>
+        📁 已選題庫（12大科別） <span class="badge-count" id="savedCountBadge">0</span>
       </button>
     </div>
 
@@ -649,7 +760,7 @@
       <div class="empty-msg" id="dailyEmptyMsg">此星等篩選目前沒有符合的新聞。</div>
     </section>
 
-    <!-- 分頁二：已選題庫（依 9 大醫療科別分類保存與查詢） -->
+    <!-- 分頁二：已選題庫（依 12 大醫療科別分類保存與查詢） -->
     <section id="savedPanel" class="saved-panel">
       <div class="saved-controls">
         <div class="saved-search-row">
@@ -661,9 +772,9 @@
           </select>
           <input id="savedSearchInput" class="search-input" type="search" placeholder="搜尋已存標題、來源或備註…">
         </div>
-        <div class="sync-box" style="background:#0f172a;border:1px solid #2a344a;border-radius:12px;padding:12px 14px;margin-bottom:12px;">
+        <div class="sync-box" style="background:var(--surface-soft);border:1px solid var(--card-border);border-radius:12px;padding:12px 14px;margin-bottom:4px;">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
-            <strong style="font-size:16px;color:#38bdf8;">☁️ 電腦＆手機全自動雙向同步</strong>
+            <strong style="font-size:16px;color:var(--accent);">☁️ 電腦＆手機全自動雙向同步</strong>
             <span id="syncStatusText" style="font-size:14px;color:var(--text-muted);">尚未設定雲端同步網址</span>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
@@ -672,6 +783,20 @@
             <button class="tool-btn" id="syncNowBtn" type="button">🔄 立即同步</button>
           </div>
         </div>
+
+        {% if preference_insights %}
+        <div style="background:var(--surface-soft);border:1px solid var(--card-border);border-radius:12px;padding:12px 14px;">
+          <div style="font-size:15px;font-weight:700;color:var(--accent);margin-bottom:4px;">🧠 每 3 日選題學習洞察（下週評分參考）</div>
+          <div style="font-size:14px;color:var(--text-muted);line-height:1.5;">{{ preference_insights.summary }}</div>
+          {% if preference_insights.top_reasons %}
+          <ul style="margin:6px 0 0 18px;padding:0;font-size:14px;color:var(--text);">
+            {% for r in preference_insights.top_reasons %}
+            <li>{{ r }}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+        </div>
+        {% endif %}
 
         <div class="action-row">
           <button class="tool-btn primary" id="exportCsvBtn" type="button">📊 匯出 Excel (CSV)</button>
@@ -768,7 +893,7 @@
           if (!parsed || typeof parsed !== 'object') return {};
           const nowMs = Date.now();
           let pruned = false;
-          // 若遇到舊版超過 9 科的編號，自動對應到第 1 科；並自動清理超過 1 年（365 天）的舊新聞
+          // 若遇到舊版超過 12 科的編號，自動對應到第 1 科；並自動清理超過 1 年（365 天）的舊新聞
           Object.keys(parsed).forEach(function (k) {
             if (parsed[k] && typeof parsed[k] === 'object') {
               if (!parsed[k].savedAtMs) {
@@ -1472,6 +1597,31 @@
         } else {
           setSyncStatus('尚未設定雲端同步', null);
         }
+      })();
+
+      // 四種護眼配色切換與記憶（深色／明亮／暖紙護眼／鼠尾草綠）
+      (function initThemeSwitcher() {
+        const THEME_KEY = 'health20_theme_v1';
+        const rootEl = document.documentElement;
+        const buttons = document.querySelectorAll('.theme-pill');
+        function applyTheme(mode) {
+          const valid = ['dark', 'light', 'warm_paper', 'soft_sage'].indexOf(mode) >= 0 ? mode : 'dark';
+          rootEl.setAttribute('data-theme', valid);
+          localStorage.setItem(THEME_KEY, valid);
+          buttons.forEach(function (b) {
+            if (b.getAttribute('data-theme-choice') === valid) {
+              b.classList.add('active');
+            } else {
+              b.classList.remove('active');
+            }
+          });
+        }
+        buttons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            applyTheme(btn.getAttribute('data-theme-choice'));
+          });
+        });
+        applyTheme(localStorage.getItem(THEME_KEY) || 'dark');
       })();
 
       // 初次載入頁面時同步狀態
