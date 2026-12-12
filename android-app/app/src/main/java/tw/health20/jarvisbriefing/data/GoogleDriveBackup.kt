@@ -110,6 +110,11 @@ object GoogleDriveBackup {
             val timeNow = SimpleDateFormat("MM/dd HH:mm", Locale.US).apply {
                 timeZone = TimeZone.getTimeZone("Asia/Taipei")
             }.format(Date())
+            if (isInvalidJsonResponse(responseText)) {
+                val msg = "雲端回傳非 JSON，請確認「誰可以存取」為「所有人」"
+                prefs.lastBackupStatus = msg
+                return@withContext Pair(false, msg)
+            }
             val ok = responseText.contains("\"ok\":true") || responseText.contains("\"ok\": true")
             val msg = if (ok) {
                 "已備份至 Google Drive（$timeNow）"
@@ -119,7 +124,7 @@ object GoogleDriveBackup {
             prefs.lastBackupStatus = msg
             Pair(ok, msg)
         } catch (e: Exception) {
-            val msg = "備份失敗：${e.javaClass.simpleName}"
+            val msg = "備份失敗：${exceptionDetail(e)}"
             prefs.lastBackupStatus = msg
             Pair(false, msg)
         }
@@ -142,6 +147,11 @@ object GoogleDriveBackup {
 
         return@withContext try {
             val responseText = postJsonFollowingRedirects(webhookUrl, payload)
+            if (isInvalidJsonResponse(responseText)) {
+                val msg = "雲端回傳非 JSON，請確認「誰可以存取」為「所有人」"
+                prefs.lastSyncStatus = msg
+                return@withContext Pair(false, msg)
+            }
             val root = JSONObject(responseText)
             val ok = root.optBoolean("ok", false)
             val cloudTopics = root.optJSONObject("topics")
@@ -161,16 +171,37 @@ object GoogleDriveBackup {
                 Pair(false, msg)
             }
         } catch (e: Exception) {
-            val msg = "同步失敗：${e.javaClass.simpleName}"
+            val msg = "同步失敗：${exceptionDetail(e)}"
             prefs.lastSyncStatus = msg
             Pair(false, msg)
         }
     }
 
+    private fun isInvalidJsonResponse(text: String): Boolean {
+        val trimmed = text.trimStart()
+        return trimmed.startsWith("<") || text.contains("accounts.google.com", ignoreCase = true)
+    }
+
+    private fun exceptionDetail(e: Exception): String {
+        return e.message?.take(80)?.ifBlank { e.javaClass.simpleName } ?: e.javaClass.simpleName
+    }
+
     private fun postJsonFollowingRedirects(urlStr: String, jsonBody: String): String {
+        // 先驗證 Apps Script 網址格式，提前給出明確修正指引
+        if (!urlStr.startsWith("https://script.google.com/macros/s/")) {
+            throw IllegalStateException("網址必須為 https://script.google.com/macros/s/...")
+        }
+        if (urlStr.endsWith("/dev") || urlStr.endsWith("/edit")) {
+            throw IllegalStateException("請改用 /exec 正式部署網址（勿用 /dev 或 /edit）")
+        }
+
         var currentUrl = urlStr
         var method = "POST"
-        for (hop in 0..3) {
+        // 允許最多 8 次轉址並支援相對路徑解析
+        for (hop in 0..7) {
+            if (currentUrl.contains("accounts.google.com", ignoreCase = true)) {
+                throw IllegalStateException("被導向 Google 登入頁，請將權限設為「所有人」")
+            }
             val conn = (URL(currentUrl).openConnection() as HttpURLConnection).apply {
                 instanceFollowRedirects = false
                 connectTimeout = 15000
@@ -190,8 +221,13 @@ object GoogleDriveBackup {
             if (code in 300..308) {
                 val loc = conn.getHeaderField("Location")
                 conn.disconnect()
-                if (loc.isNullOrBlank()) throw IllegalStateException("Redirect without location")
-                currentUrl = loc
+                if (loc.isNullOrBlank()) {
+                    throw IllegalStateException("雲端轉址缺少目標網址（HTTP $code）")
+                }
+                currentUrl = URL(URL(currentUrl), loc).toString()
+                if (currentUrl.contains("accounts.google.com", ignoreCase = true)) {
+                    throw IllegalStateException("被導向 Google 登入頁，請將權限設為「所有人」")
+                }
                 // Google Apps Script POST 完成後會 302 導向回傳 JSON 的 GET 網址
                 method = if (code == 307 || code == 308) "POST" else "GET"
                 continue
@@ -201,10 +237,16 @@ object GoogleDriveBackup {
             }.getOrElse { "" }
             conn.disconnect()
             if (code !in 200..299) {
-                throw IllegalStateException("HTTP $code")
+                val reason = when (code) {
+                    401, 403 -> "Apps Script 權限不足（HTTP $code），請設「所有人」"
+                    404 -> "找不到網址（HTTP 404），請確認 /exec 是否貼完整"
+                    405 -> "Apps Script 尚未部署新版本（HTTP 405）"
+                    else -> "雲端連線異常（HTTP $code）"
+                }
+                throw IllegalStateException(reason)
             }
             return body
         }
-        throw IllegalStateException("Too many redirects")
+        throw IllegalStateException("雲端轉址次數過多（超過 8 次）")
     }
 }

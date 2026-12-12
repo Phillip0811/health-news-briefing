@@ -501,6 +501,16 @@ fun SettingsScreen(
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth()
                 )
+                // 防止將 Google Apps Script 同步網址誤貼到此欄位
+                if (baseUrl.contains("script.google.com", ignoreCase = true)) {
+                    Spacer(Modifier.height(6.dp))
+                    Text(
+                        text = "⚠️ 這裡誤貼成 Google Apps Script 網址了！請按下方「恢復預設網址」，否則將無法讀取每日晨報。",
+                        color = palette.red,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold
+                    )
+                }
                 Spacer(Modifier.height(8.dp))
                 OutlinedButton(
                     onClick = { baseUrl = PrefsStore.DEFAULT_BASE_URL }
@@ -607,7 +617,10 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.8（目前版本）\n" +
+                    text = "● v1.0.9（目前版本）\n" +
+                        "・強化 Google Drive 雲端同步／備份錯誤診斷與多層轉址相容性（直接顯示明確異常原因）\n" +
+                        "・新增「雲端資料網址」防誤貼警示，避免誤將 Apps Script 網址貼入 GitHub Pages 欄位\n\n" +
+                        "● v1.0.8\n" +
                         "・醫療科別擴充為 12 大細分醫療科別\n" +
                         "・新增「康健雜誌」與「50+」健康媒體來源\n" +
                         "・新增每 3 日自動分析已選題庫入選原因，作為下週評分參考\n" +
@@ -720,7 +733,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.8）",
+                        text = "Release 版本說明（v1.0.9）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold
