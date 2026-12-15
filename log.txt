@@ -271,3 +271,6 @@
 [2026-12-15 07:36:06] WARN | 抓取台北天氣預報失敗（略過）：HTTPError: HTTP Error 429: Too Many Requests
 [2026-12-15 07:37:33] INFO | 語音簡報產生成功：briefing.mp3（3576096 bytes，語速 +8%）
 [2026-12-15 07:37:33] WARN | 抓取台北天氣預報失敗（略過）：HTTPError: HTTP Error 429: Too Many Requests
+[2026-12-16 07:31:35] INFO | 抓取完成：共保留過去 24 小時內 360 則不重複新聞。
+[2026-12-16 07:31:35] WARN | 抓取台北天氣預報失敗（略過）：HTTPError: HTTP Error 503: Service Unavailable
+[2026-12-16 07:32:43] INFO | 語音簡報產生成功：briefing.mp3（3039840 bytes，語速 +8%）
