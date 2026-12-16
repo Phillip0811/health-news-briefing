@@ -10,11 +10,12 @@ import android.os.PowerManager
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -26,11 +27,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -41,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
@@ -53,6 +50,9 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import tw.health20.jarvisbriefing.R
 import tw.health20.jarvisbriefing.alarm.AlarmScheduler
+import tw.health20.jarvisbriefing.ui.components.Button3DVariant
+import tw.health20.jarvisbriefing.ui.components.Elevated3DCard
+import tw.health20.jarvisbriefing.ui.components.Gradient3DButton
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 
 /**
@@ -106,7 +106,14 @@ fun OnboardingScreen(
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .size(64.dp)
+                    .shadow(
+                        elevation = 6.dp,
+                        shape = RoundedCornerShape(14.dp),
+                        ambientColor = palette.shadowColor,
+                        spotColor = palette.shadowColor
+                    )
                     .clip(RoundedCornerShape(14.dp))
+                    .border(1.5.dp, palette.primary.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
             )
             Spacer(Modifier.width(14.dp))
             Column {
@@ -175,10 +182,8 @@ fun OnboardingScreen(
             }
         )
 
-        Card(
-            colors = CardDefaults.cardColors(containerColor = palette.card),
-            border = BorderStroke(1.dp, palette.border),
-            shape = RoundedCornerShape(16.dp),
+        Elevated3DCard(
+            cornerRadius = 16.dp,
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -194,8 +199,19 @@ fun OnboardingScreen(
                         fontWeight = FontWeight.Bold,
                         modifier = Modifier.weight(1f)
                     )
-                    OutlinedButton(onClick = { showBrandGuides = !showBrandGuides }) {
-                        Text(if (showBrandGuides) "收合" else "展開查看")
+                    Gradient3DButton(
+                        onClick = { showBrandGuides = !showBrandGuides },
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 11.dp,
+                        minHeight = 42.dp,
+                        depth = 3.dp,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = if (showBrandGuides) "收合" else "展開查看",
+                            fontSize = 14.sp,
+                            fontWeight = FontWeight.Bold
+                        )
                     }
                 }
                 if (showBrandGuides) {
@@ -212,19 +228,17 @@ fun OnboardingScreen(
 
         Spacer(Modifier.height(4.dp))
 
-        Button(
+        Gradient3DButton(
             onClick = onFinish,
-            colors = ButtonDefaults.buttonColors(containerColor = palette.primary),
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(56.dp)
+            variant = Button3DVariant.PRIMARY,
+            cornerRadius = 15.dp,
+            minHeight = 58.dp,
+            modifier = Modifier.fillMaxWidth()
         ) {
             Text(
                 text = "完成設定，進入今日晨報",
-                color = palette.onPrimary,
                 fontSize = 18.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.ExtraBold
             )
         }
         Spacer(Modifier.height(20.dp))
@@ -240,10 +254,11 @@ private fun PermissionStepCard(
     onClick: () -> Unit
 ) {
     val palette = LocalAppPalette.current
-    Card(
-        colors = CardDefaults.cardColors(containerColor = palette.card),
-        border = BorderStroke(1.dp, if (granted) palette.green else palette.border),
-        shape = RoundedCornerShape(16.dp),
+    Elevated3DCard(
+        borderColor = if (granted) palette.green else palette.border,
+        borderWidth = if (granted) 1.5.dp else 1.dp,
+        cornerRadius = 16.dp,
+        elevation = if (granted) 7.dp else 5.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -268,13 +283,16 @@ private fun PermissionStepCard(
             }
             Spacer(Modifier.height(6.dp))
             Text(text = description, color = palette.textMuted, fontSize = 15.sp)
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton(
+            Spacer(Modifier.height(12.dp))
+            Gradient3DButton(
                 onClick = onClick,
                 enabled = !granted,
+                variant = if (granted) Button3DVariant.SUCCESS else Button3DVariant.PRIMARY,
+                cornerRadius = 13.dp,
+                minHeight = 48.dp,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text(buttonLabel, fontSize = 16.sp)
+                Text(buttonLabel, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
         }
     }

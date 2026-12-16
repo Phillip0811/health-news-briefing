@@ -1,8 +1,8 @@
 package tw.health20.jarvisbriefing.ui
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,17 +22,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.FilterChip
-import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -43,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
@@ -57,6 +51,10 @@ import tw.health20.jarvisbriefing.data.DepartmentItem
 import tw.health20.jarvisbriefing.data.NewsArticle
 import tw.health20.jarvisbriefing.data.PlaybackUiState
 import tw.health20.jarvisbriefing.data.SavedTopicItem
+import tw.health20.jarvisbriefing.ui.components.Button3DVariant
+import tw.health20.jarvisbriefing.ui.components.Elevated3DCard
+import tw.health20.jarvisbriefing.ui.components.Filter3DChip
+import tw.health20.jarvisbriefing.ui.components.Gradient3DButton
 import tw.health20.jarvisbriefing.ui.theme.AppThemeMode
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 
@@ -125,10 +123,12 @@ fun TodayScreen(
 
         if (refreshNotice != null) {
             item {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = palette.primaryDim),
-                    border = BorderStroke(1.dp, palette.primary),
-                    shape = RoundedCornerShape(14.dp),
+                Elevated3DCard(
+                    borderColor = palette.primary,
+                    borderWidth = 1.5.dp,
+                    cornerRadius = 14.dp,
+                    elevation = 5.dp,
+                    gradientColors = listOf(palette.primaryDim, palette.card),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
@@ -144,12 +144,16 @@ fun TodayScreen(
 
         if (errorMessage != null) {
             item {
-                Card(
-                    colors = CardDefaults.cardColors(
-                        containerColor = if (palette.isLight) Color(0xFFFEE2E2) else Color(0xFF2B1418)
-                    ),
-                    border = BorderStroke(1.dp, palette.red),
-                    shape = RoundedCornerShape(14.dp),
+                Elevated3DCard(
+                    borderColor = palette.red,
+                    borderWidth = 1.5.dp,
+                    cornerRadius = 14.dp,
+                    elevation = 5.dp,
+                    gradientColors = if (palette.isLight) {
+                        listOf(Color(0xFFFEE2E2), Color(0xFFFECACA))
+                    } else {
+                        listOf(Color(0xFF3A181D), Color(0xFF261014))
+                    },
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
@@ -162,47 +166,35 @@ fun TodayScreen(
             }
         }
 
-        // 星等篩選列
+        // 星等立體漸層篩選列
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 val starOptions = listOf(1 to "全部", 5 to "★ 5星", 4 to "4星+", 3 to "3星+")
                 items(starOptions) { (value, label) ->
-                    FilterChip(
+                    Filter3DChip(
                         selected = minStars == value,
-                        onClick = { minStars = value },
-                        label = { Text(label, fontSize = 15.sp, fontWeight = FontWeight.SemiBold) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = palette.primaryDim,
-                            selectedLabelColor = palette.primary
-                        )
+                        label = label,
+                        onClick = { minStars = value }
                     )
                 }
             }
         }
 
-        // 8 大醫療科別篩選列
+        // 12 大醫療科別立體漸層篩選列
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 item {
-                    FilterChip(
+                    Filter3DChip(
                         selected = selectedDeptFilterId == 0,
-                        onClick = { selectedDeptFilterId = 0 },
-                        label = { Text("全部科別", fontSize = 14.sp) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = palette.primaryDim,
-                            selectedLabelColor = palette.primary
-                        )
+                        label = "全部科別",
+                        onClick = { selectedDeptFilterId = 0 }
                     )
                 }
                 items(departments) { dept ->
-                    FilterChip(
+                    Filter3DChip(
                         selected = selectedDeptFilterId == dept.id,
-                        onClick = { selectedDeptFilterId = dept.id },
-                        label = { Text("${dept.id} ${dept.name}", fontSize = 14.sp) },
-                        colors = FilterChipDefaults.filterChipColors(
-                            selectedContainerColor = palette.primaryDim,
-                            selectedLabelColor = palette.primary
-                        )
+                        label = "${dept.id} ${dept.name}",
+                        onClick = { selectedDeptFilterId = dept.id }
                     )
                 }
             }
@@ -221,10 +213,8 @@ fun TodayScreen(
             }
         } else if (filteredArticles.isEmpty()) {
             item {
-                Card(
-                    colors = CardDefaults.cardColors(containerColor = palette.card),
-                    border = BorderStroke(1.dp, palette.border),
-                    shape = RoundedCornerShape(16.dp),
+                Elevated3DCard(
+                    cornerRadius = 16.dp,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
@@ -274,10 +264,11 @@ private fun BriefingHeaderCard(
 ) {
     val palette = LocalAppPalette.current
 
-    Card(
-        colors = CardDefaults.cardColors(containerColor = palette.card),
-        border = BorderStroke(1.dp, palette.primary.copy(alpha = 0.45f)),
-        shape = RoundedCornerShape(18.dp),
+    Elevated3DCard(
+        borderColor = palette.primary.copy(alpha = 0.72f),
+        borderWidth = 1.5.dp,
+        cornerRadius = 18.dp,
+        elevation = 8.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -296,7 +287,14 @@ private fun BriefingHeaderCard(
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
                             .size(48.dp)
-                            .clip(RoundedCornerShape(10.dp))
+                            .shadow(
+                                elevation = 5.dp,
+                                shape = RoundedCornerShape(12.dp),
+                                ambientColor = palette.shadowColor,
+                                spotColor = palette.shadowColor
+                            )
+                            .clip(RoundedCornerShape(12.dp))
+                            .border(1.5.dp, palette.primary.copy(alpha = 0.65f), RoundedCornerShape(12.dp))
                     )
                     Spacer(Modifier.width(12.dp))
                     Text(
@@ -308,18 +306,26 @@ private fun BriefingHeaderCard(
                 }
 
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    OutlinedButton(
+                    Gradient3DButton(
                         onClick = onCycleTheme,
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 11.dp,
+                        minHeight = 40.dp,
+                        depth = 3.dp,
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                     ) {
-                        Text(themeMode.shortLabel, fontSize = 13.sp)
+                        Text(themeMode.shortLabel, fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     }
-                    OutlinedButton(
+                    Gradient3DButton(
                         onClick = onRefresh,
                         enabled = !isLoading,
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 11.dp,
+                        minHeight = 40.dp,
+                        depth = 3.dp,
                         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
                     ) {
-                        Text(if (isLoading) "更新中…" else "🔄 更新", fontSize = 13.sp)
+                        Text(if (isLoading) "更新中…" else "🔄 更新", fontSize = 13.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -381,46 +387,43 @@ private fun BriefingHeaderCard(
 
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp)
+                horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 if (!playbackState.isPlaying) {
-                    Button(
+                    Gradient3DButton(
                         onClick = onPlayMorning,
-                        colors = ButtonDefaults.buttonColors(containerColor = palette.primary),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(50.dp)
+                        variant = Button3DVariant.PRIMARY,
+                        cornerRadius = 14.dp,
+                        minHeight = 54.dp,
+                        modifier = Modifier.weight(1f)
                     ) {
                         Text(
                             text = "▶ 播放今日語音晨報",
-                            color = palette.onPrimary,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.ExtraBold
                         )
                     }
                 } else {
-                    Button(
+                    Gradient3DButton(
                         onClick = onTogglePause,
-                        colors = ButtonDefaults.buttonColors(containerColor = palette.primaryDim),
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(50.dp)
+                        variant = Button3DVariant.PRIMARY,
+                        cornerRadius = 14.dp,
+                        minHeight = 54.dp,
+                        modifier = Modifier.weight(1f)
                     ) {
                         Text(
                             text = if (playbackState.isPaused) "▶ 繼續" else "⏸ 暫停",
-                            color = palette.primary,
-                            fontSize = 16.sp,
-                            fontWeight = FontWeight.Bold
+                            fontSize = 17.sp,
+                            fontWeight = FontWeight.ExtraBold
                         )
                     }
-                    OutlinedButton(
+                    Gradient3DButton(
                         onClick = onStopPlayback,
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.height(50.dp)
+                        variant = Button3DVariant.DANGER,
+                        cornerRadius = 14.dp,
+                        minHeight = 54.dp
                     ) {
-                        Text("⏹ 停止", color = palette.text, fontSize = 15.sp)
+                        Text("⏹ 停止", fontSize = 16.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -450,15 +453,10 @@ fun NewsArticleCard(
         departments.find { it.id == selectedDeptId } ?: departments.first()
     }
 
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = if (isSaved) palette.cardSaved else palette.card
-        ),
-        border = BorderStroke(
-            width = if (isSaved) 1.5.dp else 1.dp,
-            color = if (isSaved) palette.borderSaved else palette.border
-        ),
-        shape = RoundedCornerShape(16.dp),
+    Elevated3DCard(
+        isSaved = isSaved,
+        elevation = if (isSaved) 8.dp else 5.dp,
+        cornerRadius = 16.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -564,24 +562,19 @@ fun NewsArticleCard(
 
             Spacer(Modifier.height(12.dp))
 
-            // 兩顆大按鈕並排：左側「收入題庫 / 已收入題庫」、右側「科別分類下拉選單」
+            // 兩顆立體漸層大按鈕並排：左側「收入題庫 / 已收入題庫」、右側「科別分類下拉選單」
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Button(
+                Gradient3DButton(
                     onClick = { onToggleSave(selectedDept.id, selectedDept.name) },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (isSaved) palette.greenButtonBg else palette.surfaceSoft,
-                        contentColor = if (isSaved) Color.White else palette.text
-                    ),
-                    border = if (isSaved) null else BorderStroke(1.dp, palette.border),
-                    shape = RoundedCornerShape(12.dp),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(50.dp)
+                    variant = if (isSaved) Button3DVariant.SUCCESS else Button3DVariant.SECONDARY,
+                    cornerRadius = 13.dp,
+                    minHeight = 52.dp,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    modifier = Modifier.weight(1f)
                 ) {
                     Text(
                         text = if (isSaved) "☑ 已收入題庫" else "☐ 收入題庫",
@@ -592,18 +585,16 @@ fun NewsArticleCard(
                 }
 
                 Box(modifier = Modifier.weight(1.1f)) {
-                    OutlinedButton(
+                    Gradient3DButton(
                         onClick = { menuExpanded = true },
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, palette.border),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(50.dp)
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 13.dp,
+                        minHeight = 52.dp,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
                             text = "${selectedDept.id} ${selectedDept.name}",
-                            color = palette.text,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -613,7 +604,7 @@ fun NewsArticleCard(
                         Icon(
                             imageVector = Icons.Filled.ArrowDropDown,
                             contentDescription = "選擇科別",
-                            tint = palette.textMuted
+                            tint = palette.text
                         )
                     }
 

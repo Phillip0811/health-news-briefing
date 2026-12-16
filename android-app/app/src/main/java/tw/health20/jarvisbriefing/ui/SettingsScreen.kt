@@ -2,8 +2,8 @@ package tw.health20.jarvisbriefing.ui
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -22,16 +22,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
@@ -48,11 +41,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.material3.OutlinedTextField
 import kotlinx.coroutines.launch
 import tw.health20.jarvisbriefing.alarm.AlarmScheduler
 import tw.health20.jarvisbriefing.data.GoogleDriveBackup
 import tw.health20.jarvisbriefing.data.PreferenceInsights
 import tw.health20.jarvisbriefing.data.PrefsStore
+import tw.health20.jarvisbriefing.ui.components.Button3DVariant
+import tw.health20.jarvisbriefing.ui.components.Elevated3DCard
+import tw.health20.jarvisbriefing.ui.components.Gradient3DButton
 import tw.health20.jarvisbriefing.ui.theme.AppThemeMode
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 import kotlin.math.roundToInt
@@ -62,7 +59,7 @@ import kotlin.math.roundToInt
  * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
  * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
- * - 底部「關於健人晨報」版本說明（v1.0.8）與版權宣告
+ * - 底部「關於健人晨報」版本說明（v1.0.10）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -133,11 +130,9 @@ fun SettingsScreen(
             fontWeight = FontWeight.Bold
         )
 
-        // 0. 介面配色切換（4 種護眼配色）
-        Card(
-            colors = CardDefaults.cardColors(containerColor = palette.card),
-            border = BorderStroke(1.dp, palette.border),
-            shape = RoundedCornerShape(16.dp),
+        // 0. 介面配色切換（4 種高對比護眼配色）
+        Elevated3DCard(
+            cornerRadius = 16.dp,
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -166,24 +161,20 @@ fun SettingsScreen(
                         ) {
                             rowItems.forEach { mode ->
                                 val selected = themeMode == mode
-                                Button(
+                                Gradient3DButton(
                                     onClick = { onSelectThemeMode(mode) },
-                                    colors = ButtonDefaults.buttonColors(
-                                        containerColor = if (selected) palette.primary else palette.surfaceSoft,
-                                        contentColor = if (selected) palette.onPrimary else palette.text
-                                    ),
-                                    border = if (selected) null else BorderStroke(1.dp, palette.border),
-                                    shape = RoundedCornerShape(12.dp),
-                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 0.dp),
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .height(48.dp)
+                                    variant = if (selected) Button3DVariant.PRIMARY else Button3DVariant.SECONDARY,
+                                    cornerRadius = 12.dp,
+                                    minHeight = 50.dp,
+                                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
+                                    modifier = Modifier.weight(1f)
                                 ) {
                                     Box(
                                         modifier = Modifier
-                                            .size(12.dp)
+                                            .size(13.dp)
                                             .clip(CircleShape)
                                             .background(Color(mode.previewColorHex))
+                                            .border(1.dp, Color.White.copy(alpha = 0.85f), CircleShape)
                                     )
                                     Spacer(Modifier.width(6.dp))
                                     Text(mode.label, fontSize = 14.sp, fontWeight = FontWeight.Bold, maxLines = 1)
@@ -197,10 +188,8 @@ fun SettingsScreen(
 
         // 0.5 每 3 日選題學習洞察
         if (preferenceInsights != null) {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = palette.card),
-                border = BorderStroke(1.dp, palette.border),
-                shape = RoundedCornerShape(16.dp),
+            Elevated3DCard(
+                cornerRadius = 16.dp,
                 modifier = Modifier.fillMaxWidth()
             ) {
                 Column(
@@ -242,10 +231,8 @@ fun SettingsScreen(
         }
 
         // 1. 每日自動播報鬧鐘時間
-        Card(
-            colors = CardDefaults.cardColors(containerColor = palette.card),
-            border = BorderStroke(1.dp, palette.border),
-            shape = RoundedCornerShape(16.dp),
+        Elevated3DCard(
+            cornerRadius = 16.dp,
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -284,33 +271,51 @@ fun SettingsScreen(
 
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    OutlinedButton(
+                    Gradient3DButton(
                         onClick = { alarmHour = (alarmHour + 23) % 24 },
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 11.dp,
+                        minHeight = 44.dp,
+                        depth = 3.dp,
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
                         modifier = Modifier.weight(1f)
-                    ) { Text("時 -1") }
-                    OutlinedButton(
+                    ) { Text("時 -1", fontSize = 14.sp, fontWeight = FontWeight.Bold) }
+                    Gradient3DButton(
                         onClick = { alarmHour = (alarmHour + 1) % 24 },
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 11.dp,
+                        minHeight = 44.dp,
+                        depth = 3.dp,
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
                         modifier = Modifier.weight(1f)
-                    ) { Text("時 +1") }
-                    OutlinedButton(
+                    ) { Text("時 +1", fontSize = 14.sp, fontWeight = FontWeight.Bold) }
+                    Gradient3DButton(
                         onClick = { alarmMinute = (alarmMinute + 55) % 60 },
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 11.dp,
+                        minHeight = 44.dp,
+                        depth = 3.dp,
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
                         modifier = Modifier.weight(1f)
-                    ) { Text("分 -5") }
-                    OutlinedButton(
+                    ) { Text("分 -5", fontSize = 14.sp, fontWeight = FontWeight.Bold) }
+                    Gradient3DButton(
                         onClick = { alarmMinute = (alarmMinute + 5) % 60 },
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 11.dp,
+                        minHeight = 44.dp,
+                        depth = 3.dp,
+                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
                         modifier = Modifier.weight(1f)
-                    ) { Text("分 +5") }
+                    ) { Text("分 +5", fontSize = 14.sp, fontWeight = FontWeight.Bold) }
                 }
             }
         }
 
         // 2. 播報則數與語音速度
-        Card(
-            colors = CardDefaults.cardColors(containerColor = palette.card),
-            border = BorderStroke(1.dp, palette.border),
-            shape = RoundedCornerShape(16.dp),
+        Elevated3DCard(
+            cornerRadius = 16.dp,
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -331,17 +336,20 @@ fun SettingsScreen(
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
                     listOf(30, 45, 60).forEach { countOption ->
-                        OutlinedButton(
+                        val isOptSelected = briefingCount == countOption
+                        Gradient3DButton(
                             onClick = { briefingCount = countOption },
-                            border = BorderStroke(
-                                1.dp,
-                                if (briefingCount == countOption) palette.primary else palette.border
-                            ),
+                            variant = if (isOptSelected) Button3DVariant.PRIMARY else Button3DVariant.SECONDARY,
+                            cornerRadius = 11.dp,
+                            minHeight = 44.dp,
+                            depth = 3.dp,
+                            contentPadding = PaddingValues(horizontal = 6.dp, vertical = 4.dp),
                             modifier = Modifier.weight(1f)
                         ) {
                             Text(
                                 text = "$countOption 則",
-                                color = if (briefingCount == countOption) palette.primary else palette.text
+                                fontSize = 15.sp,
+                                fontWeight = FontWeight.Bold
                             )
                         }
                     }
@@ -366,10 +374,8 @@ fun SettingsScreen(
         }
 
         // 3. Google Drive 雙向同步＆每日自動備份
-        Card(
-            colors = CardDefaults.cardColors(containerColor = palette.card),
-            border = BorderStroke(1.dp, palette.border),
-            shape = RoundedCornerShape(16.dp),
+        Elevated3DCard(
+            cornerRadius = 16.dp,
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
@@ -416,7 +422,7 @@ fun SettingsScreen(
                     fontWeight = FontWeight.SemiBold
                 )
 
-                Button(
+                Gradient3DButton(
                     onClick = {
                         prefs.gdriveWebhookUrl = gdriveWebhookUrl
                         scope.launch {
@@ -428,12 +434,13 @@ fun SettingsScreen(
                         }
                     },
                     enabled = !isSyncing,
-                    colors = ButtonDefaults.buttonColors(containerColor = palette.primary),
+                    variant = Button3DVariant.PRIMARY,
+                    cornerRadius = 13.dp,
+                    minHeight = 50.dp,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
                         text = if (isSyncing) "雙向同步題庫中…" else "🔄 立即雲端雙向同步題庫",
-                        color = palette.onPrimary,
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -445,7 +452,7 @@ fun SettingsScreen(
                     fontSize = 14.sp
                 )
 
-                Button(
+                Gradient3DButton(
                     onClick = {
                         prefs.gdriveAutoBackup = gdriveAutoBackup
                         prefs.gdriveWebhookUrl = gdriveWebhookUrl
@@ -457,7 +464,9 @@ fun SettingsScreen(
                         }
                     },
                     enabled = !isBackingUp,
-                    colors = ButtonDefaults.buttonColors(containerColor = palette.primaryDim),
+                    variant = Button3DVariant.SECONDARY,
+                    cornerRadius = 13.dp,
+                    minHeight = 48.dp,
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     Text(
@@ -468,23 +477,24 @@ fun SettingsScreen(
                     )
                 }
 
-                OutlinedButton(
+                Gradient3DButton(
                     onClick = {
                         val todayStr = GoogleDriveBackup.todayDateTaipei()
                         exportDriveDocLauncher.launch("健人晨報備份_$todayStr.json")
                     },
+                    variant = Button3DVariant.SECONDARY,
+                    cornerRadius = 13.dp,
+                    minHeight = 48.dp,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("📤 直接存檔到手機 Google 雲端硬碟（免設定）", fontSize = 14.sp)
+                    Text("📤 直接存檔到手機 Google 雲端硬碟（免設定）", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
 
         // 4. GitHub Pages 雲端資料網址
-        Card(
-            colors = CardDefaults.cardColors(containerColor = palette.card),
-            border = BorderStroke(1.dp, palette.border),
-            shape = RoundedCornerShape(16.dp),
+        Elevated3DCard(
+            cornerRadius = 16.dp,
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
@@ -511,16 +521,20 @@ fun SettingsScreen(
                         fontWeight = FontWeight.SemiBold
                     )
                 }
-                Spacer(Modifier.height(8.dp))
-                OutlinedButton(
-                    onClick = { baseUrl = PrefsStore.DEFAULT_BASE_URL }
+                Spacer(Modifier.height(10.dp))
+                Gradient3DButton(
+                    onClick = { baseUrl = PrefsStore.DEFAULT_BASE_URL },
+                    variant = Button3DVariant.SECONDARY,
+                    cornerRadius = 12.dp,
+                    minHeight = 44.dp,
+                    depth = 3.dp
                 ) {
-                    Text("恢復預設網址")
+                    Text("恢復預設網址", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
 
-        Button(
+        Gradient3DButton(
             onClick = {
                 prefs.gdriveAutoBackup = gdriveAutoBackup
                 prefs.gdriveWebhookUrl = gdriveWebhookUrl
@@ -534,17 +548,15 @@ fun SettingsScreen(
                     "已儲存設定（每日自動鬧鐘目前已關閉）"
                 }
             },
-            colors = ButtonDefaults.buttonColors(containerColor = palette.primary),
-            shape = RoundedCornerShape(14.dp),
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(54.dp)
+            variant = Button3DVariant.PRIMARY,
+            cornerRadius = 15.dp,
+            minHeight = 56.dp,
+            modifier = Modifier.fillMaxWidth()
         ) {
             Text(
                 text = "💾 儲存設定並更新鬧鐘排程",
-                color = palette.onPrimary,
                 fontSize = 17.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.ExtraBold
             )
         }
 
@@ -558,10 +570,8 @@ fun SettingsScreen(
         }
 
         // 5. 測試與權限檢查區
-        Card(
-            colors = CardDefaults.cardColors(containerColor = palette.card),
-            border = BorderStroke(1.dp, palette.border),
-            shape = RoundedCornerShape(16.dp),
+        Elevated3DCard(
+            cornerRadius = 16.dp,
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(
@@ -574,30 +584,36 @@ fun SettingsScreen(
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
                 )
-                Button(
+                Gradient3DButton(
                     onClick = onTestPlayNow,
-                    colors = ButtonDefaults.buttonColors(containerColor = palette.primaryDim),
+                    variant = Button3DVariant.PRIMARY,
+                    cornerRadius = 13.dp,
+                    minHeight = 50.dp,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("🎧 立即測試播放晨報（含進場音樂）", color = palette.primary, fontSize = 15.sp)
+                    Text("🎧 立即測試播放晨報（含進場音樂）", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 }
-                OutlinedButton(
+                Gradient3DButton(
                     onClick = {
                         onTestAlarm10Sec()
                         feedbackMsg = "已設定 10 秒後響鈴測試！請先鎖定螢幕或切回桌面等候。"
                     },
-                    modifier = Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(12.dp)
+                    variant = Button3DVariant.SECONDARY,
+                    cornerRadius = 13.dp,
+                    minHeight = 48.dp,
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("⏰ 測試 10 秒後精確鬧鐘自動播報", fontSize = 15.sp)
+                    Text("⏰ 測試 10 秒後精確鬧鐘自動播報", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                 }
-                OutlinedButton(
+                Gradient3DButton(
                     onClick = onOpenOnboarding,
-                    modifier = Modifier.fillMaxWidth(),
-                    contentPadding = PaddingValues(12.dp)
+                    variant = Button3DVariant.SECONDARY,
+                    cornerRadius = 13.dp,
+                    minHeight = 48.dp,
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     val exactTxt = if (AlarmScheduler.canScheduleExact(context)) "已授權" else "未授權"
-                    Text("🛡️ 重開權限引導與防殺設定（精確鬧鐘：$exactTxt）", fontSize = 14.sp)
+                    Text("🛡️ 重開權限引導與防殺設定（精確鬧鐘：$exactTxt）", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
                 }
             }
         }
@@ -617,7 +633,11 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.9（目前版本）\n" +
+                    text = "● v1.0.10（目前版本）\n" +
+                        "・全介面升級 3D 立體質感：所有按鈕、篩選標籤與新聞卡片全面立體化並加入光澤漸層與按壓下沉手感\n" +
+                        "・底部主功能表改造成等寬、大字、大圖示的立體按鈕，單手點擊更清楚順手\n" +
+                        "・全面優化 4 種護眼配色（深色、白天明亮、暖紙護眼、鼠尾草綠），提高背景、卡片與文字對比度\n\n" +
+                        "● v1.0.9\n" +
                         "・強化 Google Drive 雲端同步／備份錯誤診斷與多層轉址相容性（直接顯示明確異常原因）\n" +
                         "・新增「雲端資料網址」防誤貼警示，避免誤將 Apps Script 網址貼入 GitHub Pages 欄位\n\n" +
                         "● v1.0.8\n" +
@@ -655,8 +675,15 @@ fun SettingsScreen(
                 )
             },
             confirmButton = {
-                TextButton(onClick = { showReleaseDialog = false }) {
-                    Text("關閉")
+                Gradient3DButton(
+                    onClick = { showReleaseDialog = false },
+                    variant = Button3DVariant.PRIMARY,
+                    cornerRadius = 11.dp,
+                    minHeight = 40.dp,
+                    depth = 3.dp,
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)
+                ) {
+                    Text("關閉", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 }
             }
         )
@@ -677,8 +704,15 @@ fun SettingsScreen(
                 )
             },
             confirmButton = {
-                TextButton(onClick = { showCopyrightDialog = false }) {
-                    Text("了解")
+                Gradient3DButton(
+                    onClick = { showCopyrightDialog = false },
+                    variant = Button3DVariant.PRIMARY,
+                    cornerRadius = 11.dp,
+                    minHeight = 40.dp,
+                    depth = 3.dp,
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)
+                ) {
+                    Text("了解", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                 }
             }
         )
@@ -693,10 +727,8 @@ private fun AboutSectionCard(
     val palette = LocalAppPalette.current
     val badgeGreen = Color(0xFF16A34A)
 
-    Card(
-        colors = CardDefaults.cardColors(containerColor = palette.card),
-        border = BorderStroke(1.dp, palette.border),
-        shape = RoundedCornerShape(18.dp),
+    Elevated3DCard(
+        cornerRadius = 18.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(18.dp)) {
@@ -733,7 +765,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.9）",
+                        text = "Release 版本說明（v1.0.10）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

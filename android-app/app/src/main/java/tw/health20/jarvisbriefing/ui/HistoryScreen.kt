@@ -1,6 +1,5 @@
 package tw.health20.jarvisbriefing.ui
 
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -13,20 +12,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -36,7 +28,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -46,6 +37,9 @@ import tw.health20.jarvisbriefing.data.DailyBriefing
 import tw.health20.jarvisbriefing.data.DepartmentItem
 import tw.health20.jarvisbriefing.data.NewsArticle
 import tw.health20.jarvisbriefing.data.SavedTopicItem
+import tw.health20.jarvisbriefing.ui.components.Button3DVariant
+import tw.health20.jarvisbriefing.ui.components.Elevated3DCard
+import tw.health20.jarvisbriefing.ui.components.Gradient3DButton
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 
 /**
@@ -115,51 +109,53 @@ fun HistoryScreen(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
-                Button(
+                Gradient3DButton(
                     onClick = { showTopicBank = true },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (showTopicBank) palette.primaryDim else palette.card
-                    ),
-                    border = if (showTopicBank) BorderStroke(1.dp, palette.primary) else BorderStroke(1.dp, palette.border),
+                    variant = if (showTopicBank) Button3DVariant.PRIMARY else Button3DVariant.SECONDARY,
+                    cornerRadius = 13.dp,
+                    minHeight = 48.dp,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(
                         text = "📁 我的題庫（${allSavedItems.size}）",
-                        color = if (showTopicBank) palette.primary else palette.textMuted,
-                        fontWeight = FontWeight.Bold
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1
                     )
                 }
-                Button(
+                Gradient3DButton(
                     onClick = { showTopicBank = false },
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = if (!showTopicBank) palette.primaryDim else palette.card
-                    ),
-                    border = if (!showTopicBank) BorderStroke(1.dp, palette.primary) else BorderStroke(1.dp, palette.border),
+                    variant = if (!showTopicBank) Button3DVariant.PRIMARY else Button3DVariant.SECONDARY,
+                    cornerRadius = 13.dp,
+                    minHeight = 48.dp,
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(
                         text = "📅 歷史日期（${historyDates.size}）",
-                        color = if (!showTopicBank) palette.primary else palette.textMuted,
-                        fontWeight = FontWeight.Bold
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1
                     )
                 }
             }
         }
 
         if (showTopicBank) {
-            // 科別篩選下拉選單（「全部科別」或 8 大科）
+            // 科別篩選立體下拉選單（「全部科別」或 12 大科）
             item {
                 Box(modifier = Modifier.fillMaxWidth()) {
-                    OutlinedButton(
+                    Gradient3DButton(
                         onClick = { filterMenuExpanded = true },
-                        shape = RoundedCornerShape(14.dp),
-                        border = BorderStroke(1.dp, palette.primary.copy(alpha = 0.6f)),
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 14.dp),
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 14.dp,
+                        minHeight = 52.dp,
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
                         modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
                             text = "科別篩選：$currentFilterLabel",
-                            color = palette.text,
                             fontSize = 17.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.weight(1f)
@@ -243,8 +239,15 @@ fun HistoryScreen(
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold
                     )
-                    OutlinedButton(onClick = onClearDate) {
-                        Text("← 返回列表")
+                    Gradient3DButton(
+                        onClick = onClearDate,
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 12.dp,
+                        minHeight = 42.dp,
+                        depth = 3.dp,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                    ) {
+                        Text("← 返回列表", fontSize = 15.sp, fontWeight = FontWeight.Bold)
                     }
                 }
             }
@@ -273,13 +276,11 @@ fun HistoryScreen(
                 }
             } else {
                 items(historyDates) { dateStr ->
-                    Card(
-                        colors = CardDefaults.cardColors(containerColor = palette.card),
-                        border = BorderStroke(1.dp, palette.border),
-                        shape = RoundedCornerShape(14.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { onSelectDate(dateStr) }
+                    Elevated3DCard(
+                        cornerRadius = 14.dp,
+                        elevation = 5.dp,
+                        onClick = { onSelectDate(dateStr) },
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         Row(
                             modifier = Modifier
@@ -321,10 +322,10 @@ private fun SavedTopicCard(
     val palette = LocalAppPalette.current
     var menuExpanded by remember { mutableStateOf(false) }
 
-    Card(
-        colors = CardDefaults.cardColors(containerColor = palette.cardSaved),
-        border = BorderStroke(1.5.dp, palette.borderSaved),
-        shape = RoundedCornerShape(16.dp),
+    Elevated3DCard(
+        isSaved = true,
+        elevation = 8.dp,
+        cornerRadius = 16.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -383,17 +384,13 @@ private fun SavedTopicCard(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Button(
+                Gradient3DButton(
                     onClick = onRemove,
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = palette.greenButtonBg,
-                        contentColor = Color.White
-                    ),
-                    shape = RoundedCornerShape(12.dp),
-                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 0.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(50.dp)
+                    variant = Button3DVariant.SUCCESS,
+                    cornerRadius = 13.dp,
+                    minHeight = 52.dp,
+                    contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
+                    modifier = Modifier.weight(1f)
                 ) {
                     Text(
                         text = "☑ 已收入題庫",
@@ -404,18 +401,16 @@ private fun SavedTopicCard(
                 }
 
                 Box(modifier = Modifier.weight(1.1f)) {
-                    OutlinedButton(
+                    Gradient3DButton(
                         onClick = { menuExpanded = true },
-                        shape = RoundedCornerShape(12.dp),
-                        border = BorderStroke(1.dp, palette.border),
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(50.dp)
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 13.dp,
+                        minHeight = 52.dp,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        modifier = Modifier.fillMaxWidth()
                     ) {
                         Text(
                             text = "${item.deptId} ${item.deptName}",
-                            color = palette.text,
                             fontSize = 15.sp,
                             fontWeight = FontWeight.SemiBold,
                             maxLines = 1,
@@ -425,7 +420,7 @@ private fun SavedTopicCard(
                         Icon(
                             imageVector = Icons.Filled.ArrowDropDown,
                             contentDescription = "變更科別",
-                            tint = palette.textMuted
+                            tint = palette.text
                         )
                     }
 
@@ -458,10 +453,8 @@ private fun SavedTopicCard(
 @Composable
 private fun EmptyHintCard(text: String) {
     val palette = LocalAppPalette.current
-    Card(
-        colors = CardDefaults.cardColors(containerColor = palette.card),
-        border = BorderStroke(1.dp, palette.border),
-        shape = RoundedCornerShape(16.dp),
+    Elevated3DCard(
+        cornerRadius = 16.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
         Text(

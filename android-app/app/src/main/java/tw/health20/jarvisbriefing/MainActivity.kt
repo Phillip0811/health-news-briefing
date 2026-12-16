@@ -12,11 +12,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -46,6 +42,8 @@ import tw.health20.jarvisbriefing.ui.HistoryScreen
 import tw.health20.jarvisbriefing.ui.OnboardingScreen
 import tw.health20.jarvisbriefing.ui.SettingsScreen
 import tw.health20.jarvisbriefing.ui.TodayScreen
+import tw.health20.jarvisbriefing.ui.components.Bottom3DNavBar
+import tw.health20.jarvisbriefing.ui.components.BottomNavTabSpec
 import tw.health20.jarvisbriefing.ui.theme.AppThemeMode
 import tw.health20.jarvisbriefing.ui.theme.JarvisBriefingTheme
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
@@ -89,7 +87,7 @@ private fun ApplySystemBarStyle() {
         SideEffect {
             val window = (view.context as? Activity)?.window ?: return@SideEffect
             window.statusBarColor = palette.bg.toArgb()
-            window.navigationBarColor = palette.card.toArgb()
+            window.navigationBarColor = palette.navBarBg.toArgb()
             val controller = WindowCompat.getInsetsController(window, view)
             controller.isAppearanceLightStatusBars = palette.isLight
             controller.isAppearanceLightNavigationBars = palette.isLight
@@ -213,30 +211,22 @@ private fun BriefingAppRoot(
     Scaffold(
         containerColor = palette.bg,
         bottomBar = {
-            NavigationBar(containerColor = palette.card) {
-                NavigationBarItem(
-                    selected = currentTab == 0,
-                    onClick = { currentTab = 0 },
-                    icon = { Icon(Icons.Filled.Newspaper, contentDescription = "今日晨報") },
-                    label = { Text("今日晨報") }
-                )
-                NavigationBarItem(
-                    selected = currentTab == 1,
-                    onClick = {
+            // 底部等寬、大字、大圖示的實體立體主功能表
+            Bottom3DNavBar(
+                items = listOf(
+                    BottomNavTabSpec("今日晨報", Icons.Filled.Newspaper),
+                    BottomNavTabSpec("我的題庫", Icons.Filled.Bookmark),
+                    BottomNavTabSpec("設定", Icons.Filled.Settings)
+                ),
+                selectedIndex = currentTab,
+                onSelect = { index ->
+                    if (index == 1) {
                         historyDates = repository.listHistoryDates()
-                        currentTab = 1
                         syncTopicsWithCloud()
-                    },
-                    icon = { Icon(Icons.Filled.Bookmark, contentDescription = "我的題庫") },
-                    label = { Text("我的題庫") }
-                )
-                NavigationBarItem(
-                    selected = currentTab == 2,
-                    onClick = { currentTab = 2 },
-                    icon = { Icon(Icons.Filled.Settings, contentDescription = "設定") },
-                    label = { Text("設定") }
-                )
-            }
+                    }
+                    currentTab = index
+                }
+            )
         }
     ) { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding)) {

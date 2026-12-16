@@ -1,0 +1,441 @@
+package tw.health20.jarvisbriefing.ui.components
+
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.LocalIndication
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
+
+/**
+ * 立體漸層按鈕樣式分類：
+ * - PRIMARY：主色高對比強調按鈕（播放、同步、儲存設定等）
+ * - SECONDARY：質感銀灰/深藍次要按鈕（切換、科別選單、返回等）
+ * - SUCCESS：綠色立體完成／已收錄按鈕（已收入題庫、已授權）
+ * - DANGER：紅色警戒停止按鈕（停止播報）
+ */
+enum class Button3DVariant {
+    PRIMARY,
+    SECONDARY,
+    SUCCESS,
+    DANGER
+}
+
+/**
+ * 3D 立體漸層按鈕：
+ * 具備真實底部厚度底座、頂部白色折射高光邊、外層投射陰影，以及按下下沉回饋。
+ */
+@Composable
+fun Gradient3DButton(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    variant: Button3DVariant = Button3DVariant.PRIMARY,
+    enabled: Boolean = true,
+    cornerRadius: Dp = 14.dp,
+    minHeight: Dp = 48.dp,
+    depth: Dp = 3.5.dp,
+    contentPadding: PaddingValues = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
+    content: @Composable RowScope.() -> Unit
+) {
+    val palette = LocalAppPalette.current
+    val interactionSource = remember { MutableInteractionSource() }
+    val isPressed by interactionSource.collectIsPressedAsState()
+
+    val (startColor, endColor, edgeColor, contentColor, borderColor) = when (variant) {
+        Button3DVariant.PRIMARY -> ButtonVisualColors(
+            start = palette.primaryGradientStart,
+            end = palette.primaryGradientEnd,
+            edge = palette.primaryEdge,
+            content = palette.onPrimary,
+            border = if (palette.isLight) palette.primaryEdge.copy(alpha = 0.4f) else palette.primary.copy(alpha = 0.6f)
+        )
+        Button3DVariant.SECONDARY -> ButtonVisualColors(
+            start = palette.secondaryBtnStart,
+            end = palette.secondaryBtnEnd,
+            edge = palette.secondaryBtnEdge,
+            content = palette.text,
+            border = palette.border
+        )
+        Button3DVariant.SUCCESS -> ButtonVisualColors(
+            start = palette.greenButtonStart,
+            end = palette.greenButtonEnd,
+            edge = palette.greenButtonEdge,
+            content = Color.White,
+            border = palette.greenButtonEdge.copy(alpha = 0.55f)
+        )
+        Button3DVariant.DANGER -> ButtonVisualColors(
+            start = palette.dangerBtnStart,
+            end = palette.dangerBtnEnd,
+            edge = palette.dangerBtnEdge,
+            content = Color.White,
+            border = palette.dangerBtnEdge.copy(alpha = 0.6f)
+        )
+    }
+
+    val pressOffset by animateDpAsState(
+        targetValue = if (isPressed && enabled) (depth - 0.5.dp) else 0.dp,
+        animationSpec = tween(durationMillis = 70),
+        label = "btn3d_press"
+    )
+    val shadowElev by animateDpAsState(
+        targetValue = when {
+            !enabled -> 0.dp
+            isPressed -> 1.dp
+            else -> 6.dp
+        },
+        animationSpec = tween(durationMillis = 70),
+        label = "btn3d_shadow"
+    )
+
+    val outerShape = RoundedCornerShape(cornerRadius)
+    val faceShape = RoundedCornerShape(cornerRadius)
+    val topHighlight = if (variant == Button3DVariant.SECONDARY && palette.isLight) {
+        Color.White.copy(alpha = 0.9f)
+    } else {
+        Color.White.copy(alpha = 0.42f)
+    }
+
+    Box(
+        modifier = modifier
+            .alpha(if (enabled) 1f else 0.52f)
+            .shadow(
+                elevation = shadowElev,
+                shape = outerShape,
+                ambientColor = palette.shadowColor,
+                spotColor = palette.shadowColor
+            )
+            .clip(outerShape)
+            .background(edgeColor, outerShape)
+            .clickable(
+                interactionSource = interactionSource,
+                indication = LocalIndication.current,
+                enabled = enabled,
+                role = Role.Button,
+                onClick = onClick
+            ),
+        propagateMinConstraints = true
+    ) {
+        // 上層發光漸層按鈕表面：未按時浮起露出下方 3.5dp 立體底座，按下時整塊下沉
+        Box(
+            modifier = Modifier
+                .padding(top = pressOffset, bottom = (depth - pressOffset).coerceAtLeast(0.dp))
+                .clip(faceShape)
+                .background(Brush.verticalGradient(listOf(startColor, endColor)))
+                .drawBehind {
+                    drawRect(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(
+                                Color.White.copy(alpha = if (enabled) 0.20f else 0.05f),
+                                Color.Transparent
+                            ),
+                            startY = 0f,
+                            endY = size.height * 0.48f
+                        )
+                    )
+                    drawLine(
+                        color = topHighlight,
+                        start = Offset(0f, 1.dp.toPx()),
+                        end = Offset(size.width, 1.dp.toPx()),
+                        strokeWidth = 1.6.dp.toPx()
+                    )
+                }
+                .border(1.dp, borderColor, faceShape),
+            propagateMinConstraints = true
+        ) {
+            CompositionLocalProvider(LocalContentColor provides contentColor) {
+                Row(
+                    modifier = Modifier
+                        .defaultMinSize(minHeight = (minHeight - depth).coerceAtLeast(32.dp))
+                        .padding(contentPadding),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically,
+                    content = content
+                )
+            }
+        }
+    }
+}
+
+/**
+ * 3D 立體漸層卡片：
+ * 附帶柔和垂直背景漸層、立體投射陰影、高對比邊框與頂部高光折射線。
+ */
+@Composable
+fun Elevated3DCard(
+    modifier: Modifier = Modifier,
+    isSaved: Boolean = false,
+    cornerRadius: Dp = 18.dp,
+    elevation: Dp = if (isSaved) 8.dp else 5.dp,
+    borderColor: Color? = null,
+    borderWidth: Dp = if (isSaved) 1.5.dp else 1.dp,
+    gradientColors: List<Color>? = null,
+    onClick: (() -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    val palette = LocalAppPalette.current
+    val shape = RoundedCornerShape(cornerRadius)
+    val resolvedGradient = gradientColors ?: if (isSaved) {
+        listOf(palette.cardSaved, palette.cardSavedGradientEnd)
+    } else {
+        listOf(palette.card, palette.cardGradientEnd)
+    }
+    val resolvedBorder = borderColor ?: if (isSaved) palette.borderSaved else palette.border
+
+    var cardModifier = modifier
+        .shadow(
+            elevation = elevation,
+            shape = shape,
+            ambientColor = palette.shadowColor,
+            spotColor = palette.shadowColor
+        )
+        .clip(shape)
+        .background(Brush.verticalGradient(resolvedGradient), shape)
+        .drawBehind {
+            drawLine(
+                color = palette.borderHighlight.copy(alpha = if (palette.isLight) 0.9f else 0.45f),
+                start = Offset(0f, 1.dp.toPx()),
+                end = Offset(size.width, 1.dp.toPx()),
+                strokeWidth = 1.5.dp.toPx()
+            )
+        }
+        .border(borderWidth, resolvedBorder, shape)
+
+    if (onClick != null) {
+        cardModifier = cardModifier.clickable(onClick = onClick)
+    }
+
+    Column(modifier = cardModifier, content = content)
+}
+
+/**
+ * 3D 立體漸層篩選晶片（星等與 12 大醫療科別共用）：
+ * 具備凸起漸層感與明確選中對比度。
+ */
+@Composable
+fun Filter3DChip(
+    selected: Boolean,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    Gradient3DButton(
+        onClick = onClick,
+        modifier = modifier,
+        variant = if (selected) Button3DVariant.PRIMARY else Button3DVariant.SECONDARY,
+        cornerRadius = 12.dp,
+        minHeight = 40.dp,
+        depth = 3.dp,
+        contentPadding = PaddingValues(horizontal = 13.dp, vertical = 4.dp)
+    ) {
+        Text(
+            text = label,
+            fontSize = 14.sp,
+            fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.SemiBold,
+            maxLines = 1
+        )
+    }
+}
+
+/**
+ * 底部立體主功能表分頁項目定義
+ */
+data class BottomNavTabSpec(
+    val label: String,
+    val icon: ImageVector
+)
+
+/**
+ * 最下方立體主功能表：
+ * 三顆嚴格等寬（weight(1f)）、大字（15~16sp 粗體）、大圖示（28~30dp）的實體感 3D 漸層按鈕。
+ */
+@Composable
+fun Bottom3DNavBar(
+    items: List<BottomNavTabSpec>,
+    selectedIndex: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalAppPalette.current
+
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(palette.navBarBg)
+            .navigationBarsPadding()
+    ) {
+        // 頂部立體分隔高光條
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(1.5.dp)
+                .background(palette.navBarTopBorder)
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 10.dp, vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            items.forEachIndexed { index, item ->
+                val selected = index == selectedIndex
+                val interactionSource = remember { MutableInteractionSource() }
+                val isPressed by interactionSource.collectIsPressedAsState()
+                val depth = 4.dp
+                val pressOffset by animateDpAsState(
+                    targetValue = if (isPressed) (depth - 1.dp) else 0.dp,
+                    animationSpec = tween(durationMillis = 70),
+                    label = "nav3d_press"
+                )
+                val shadowElev by animateDpAsState(
+                    targetValue = if (isPressed) 1.dp else if (selected) 8.dp else 4.dp,
+                    animationSpec = tween(durationMillis = 70),
+                    label = "nav3d_shadow"
+                )
+
+                val startColor = if (selected) palette.primaryGradientStart else palette.secondaryBtnStart
+                val endColor = if (selected) palette.primaryGradientEnd else palette.secondaryBtnEnd
+                val edgeColor = if (selected) palette.primaryEdge else palette.secondaryBtnEdge
+                val fgColor = if (selected) palette.onPrimary else palette.text
+                val borderColor = if (selected) {
+                    if (palette.isLight) palette.primaryEdge.copy(alpha = 0.5f) else palette.primary
+                } else {
+                    palette.border
+                }
+                val shape = RoundedCornerShape(16.dp)
+
+                Box(
+                    modifier = Modifier
+                        .weight(1f)
+                        .height(74.dp)
+                        .shadow(
+                            elevation = shadowElev,
+                            shape = shape,
+                            ambientColor = palette.shadowColor,
+                            spotColor = palette.shadowColor
+                        )
+                        .clip(shape)
+                        .background(edgeColor, shape)
+                        .clickable(
+                            interactionSource = interactionSource,
+                            indication = LocalIndication.current,
+                            role = Role.Tab,
+                            onClick = { onSelect(index) }
+                        ),
+                    propagateMinConstraints = true
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .padding(top = pressOffset, bottom = (depth - pressOffset).coerceAtLeast(0.dp))
+                            .clip(shape)
+                            .background(Brush.verticalGradient(listOf(startColor, endColor)))
+                            .drawBehind {
+                                drawRect(
+                                    brush = Brush.verticalGradient(
+                                        colors = listOf(
+                                            Color.White.copy(alpha = if (selected) 0.24f else 0.16f),
+                                            Color.Transparent
+                                        ),
+                                        startY = 0f,
+                                        endY = size.height * 0.5f
+                                    )
+                                )
+                                drawLine(
+                                    color = Color.White.copy(alpha = if (selected) 0.55f else 0.45f),
+                                    start = Offset(0f, 1.dp.toPx()),
+                                    end = Offset(size.width, 1.dp.toPx()),
+                                    strokeWidth = 1.6.dp.toPx()
+                                )
+                            }
+                            .border(if (selected) 1.5.dp else 1.dp, borderColor, shape)
+                    ) {
+                        Column(
+                            modifier = Modifier
+                                .align(Alignment.Center)
+                                .padding(horizontal = 4.dp, vertical = 4.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.Center
+                        ) {
+                            if (selected) {
+                                Box(
+                                    modifier = Modifier
+                                        .width(28.dp)
+                                        .height(3.5.dp)
+                                        .clip(RoundedCornerShape(2.dp))
+                                        .background(Color.White.copy(alpha = 0.92f))
+                                )
+                                Spacer(Modifier.height(3.dp))
+                            }
+                            Icon(
+                                imageVector = item.icon,
+                                contentDescription = item.label,
+                                tint = fgColor,
+                                modifier = Modifier.size(if (selected) 30.dp else 28.dp)
+                            )
+                            Spacer(Modifier.height(2.dp))
+                            Text(
+                                text = item.label,
+                                color = fgColor,
+                                fontSize = if (selected) 16.sp else 15.sp,
+                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+private data class ButtonVisualColors(
+    val start: Color,
+    val end: Color,
+    val edge: Color,
+    val content: Color,
+    val border: Color
+)
