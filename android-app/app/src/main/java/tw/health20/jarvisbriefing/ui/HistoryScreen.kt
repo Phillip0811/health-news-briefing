@@ -1,5 +1,6 @@
 package tw.health20.jarvisbriefing.ui
 
+import android.app.DatePickerDialog
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,11 +15,18 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,56 +36,69 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import tw.health20.jarvisbriefing.data.DEFAULT_DEPARTMENTS
-import tw.health20.jarvisbriefing.data.DailyBriefing
 import tw.health20.jarvisbriefing.data.DepartmentItem
-import tw.health20.jarvisbriefing.data.NewsArticle
+import tw.health20.jarvisbriefing.data.PrefsStore
 import tw.health20.jarvisbriefing.data.SavedTopicItem
 import tw.health20.jarvisbriefing.ui.components.Button3DVariant
 import tw.health20.jarvisbriefing.ui.components.Elevated3DCard
 import tw.health20.jarvisbriefing.ui.components.Gradient3DButton
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
+import java.util.Calendar
+import java.util.Locale
+import java.util.TimeZone
 
 /**
- * 「我的題庫」與歷史簡報分頁：
- * - 預設顯示「我的題庫」，上方提供科別選單可選「全部科別」或「8 大科別」
- * - 亦可切換至「歷史日期」回顧過去儲存在本機的各日健康新聞簡報
+ * 「我的題庫」分頁：
+ * - 頂部提供「全部題庫（重設篩選）」與「刪除指定日期前收藏」按鈕
+ * - 提供 12 大醫療科別下拉篩選與即時多關鍵字搜尋功能
  */
 @Composable
 fun HistoryScreen(
-    historyDates: List<String>,
-    selectedDate: String?,
-    selectedBriefing: DailyBriefing?,
     savedTopicMap: Map<String, SavedTopicItem>,
     departments: List<DepartmentItem>,
-    onSelectDate: (String) -> Unit,
-    onClearDate: () -> Unit,
     onOpenUrl: (String) -> Unit,
-    onToggleTopicBank: (article: NewsArticle, deptId: Int, deptName: String) -> Unit,
     onUpdateTopicDepartment: (link: String, deptId: Int, deptName: String) -> Unit,
-    onRemoveTopic: (link: String) -> Unit
+    onRemoveTopic: (link: String) -> Unit,
+    onRemoveTopicsBeforeDate: (cutoffDateYmd: String) -> Int
 ) {
+    val context = LocalContext.current
     val palette = LocalAppPalette.current
     val deptList = remember(departments) {
         if (departments.isNotEmpty()) departments else DEFAULT_DEPARTMENTS
     }
 
-    // true = 我的題庫；false = 歷史日期簡報
-    var showTopicBank by remember { mutableStateOf(true) }
     var filterDeptId by remember { mutableIntStateOf(0) } // 0 = 全部科別
     var filterMenuExpanded by remember { mutableStateOf(false) }
+    var searchQuery by remember { mutableStateOf("") }
+    var pendingCutoffDate by remember { mutableStateOf<String?>(null) }
+    var deleteFeedbackMsg by remember { mutableStateOf<String?>(null) }
 
     val allSavedItems = remember(savedTopicMap) {
         savedTopicMap.values.sortedByDescending { it.savedAtMs }
     }
 
-    val filteredSavedItems = remember(allSavedItems, filterDeptId) {
-        if (filterDeptId == 0) allSavedItems
-        else allSavedItems.filter { it.deptId == filterDeptId }
+    val filteredSavedItems = remember(allSavedItems, filterDeptId, searchQuery) {
+        val tokens = searchQuery.trim().lowercase().split(Regex("\\s+")).filter { it.isNotBlank() }
+        allSavedItems.filter { item ->
+            val passDept = (filterDeptId == 0) || (item.deptId == filterDeptId)
+            if (!passDept) return@filter false
+            if (tokens.isEmpty()) return@filter true
+            val haystack = buildString {
+                append(item.titleZh).append(' ')
+                append(item.titleOriginal).append(' ')
+                append(item.summary).append(' ')
+                append(item.source).append(' ')
+                append(item.deptName).append(' ')
+                append(item.note)
+            }.lowercase()
+            tokens.all { tk -> haystack.contains(tk) }
+        }
     }
 
     val currentFilterLabel = remember(filterDeptId, deptList, allSavedItems) {
@@ -88,6 +109,19 @@ fun HistoryScreen(
             val cnt = allSavedItems.count { it.deptId == filterDeptId }
             if (d != null) "${d.id} ${d.name}（$cnt 則）" else "全部科別"
         }
+    }
+
+    fun openCutoffDatePicker() {
+        val cal = Calendar.getInstance(TimeZone.getTimeZone("Asia/Taipei"))
+        DatePickerDialog(
+            context,
+            { _, year, month, dayOfMonth ->
+                pendingCutoffDate = String.format(Locale.US, "%04d-%02d-%02d", year, month + 1, dayOfMonth)
+            },
+            cal.get(Calendar.YEAR),
+            cal.get(Calendar.MONTH),
+            cal.get(Calendar.DAY_OF_MONTH)
+        ).show()
     }
 
     LazyColumn(
@@ -110,30 +144,35 @@ fun HistoryScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Gradient3DButton(
-                    onClick = { showTopicBank = true },
-                    variant = if (showTopicBank) Button3DVariant.PRIMARY else Button3DVariant.SECONDARY,
+                    onClick = {
+                        filterDeptId = 0
+                        searchQuery = ""
+                        deleteFeedbackMsg = null
+                    },
+                    variant = Button3DVariant.PRIMARY,
                     cornerRadius = 13.dp,
                     minHeight = 48.dp,
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
                     modifier = Modifier.weight(1f)
                 ) {
                     Text(
-                        text = "📁 我的題庫（${allSavedItems.size}）",
+                        text = "📁 全部題庫（${allSavedItems.size}）",
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1
                     )
                 }
                 Gradient3DButton(
-                    onClick = { showTopicBank = false },
-                    variant = if (!showTopicBank) Button3DVariant.PRIMARY else Button3DVariant.SECONDARY,
+                    onClick = { openCutoffDatePicker() },
+                    enabled = allSavedItems.isNotEmpty(),
+                    variant = Button3DVariant.DANGER,
                     cornerRadius = 13.dp,
                     minHeight = 48.dp,
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier.weight(1.25f)
                 ) {
                     Text(
-                        text = "📅 歷史日期（${historyDates.size}）",
+                        text = "🗑️ 刪指定日前收藏",
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1
@@ -142,164 +181,34 @@ fun HistoryScreen(
             }
         }
 
-        if (showTopicBank) {
-            // 科別篩選立體下拉選單（「全部科別」或 12 大科）
+        if (deleteFeedbackMsg != null) {
             item {
-                Box(modifier = Modifier.fillMaxWidth()) {
-                    Gradient3DButton(
-                        onClick = { filterMenuExpanded = true },
-                        variant = Button3DVariant.SECONDARY,
-                        cornerRadius = 14.dp,
-                        minHeight = 52.dp,
-                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
-                        modifier = Modifier.fillMaxWidth()
+                Elevated3DCard(
+                    borderColor = palette.green,
+                    borderWidth = 1.5.dp,
+                    cornerRadius = 13.dp,
+                    elevation = 4.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = "科別篩選：$currentFilterLabel",
-                            fontSize = 17.sp,
+                            text = deleteFeedbackMsg!!,
+                            color = palette.green,
+                            fontSize = 14.sp,
                             fontWeight = FontWeight.Bold,
                             modifier = Modifier.weight(1f)
                         )
-                        Icon(
-                            imageVector = Icons.Filled.ArrowDropDown,
-                            contentDescription = "選擇科別篩選",
-                            tint = palette.primary
-                        )
-                    }
-
-                    DropdownMenu(
-                        expanded = filterMenuExpanded,
-                        onDismissRequest = { filterMenuExpanded = false }
-                    ) {
-                        DropdownMenuItem(
-                            text = {
-                                Text(
-                                    text = "全部科別（${allSavedItems.size} 則）",
-                                    fontSize = 16.sp,
-                                    fontWeight = if (filterDeptId == 0) FontWeight.Bold else FontWeight.Normal
-                                )
-                            },
-                            onClick = {
-                                filterDeptId = 0
-                                filterMenuExpanded = false
-                            }
-                        )
-                        deptList.forEach { dept ->
-                            val cnt = allSavedItems.count { it.deptId == dept.id }
-                            DropdownMenuItem(
-                                text = {
-                                    Text(
-                                        text = "${dept.id} ${dept.name}（$cnt 則）",
-                                        fontSize = 16.sp,
-                                        fontWeight = if (filterDeptId == dept.id) FontWeight.Bold else FontWeight.Normal
-                                    )
-                                },
-                                onClick = {
-                                    filterDeptId = dept.id
-                                    filterMenuExpanded = false
-                                }
-                            )
-                        }
-                    }
-                }
-            }
-
-            if (filteredSavedItems.isEmpty()) {
-                item {
-                    val hint = if (allSavedItems.isEmpty()) {
-                        "目前「我的題庫」還是空的。請到「今日晨報」挑選科別並點「☐ 收入題庫」！"
-                    } else {
-                        "此科別目前沒有收錄新聞，請改選「全部科別」或到今日晨報加入。"
-                    }
-                    EmptyHintCard(hint)
-                }
-            } else {
-                items(filteredSavedItems, key = { it.link }) { item ->
-                    SavedTopicCard(
-                        item = item,
-                        departments = deptList,
-                        onOpenUrl = { onOpenUrl(item.link) },
-                        onChangeDepartment = { deptId, deptName ->
-                            onUpdateTopicDepartment(item.link, deptId, deptName)
-                        },
-                        onRemove = { onRemoveTopic(item.link) }
-                    )
-                }
-            }
-        } else if (selectedDate != null && selectedBriefing != null) {
-            item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "${selectedBriefing.date} ${selectedBriefing.weekday}（共 ${selectedBriefing.totalCount} 則）",
-                        color = palette.primary,
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Gradient3DButton(
-                        onClick = onClearDate,
-                        variant = Button3DVariant.SECONDARY,
-                        cornerRadius = 12.dp,
-                        minHeight = 42.dp,
-                        depth = 3.dp,
-                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
-                    ) {
-                        Text("← 返回列表", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                    }
-                }
-            }
-            items(selectedBriefing.articles, key = { it.link }) { art ->
-                val saved = savedTopicMap[art.link]
-                NewsArticleCard(
-                    article = art,
-                    departments = deptList,
-                    isSaved = saved != null,
-                    currentDeptId = saved?.deptId ?: art.suggestedDepartmentId,
-                    onOpenUrl = { onOpenUrl(art.link) },
-                    onToggleSave = { deptId, deptName ->
-                        onToggleTopicBank(art, deptId, deptName)
-                    },
-                    onChangeDepartment = { deptId, deptName ->
-                        if (saved != null) {
-                            onUpdateTopicDepartment(art.link, deptId, deptName)
-                        }
-                    }
-                )
-            }
-        } else {
-            if (historyDates.isEmpty()) {
-                item {
-                    EmptyHintCard("本機尚無歷史簡報紀錄，載入一次今日晨報後就會自動保存近 30 天紀錄。")
-                }
-            } else {
-                items(historyDates) { dateStr ->
-                    Elevated3DCard(
-                        cornerRadius = 14.dp,
-                        elevation = 5.dp,
-                        onClick = { onSelectDate(dateStr) },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(18.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            Text(
-                                text = "📰 $dateStr 健人晨報",
-                                color = palette.text,
-                                fontSize = 18.sp,
-                                fontWeight = FontWeight.SemiBold
-                            )
-                            Text(
-                                text = "查看 →",
-                                color = palette.primary,
-                                fontSize = 15.sp,
-                                fontWeight = FontWeight.Bold
+                        IconButton(onClick = { deleteFeedbackMsg = null }) {
+                            Icon(
+                                imageVector = Icons.Filled.Close,
+                                contentDescription = "關閉提示",
+                                tint = palette.textMuted
                             )
                         }
                     }
@@ -307,7 +216,228 @@ fun HistoryScreen(
             }
         }
 
+        // 科別篩選立體下拉選單（「全部科別」或 12 大科）
+        item {
+            Box(modifier = Modifier.fillMaxWidth()) {
+                Gradient3DButton(
+                    onClick = { filterMenuExpanded = true },
+                    variant = Button3DVariant.SECONDARY,
+                    cornerRadius = 14.dp,
+                    minHeight = 52.dp,
+                    contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp),
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "科別篩選：$currentFilterLabel",
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Icon(
+                        imageVector = Icons.Filled.ArrowDropDown,
+                        contentDescription = "選擇科別篩選",
+                        tint = palette.primary
+                    )
+                }
+
+                DropdownMenu(
+                    expanded = filterMenuExpanded,
+                    onDismissRequest = { filterMenuExpanded = false }
+                ) {
+                    DropdownMenuItem(
+                        text = {
+                            Text(
+                                text = "全部科別（${allSavedItems.size} 則）",
+                                fontSize = 16.sp,
+                                fontWeight = if (filterDeptId == 0) FontWeight.Bold else FontWeight.Normal
+                            )
+                        },
+                        onClick = {
+                            filterDeptId = 0
+                            filterMenuExpanded = false
+                        }
+                    )
+                    deptList.forEach { dept ->
+                        val cnt = allSavedItems.count { it.deptId == dept.id }
+                        DropdownMenuItem(
+                            text = {
+                                Text(
+                                    text = "${dept.id} ${dept.name}（$cnt 則）",
+                                    fontSize = 16.sp,
+                                    fontWeight = if (filterDeptId == dept.id) FontWeight.Bold else FontWeight.Normal
+                                )
+                            },
+                            onClick = {
+                                filterDeptId = dept.id
+                                filterMenuExpanded = false
+                            }
+                        )
+                    }
+                }
+            }
+        }
+
+        // 即時關鍵字搜尋欄（支援多關鍵字空白分隔，並與科別篩選聯動）
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Elevated3DCard(
+                    cornerRadius = 14.dp,
+                    elevation = 4.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    OutlinedTextField(
+                        value = searchQuery,
+                        onValueChange = { searchQuery = it },
+                        placeholder = {
+                            Text(
+                                text = "搜尋題庫關鍵字（標題、來源、摘要）",
+                                color = palette.textMuted,
+                                fontSize = 15.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        },
+                        leadingIcon = {
+                            Icon(
+                                imageVector = Icons.Filled.Search,
+                                contentDescription = "搜尋題庫",
+                                tint = palette.primary
+                            )
+                        },
+                        trailingIcon = {
+                            if (searchQuery.isNotEmpty()) {
+                                IconButton(onClick = { searchQuery = "" }) {
+                                    Icon(
+                                        imageVector = Icons.Filled.Close,
+                                        contentDescription = "清除搜尋",
+                                        tint = palette.textMuted
+                                    )
+                                }
+                            }
+                        },
+                        singleLine = true,
+                        shape = RoundedCornerShape(14.dp),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedBorderColor = palette.primary,
+                            unfocusedBorderColor = palette.border,
+                            focusedTextColor = palette.text,
+                            unfocusedTextColor = palette.text,
+                            cursorColor = palette.primary
+                        ),
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                }
+
+                if (searchQuery.isNotBlank()) {
+                    Text(
+                        text = "搜尋「${searchQuery.trim()}」：共 ${filteredSavedItems.size} 則",
+                        color = palette.primary,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
+            }
+        }
+
+        if (filteredSavedItems.isEmpty()) {
+            item {
+                val hint = when {
+                    allSavedItems.isEmpty() ->
+                        "目前「我的題庫」還是空的。請到「今日晨報」挑選科別並點「☐ 收入題庫」！"
+                    searchQuery.isNotBlank() ->
+                        "找不到包含「${searchQuery.trim()}」的題庫新聞，請嘗試其他關鍵字或清除搜尋。"
+                    else ->
+                        "此科別目前沒有收錄新聞，請改選「全部科別」或到今日晨報加入。"
+                }
+                EmptyHintCard(hint)
+            }
+        } else {
+            items(filteredSavedItems, key = { it.link }) { item ->
+                SavedTopicCard(
+                    item = item,
+                    departments = deptList,
+                    onOpenUrl = { onOpenUrl(item.link) },
+                    onChangeDepartment = { deptId, deptName ->
+                        onUpdateTopicDepartment(item.link, deptId, deptName)
+                    },
+                    onRemove = { onRemoveTopic(item.link) }
+                )
+            }
+        }
+
         item { Spacer(Modifier.height(16.dp)) }
+    }
+
+    // 確認刪除指定日期以前收藏的對話框
+    val cutoff = pendingCutoffDate
+    if (cutoff != null) {
+        val matchCount = allSavedItems.count { item ->
+            val d = PrefsStore.resolveTopicDateYmd(item)
+            d.isNotEmpty() && d < cutoff
+        }
+        AlertDialog(
+            onDismissRequest = { pendingCutoffDate = null },
+            title = {
+                Text(
+                    text = if (matchCount > 0) "確認刪除舊收藏" else "無可刪除的舊收藏",
+                    fontWeight = FontWeight.Bold
+                )
+            },
+            text = {
+                Text(
+                    text = if (matchCount > 0) {
+                        "確定要刪除收錄日期早於 $cutoff（不含當日）的收藏嗎？\n\n將刪除共 $matchCount 則收藏，並同步更新至雲端題庫。"
+                    } else {
+                        "目前沒有收錄日期早於 $cutoff 的收藏新聞。"
+                    },
+                    fontSize = 15.sp,
+                    lineHeight = 22.sp
+                )
+            },
+            confirmButton = {
+                if (matchCount > 0) {
+                    Gradient3DButton(
+                        onClick = {
+                            val deletedCount = onRemoveTopicsBeforeDate(cutoff)
+                            pendingCutoffDate = null
+                            deleteFeedbackMsg = "✅ 已刪除早於 $cutoff 的 $deletedCount 則收藏"
+                        },
+                        variant = Button3DVariant.DANGER,
+                        cornerRadius = 11.dp,
+                        minHeight = 40.dp,
+                        depth = 3.dp,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp)
+                    ) {
+                        Text("確認刪除（$matchCount 則）", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    }
+                } else {
+                    Gradient3DButton(
+                        onClick = { pendingCutoffDate = null },
+                        variant = Button3DVariant.PRIMARY,
+                        cornerRadius = 11.dp,
+                        minHeight = 40.dp,
+                        depth = 3.dp,
+                        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 4.dp)
+                    ) {
+                        Text("了解", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            },
+            dismissButton = if (matchCount > 0) {
+                {
+                    Gradient3DButton(
+                        onClick = { pendingCutoffDate = null },
+                        variant = Button3DVariant.SECONDARY,
+                        cornerRadius = 11.dp,
+                        minHeight = 40.dp,
+                        depth = 3.dp,
+                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 4.dp)
+                    ) {
+                        Text("取消", fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            } else null
+        )
     }
 }
 

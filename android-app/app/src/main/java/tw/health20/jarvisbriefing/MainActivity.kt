@@ -131,9 +131,6 @@ private fun BriefingAppRoot(
     var refreshNotice by remember { mutableStateOf<String?>(null) }
 
     var savedTopicMap by remember { mutableStateOf(prefs.getSavedTopicMap()) }
-    var historyDates by remember { mutableStateOf(repository.listHistoryDates()) }
-    var selectedHistoryDate by remember { mutableStateOf<String?>(null) }
-    var selectedHistoryBriefing by remember { mutableStateOf<DailyBriefing?>(null) }
 
     val playbackState by BriefingPlaybackService.playbackState.collectAsState()
 
@@ -162,7 +159,6 @@ private fun BriefingAppRoot(
             val loaded = repository.loadTodayOrCached(forceNetwork = true)
             if (loaded != null) {
                 todayBriefing = loaded
-                historyDates = repository.listHistoryDates()
                 BriefingWidgetUpdater.updateAllWidgets(context)
                 if (manualUserClick && !loaded.isCachedFallback) {
                     prefs.recordManualRefresh()
@@ -181,7 +177,6 @@ private fun BriefingAppRoot(
         val cached = repository.loadTodayOrCached(forceNetwork = false)
         if (cached != null && cached.date == repository.todayDateTaipei()) {
             todayBriefing = cached
-            historyDates = repository.listHistoryDates()
             syncTopicsWithCloud()
         } else {
             refreshTodayData(manualUserClick = false)
@@ -298,7 +293,6 @@ private fun BriefingAppRoot(
                     selectedIndex = currentTab,
                     onSelect = { index ->
                         if (index == 1) {
-                            historyDates = repository.listHistoryDates()
                             syncTopicsWithCloud()
                         }
                         currentTab = index
@@ -334,24 +328,9 @@ private fun BriefingAppRoot(
                 )
 
                 1 -> HistoryScreen(
-                    historyDates = historyDates,
-                    selectedDate = selectedHistoryDate,
-                    selectedBriefing = selectedHistoryBriefing,
                     savedTopicMap = savedTopicMap,
                     departments = departments,
-                    onSelectDate = { d ->
-                        selectedHistoryDate = d
-                        selectedHistoryBriefing = repository.loadHistoryByDate(d)
-                    },
-                    onClearDate = {
-                        selectedHistoryDate = null
-                        selectedHistoryBriefing = null
-                    },
                     onOpenUrl = { url -> openExternalUrl(url) },
-                    onToggleTopicBank = { art: NewsArticle, deptId: Int, deptName: String ->
-                        savedTopicMap = prefs.toggleTopicBank(art, deptId, deptName)
-                        syncTopicsWithCloud()
-                    },
                     onUpdateTopicDepartment = { link: String, deptId: Int, deptName: String ->
                         savedTopicMap = prefs.updateTopicDepartment(link, deptId, deptName)
                         syncTopicsWithCloud()
@@ -359,6 +338,12 @@ private fun BriefingAppRoot(
                     onRemoveTopic = { link: String ->
                         savedTopicMap = prefs.removeTopic(link)
                         syncTopicsWithCloud()
+                    },
+                    onRemoveTopicsBeforeDate = { cutoffDateYmd: String ->
+                        val (updated, deletedCount) = prefs.removeTopicsBeforeDate(cutoffDateYmd)
+                        savedTopicMap = updated
+                        if (deletedCount > 0) syncTopicsWithCloud()
+                        deletedCount
                     }
                 )
 

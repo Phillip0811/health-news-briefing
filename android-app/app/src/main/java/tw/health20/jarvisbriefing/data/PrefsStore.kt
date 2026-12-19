@@ -256,6 +256,32 @@ class PrefsStore(context: Context) {
         return current
     }
 
+    /**
+     * 批次刪除收錄日期早於 cutoffDateYmd（不含當日，格式 yyyy-MM-dd）的所有收藏，
+     * 並同步寫入刪除墓碑，避免下次 Google Drive 雙向同步將已刪除項目還原。
+     */
+    fun removeTopicsBeforeDate(cutoffDateYmd: String): Pair<Map<String, SavedTopicItem>, Int> {
+        val current = getSavedTopics().associateBy { it.link }.toMutableMap()
+        val toRemoveLinks = current.values
+            .filter { item ->
+                val d = resolveTopicDateYmd(item)
+                d.isNotEmpty() && d < cutoffDateYmd
+            }
+            .map { it.link }
+        if (toRemoveLinks.isEmpty()) {
+            return Pair(current, 0)
+        }
+        val nowMs = System.currentTimeMillis()
+        val tombstones = getDeletedTombstones().toMutableMap()
+        toRemoveLinks.forEach { link ->
+            current.remove(link)
+            tombstones[link] = nowMs
+        }
+        persistDeletedTombstones(tombstones)
+        persistSavedTopics(current.values.toList())
+        return Pair(current, toRemoveLinks.size)
+    }
+
     /** 組合要上傳給 Google Drive 雙向同步的 JSON 物件（含有效題庫與 30 天內刪除標記） */
     fun buildSyncTopicsJson(): JSONObject {
         val topicsObj = JSONObject()
@@ -457,6 +483,19 @@ class PrefsStore(context: Context) {
     fun formattedAlarmTime(): String = String.format("%02d:%02d", alarmHour, alarmMinute)
 
     companion object {
+        /** 解析題庫項目的 yyyy-MM-dd 收錄日期，若缺漏則以 savedAtMs 依台北時區換算 */
+        fun resolveTopicDateYmd(item: SavedTopicItem): String {
+            val raw = item.savedDate.trim().take(10)
+            if (Regex("^\\d{4}-\\d{2}-\\d{2}$").matches(raw)) return raw
+            if (item.savedAtMs > 0L) {
+                val sdf = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
+                    timeZone = TimeZone.getTimeZone("Asia/Taipei")
+                }
+                return sdf.format(Date(item.savedAtMs))
+            }
+            return ""
+        }
+
         private const val PREFS_NAME = "jarvis_health_briefing_prefs"
         private const val KEY_ALARM_ENABLED = "alarm_enabled"
         private const val KEY_ALARM_HOUR = "alarm_hour"
