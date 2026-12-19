@@ -55,6 +55,21 @@
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
+        <!-- 下拉控制中心快速設定方塊：免開 App 一鍵播報／停止 -->
+        <service
+            android:name=".service.BriefingTileService"
+            android:exported="true"
+            android:icon="@drawable/ic_briefing_notif"
+            android:label="健人晨報播報"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.service.quicksettings.TOGGLEABLE_TILE"
+                android:value="true" />
+        </service>
+
         <!-- 每日預載與準點播報鬧鐘接收器 -->
         <receiver
             android:name=".alarm.AlarmReceiver"

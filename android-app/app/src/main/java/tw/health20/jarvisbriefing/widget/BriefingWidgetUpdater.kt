@@ -5,6 +5,7 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.widget.RemoteViews
 import tw.health20.jarvisbriefing.MainActivity
 import tw.health20.jarvisbriefing.R
@@ -45,8 +46,12 @@ object BriefingWidgetUpdater {
 
     fun buildQuickViews(context: Context, briefing: DailyBriefing?): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_quick_briefing)
-        // 2x1 精簡小工具空間有限，顯示簡潔日期或「一鍵播報」避免文字截斷
-        val subtitle = if (briefing != null) {
+        val isPlaying = BriefingPlaybackService.playbackState.value.isPlaying
+
+        // 播報中自動切換為紅色「⏹ 停止」按鈕與狀態提示，免開 App 直接停止
+        val subtitle = if (isPlaying) {
+            "播報中 · 點按停止"
+        } else if (briefing != null) {
             val dayShort = briefing.weekday.takeLast(1)
             if (dayShort.isNotBlank()) "${briefing.date.takeLast(5)} ($dayShort)" else briefing.date.takeLast(5)
         } else {
@@ -58,15 +63,29 @@ object BriefingWidgetUpdater {
         views.setOnClickPendingIntent(R.id.widget_quick_logo, openAppPi)
         views.setOnClickPendingIntent(R.id.widget_quick_text_area, openAppPi)
 
-        views.setOnClickPendingIntent(
-            R.id.widget_quick_play_btn,
-            servicePendingIntent(context, BriefingPlaybackService.ACTION_PLAY_MORNING, 302, foreground = true)
-        )
+        if (isPlaying) {
+            views.setInt(R.id.widget_quick_play_btn, "setBackgroundResource", R.drawable.widget_btn_danger)
+            views.setTextViewText(R.id.widget_quick_play_btn, "⏹")
+            views.setTextColor(R.id.widget_quick_play_btn, Color.WHITE)
+            views.setOnClickPendingIntent(
+                R.id.widget_quick_play_btn,
+                servicePendingIntent(context, BriefingPlaybackService.ACTION_STOP, 302, foreground = false)
+            )
+        } else {
+            views.setInt(R.id.widget_quick_play_btn, "setBackgroundResource", R.drawable.widget_btn_primary)
+            views.setTextViewText(R.id.widget_quick_play_btn, "▶")
+            views.setTextColor(R.id.widget_quick_play_btn, Color.parseColor("#04131B"))
+            views.setOnClickPendingIntent(
+                R.id.widget_quick_play_btn,
+                servicePendingIntent(context, BriefingPlaybackService.ACTION_PLAY_MORNING, 302, foreground = true)
+            )
+        }
         return views
     }
 
     fun buildTopNewsViews(context: Context, briefing: DailyBriefing?): RemoteViews {
         val views = RemoteViews(context.packageName, R.layout.widget_top_news)
+        val isPlaying = BriefingPlaybackService.playbackState.value.isPlaying
         if (briefing != null) {
             val term = if (briefing.solarTerm.isNotBlank()) " · ${briefing.solarTerm}" else ""
             views.setTextViewText(
@@ -96,10 +115,23 @@ object BriefingWidgetUpdater {
         views.setOnClickPendingIntent(R.id.widget_news_2, openAppPi)
         views.setOnClickPendingIntent(R.id.widget_news_3, openAppPi)
 
-        views.setOnClickPendingIntent(
-            R.id.widget_top_play_btn,
-            servicePendingIntent(context, BriefingPlaybackService.ACTION_PLAY_MORNING, 311, foreground = true)
-        )
+        if (isPlaying) {
+            views.setInt(R.id.widget_top_play_btn, "setBackgroundResource", R.drawable.widget_btn_danger)
+            views.setTextViewText(R.id.widget_top_play_btn, "⏹ 停止")
+            views.setTextColor(R.id.widget_top_play_btn, Color.WHITE)
+            views.setOnClickPendingIntent(
+                R.id.widget_top_play_btn,
+                servicePendingIntent(context, BriefingPlaybackService.ACTION_STOP, 311, foreground = false)
+            )
+        } else {
+            views.setInt(R.id.widget_top_play_btn, "setBackgroundResource", R.drawable.widget_btn_primary)
+            views.setTextViewText(R.id.widget_top_play_btn, "▶ 播報")
+            views.setTextColor(R.id.widget_top_play_btn, Color.parseColor("#04131B"))
+            views.setOnClickPendingIntent(
+                R.id.widget_top_play_btn,
+                servicePendingIntent(context, BriefingPlaybackService.ACTION_PLAY_MORNING, 311, foreground = true)
+            )
+        }
 
         val refreshIntent = Intent(context, BriefingTopNewsWidgetProvider::class.java).apply {
             action = ACTION_REFRESH_WIDGET

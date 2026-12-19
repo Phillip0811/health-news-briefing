@@ -59,7 +59,7 @@ import kotlin.math.roundToInt
  * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
  * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
- * - 底部「關於健人晨報」版本說明（v1.0.10）與版權宣告
+ * - 底部「關於健人晨報」版本說明（v1.0.11）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -633,7 +633,13 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.10（目前版本）\n" +
+                    text = "● v1.0.11（目前版本）\n" +
+                        "・全面強化免開 App 一鍵停止／播放：修復鎖定螢幕媒體控制卡片，並將「停止」移至鎖定畫面緊湊列前排\n" +
+                        "・桌面小工具（2×1／4×2）播報中自動切換為紅色「⏹ 停止」按鈕，點一下立刻停止\n" +
+                        "・新增下拉控制中心「快速設定方塊（健人晨報播報）」，免解鎖下滑即可暫停／停止／播報\n" +
+                        "・App 全分頁底部加入常駐立體迷你停止控制條，滑到任何位置都能一鍵停止\n" +
+                        "・精簡 12 個冷門低價值資料來源並升級選題評分法則\n\n" +
+                        "● v1.0.10\n" +
                         "・全介面升級 3D 立體質感：所有按鈕、篩選標籤與新聞卡片全面立體化並加入光澤漸層與按壓下沉手感\n" +
                         "・底部主功能表改造成等寬、大字、大圖示的立體按鈕，單手點擊更清楚順手\n" +
                         "・全面優化 4 種護眼配色（深色、白天明亮、暖紙護眼、鼠尾草綠），提高背景、卡片與文字對比度\n\n" +
@@ -765,7 +771,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.10）",
+                        text = "Release 版本說明（v1.0.11）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

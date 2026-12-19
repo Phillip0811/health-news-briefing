@@ -452,16 +452,76 @@ def is_excluded_article(article: Dict[str, Any], kw_config: Dict[str, Any]) -> b
 
 
 def has_real_case_pattern(title_zh: str) -> bool:
-    """偵測標題是否具備「真人案例＋日常情境」（例如 16歲少女、57歲司機、起床驚見等）。"""
+    """偵測標題是否具備「真人案例＋日常情境」（含 XX歲、X旬、XX多歲、夫妻確診與她/他竟是）。"""
     if not title_zh:
         return False
     if re.search(
-        r"\d+\s*歲\s*(?:男|女|少女|少年|老翁|老婦|婦人|婦|阿伯|阿嬤|阿公|男童|女童|童|司機|上班族|病患|患者|男大生|女大生|醫)",
+        r"(?:\d+\s*歲|\d+\s*多歲|[一二三四五六七八九\d]+旬)\s*(?:男|女|少女|少年|老翁|老婦|婦人|婦|翁|阿伯|阿嬤|阿公|男童|女童|童|司機|上班族|病患|患者|男大生|女大生|醫|男子|女子|孩子)",
         title_zh,
     ):
         return True
-    scene_cues = ["連開", "起床驚見", "坐沙發", "打羽球", "胃鏡快結束", "大腸鏡", "拔罐"]
+    if re.search(r"(?:夫妻|夫婦).{0,16}(?:罹癌|確診|癌症|住院|離世)", title_zh):
+        return True
+    if re.search(r"(?:她|他).{0,18}(?:竟是|一驗|一照|切片|確診|住院|失明|離世)", title_zh):
+        return True
+    scene_cues = [
+        "連開", "起床驚見", "坐沙發", "打羽球", "胃鏡快結束", "大腸鏡",
+        "拔罐", "筷子掉", "爬樓梯喘", "爬兩層樓", "半夜癢",
+    ]
     return any(cue in title_zh for cue in scene_cues)
+
+
+# 實證高命中核心來源（依 107 則已選題庫統計）
+HIGH_HIT_CORE_SOURCES = (
+    "TVBS 健康2.0",
+    "Yahoo 奇摩健康",
+    "ETtoday 健康雲",
+    "名醫健康專搜",
+    "影劇名人健康養生",
+    "康健雜誌",
+    "50+ 熟齡健康",
+)
+
+
+def producer_formula_bonus(title_zh: str, source_name: str) -> Tuple[float, List[str]]:
+    """
+    依 107 則已選題庫歸納出的「標題結構黃金公式」加權（總和上限 +3.0 分）：
+    1. 具體數字清單／解方公式（+1.5）
+    2. 反常識迷思反轉結構（+1.5）
+    3. 大數據有感背書（+1.0）
+    4. 實證高命中核心來源微加權（+0.6）
+    """
+    bonus = 0.0
+    tags: List[str] = []
+    if not title_zh:
+        return bonus, tags
+
+    # 1. 具體數字清單／解方公式
+    if re.search(
+        r"(?:\d+|[一二三四五六七八九兩])\s*(?:大|個|種|類|招|款|步驟|習慣|地雷|陷阱|警訊|元凶|食物|誘發因子|秘訣)|排行榜|第\s*[1一]\s*名|黃金(?:步速|睡眠|時間)",
+        title_zh,
+    ):
+        bonus += 1.5
+        tags.append("🎯 黃金解方公式")
+
+    # 2. 反常識迷思反轉結構
+    if re.search(
+        r"別只.{1,10}|以為.{1,14}竟|不是.{1,10}(?:而是|！|!)|愈.{1,6}不一定愈|比.{1,10}更有效|網傳.{1,12}(?:誤區|迷思|錯)",
+        title_zh,
+    ):
+        bonus += 1.5
+        tags.append("🎯 迷思反轉")
+
+    # 3. 大數據有感背書
+    if re.search(r"\d+\s*萬人研究|\d+\s*成(?:人|都)|風險降\s*\d+|減半", title_zh):
+        bonus += 1.0
+        tags.append("🎯 大數據有感")
+
+    # 4. 實證高命中核心來源微加權
+    if source_name and any(s in source_name for s in HIGH_HIT_CORE_SOURCES):
+        bonus += 0.6
+
+    return min(3.0, round(bonus, 2)), tags
 
 
 def score_article(
@@ -523,6 +583,14 @@ def score_article(
     if has_real_case_pattern(title_zh):
         total_score += 3.0
         matched_categories.append("真人病例情境")
+
+    # 製作人 6 大選題黃金公式結構加權（上限 +3.0 分）
+    formula_bonus, formula_tags = producer_formula_bonus(title_zh, source_name)
+    if formula_bonus > 0:
+        total_score += formula_bonus
+        for ft in formula_tags:
+            if ft not in matched_categories:
+                matched_categories.append(ft)
 
     # 當令節氣動態加分（標題命中今日台灣節氣如「大雪」，額外 +2.0 分）
     if solar_term and solar_term in title_zh:

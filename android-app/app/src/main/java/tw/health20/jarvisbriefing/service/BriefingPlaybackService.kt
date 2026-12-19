@@ -8,6 +8,8 @@ import android.app.Service
 import android.content.Context
 import android.content.Intent
 import android.content.pm.ServiceInfo
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.media.AudioAttributes
 import android.media.AudioFocusRequest
 import android.media.AudioManager
@@ -17,6 +19,7 @@ import android.os.IBinder
 import android.os.PowerManager
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
+import android.support.v4.media.MediaMetadataCompat
 import android.support.v4.media.session.MediaSessionCompat
 import android.support.v4.media.session.PlaybackStateCompat
 import androidx.core.app.NotificationCompat
@@ -42,6 +45,7 @@ import tw.health20.jarvisbriefing.data.NewsArticle
 import tw.health20.jarvisbriefing.data.PlaybackMode
 import tw.health20.jarvisbriefing.data.PlaybackUiState
 import tw.health20.jarvisbriefing.data.PrefsStore
+import tw.health20.jarvisbriefing.widget.BriefingWidgetUpdater
 import java.io.File
 import java.util.Locale
 
@@ -71,6 +75,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     private var loadJob: Job? = null
     private var preloadedAudioDeferred: Deferred<Pair<File?, Boolean>>? = null
     private var isPlayingIntroMusic = false
+    private var albumArtBitmap: Bitmap? = null
 
     override fun onCreate() {
         super.onCreate()
@@ -78,8 +83,35 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         prefs = PrefsStore(this)
         audioManager = getSystemService(Context.AUDIO_SERVICE) as AudioManager
         createNotificationChannel()
+        albumArtBitmap = runCatching {
+            BitmapFactory.decodeResource(resources, R.drawable.app_logo)
+        }.getOrNull()
 
         mediaSession = MediaSessionCompat(this, "JianRenBriefingSession").apply {
+            setCallback(object : MediaSessionCompat.Callback() {
+                override fun onPlay() {
+                    if (_playbackState.value.isPlaying && _playbackState.value.isPaused) {
+                        togglePauseResume()
+                    } else if (!_playbackState.value.isPlaying) {
+                        startForegroundWithNotification("健人晨報啟動中…", "準備播報中")
+                        playMorningBriefing()
+                    }
+                }
+
+                override fun onPause() {
+                    if (_playbackState.value.isPlaying && !_playbackState.value.isPaused) {
+                        togglePauseResume()
+                    }
+                }
+
+                override fun onStop() {
+                    stopAndExit(runBackup = false)
+                }
+
+                override fun onSkipToNext() {
+                    playNextOrSkipForward()
+                }
+            })
             isActive = true
         }
         tts = TextToSpeech(this, this)
@@ -90,6 +122,15 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
             ACTION_PLAY_MORNING -> {
                 startForegroundWithNotification("健人晨報啟動中…", "準備播放晨報開場音樂")
                 playMorningBriefing()
+            }
+
+            ACTION_TOGGLE_PLAY_STOP -> {
+                if (_playbackState.value.isPlaying) {
+                    stopAndExit(runBackup = false)
+                } else {
+                    startForegroundWithNotification("健人晨報啟動中…", "準備播放晨報開場音樂")
+                    playMorningBriefing()
+                }
             }
 
             ACTION_SPEAK_SINGLE -> {
@@ -176,6 +217,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 statusNote = "🎵 播放晨報開場音樂…"
             )
             updateNotification("健人晨報開場音樂", "晨報開場音樂播放中…")
+            notifyExternalControllers()
         } else {
             isPlayingIntroMusic = false
             startMainBriefingContent()
@@ -267,6 +309,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                     statusNote = note
                 )
                 updateNotification("《健人晨報》播報中", note)
+                notifyExternalControllers()
                 return@launch
             }
 
@@ -386,6 +429,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                     queueTotal = 1
                 )
                 updateNotification("正在朗讀單則新聞", title)
+                notifyExternalControllers()
             }
         }
         if (ttsReady) {
@@ -415,6 +459,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
             queueTotal = total
         )
         updateNotification("系統語音播報中（${ttsIndex + 1}/$total）", text)
+        notifyExternalControllers()
     }
 
     private fun handleTtsUtteranceFinished() {
@@ -437,17 +482,20 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 mp.pause()
                 _playbackState.value = state.copy(isPaused = true, statusNote = "已暫停")
                 updateNotification("《健人晨報》（已暫停）", state.currentTitle)
+                notifyExternalControllers()
             } else {
                 mp.start()
                 val note = if (isPlayingIntroMusic) "🎵 播放晨報開場音樂…" else "繼續播報中"
                 _playbackState.value = state.copy(isPaused = false, statusNote = note)
                 updateNotification("《健人晨報》播報中", state.currentTitle)
+                notifyExternalControllers()
             }
         } else if (state.mode == PlaybackMode.TTS_QUEUE || state.mode == PlaybackMode.TTS_SINGLE) {
             if (!state.isPaused) {
                 tts?.stop()
                 _playbackState.value = state.copy(isPaused = true, statusNote = "語音已暫停")
                 updateNotification("系統語音（已暫停）", state.currentTitle)
+                notifyExternalControllers()
             } else {
                 _playbackState.value = state.copy(isPaused = false)
                 speakCurrentQueueItem()
@@ -527,8 +575,20 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
             mode = PlaybackMode.IDLE,
             statusNote = "播報結束"
         )
+        mediaSession.setPlaybackState(
+            PlaybackStateCompat.Builder()
+                .setState(PlaybackStateCompat.STATE_STOPPED, 0L, 1f)
+                .build()
+        )
+        notifyExternalControllers()
         stopForeground(STOP_FOREGROUND_REMOVE)
         stopSelf()
+    }
+
+    /** 同步更新桌面小工具與下拉控制中心快速設定方塊 */
+    private fun notifyExternalControllers() {
+        runCatching { BriefingWidgetUpdater.updateAllWidgets(applicationContext) }
+        BriefingTileService.requestTileSync(applicationContext)
     }
 
     private fun startForegroundWithNotification(title: String, content: String) {
@@ -549,11 +609,27 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         val isPaused = _playbackState.value.isPaused
         mediaSession.setPlaybackState(
             PlaybackStateCompat.Builder()
+                .setActions(
+                    PlaybackStateCompat.ACTION_PLAY or
+                        PlaybackStateCompat.ACTION_PAUSE or
+                        PlaybackStateCompat.ACTION_PLAY_PAUSE or
+                        PlaybackStateCompat.ACTION_STOP or
+                        PlaybackStateCompat.ACTION_SKIP_TO_NEXT
+                )
                 .setState(
                     if (isPaused) PlaybackStateCompat.STATE_PAUSED else PlaybackStateCompat.STATE_PLAYING,
                     0L,
                     prefs.speechSpeed
                 )
+                .build()
+        )
+        mediaSession.setMetadata(
+            MediaMetadataCompat.Builder()
+                .putString(MediaMetadataCompat.METADATA_KEY_TITLE, title)
+                .putString(MediaMetadataCompat.METADATA_KEY_ARTIST, "健人晨報")
+                .apply {
+                    albumArtBitmap?.let { putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, it) }
+                }
                 .build()
         )
 
@@ -569,19 +645,23 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_briefing_notif)
+            .setLargeIcon(albumArtBitmap)
             .setContentTitle(title)
             .setContentText(content)
             .setContentIntent(openAppIntent)
             .setOngoing(!isPaused)
+            .setPriority(NotificationCompat.PRIORITY_HIGH)
+            .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
             .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+            // 鎖定畫面與緊湊列永遠優先顯示：暫停／繼續、停止、下一則
             .addAction(pauseIcon, pauseOrResumeLabel, serviceActionPendingIntent(ACTION_TOGGLE_PAUSE, 201))
+            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "停止", serviceActionPendingIntent(ACTION_STOP, 204))
             .addAction(android.R.drawable.ic_media_next, "下一則", serviceActionPendingIntent(ACTION_NEXT, 202))
             .addAction(android.R.drawable.ic_lock_idle_alarm, "貪睡10分", serviceActionPendingIntent(ACTION_SNOOZE, 203))
-            .addAction(android.R.drawable.ic_menu_close_clear_cancel, "停止", serviceActionPendingIntent(ACTION_STOP, 204))
             .setStyle(
                 MediaStyle()
                     .setMediaSession(mediaSession.sessionToken)
-                    .setShowActionsInCompactView(0, 1, 3)
+                    .setShowActionsInCompactView(0, 1, 2)
             )
             .build()
     }
@@ -603,9 +683,12 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         val channel = NotificationChannel(
             CHANNEL_ID,
             "健人晨報語音播放",
-            NotificationManager.IMPORTANCE_LOW
+            NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
-            description = "顯示晨報語音播報控制按鈕（暫停、下一則、貪睡、停止）"
+            description = "顯示鎖定畫面與通知欄的晨報播報控制按鈕（暫停、停止、下一則、貪睡）"
+            setSound(null, null)
+            enableVibration(false)
+            lockscreenVisibility = Notification.VISIBILITY_PUBLIC
         }
         nm.createNotificationChannel(channel)
     }
@@ -625,6 +708,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
 
     companion object {
         const val ACTION_PLAY_MORNING = "tw.health20.jarvisbriefing.PLAY_MORNING"
+        const val ACTION_TOGGLE_PLAY_STOP = "tw.health20.jarvisbriefing.TOGGLE_PLAY_STOP"
         const val ACTION_SPEAK_SINGLE = "tw.health20.jarvisbriefing.SPEAK_SINGLE"
         const val ACTION_TOGGLE_PAUSE = "tw.health20.jarvisbriefing.TOGGLE_PAUSE"
         const val ACTION_NEXT = "tw.health20.jarvisbriefing.NEXT"
@@ -634,7 +718,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         const val EXTRA_TITLE = "extra_title"
         const val EXTRA_SUMMARY = "extra_summary"
 
-        private const val CHANNEL_ID = "jarvis_briefing_channel"
+        private const val CHANNEL_ID = "jarvis_briefing_media_v2"
         private const val NOTIF_ID = 7015
 
         private val _playbackState = MutableStateFlow(PlaybackUiState())

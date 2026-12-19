@@ -1,20 +1,15 @@
 # ==============================================================================
 # 健人晨報 — 新聞來源設定檔 (sources.yml)
 # ==============================================================================
-# 【如何自己修改來源？】
-# 1. 暫時不想抓某個來源：把它的 enabled: true 改成 enabled: false 即可。
-# 2. 欄位說明：
-#    - name: 顯示給您看的來源名稱
-#    - url: RSS 或 JSON 訂閱網址
-#    - lang: zh（繁體）、zh-CN（簡體自動轉繁體）、en（英文翻譯＋中英並陳）、ja（日文翻譯＋日漢並陳）
-#    - type: rss（預設）或 sohu_json
-#    - require_health_filter: true（娛樂版專用，只保留含健康／疾病／養生關鍵字的新聞）
-#    - max_items: 單一來源最多保留幾則（避免單一來源洗版並加速處理）
-#    - max_age_hours: 保留過去幾小時內的新聞（預設 24；食藥署紅綠燈／國際期刊可設 168 小時＝7 天）
+# 【精簡紀錄（2026-12-19）】
+# 依據 107 則已選題庫與 2,257 則歷史抓取紀錄，已將 35 個來源精簡為 23 個高命中／必備食安來源：
+# - 停用 3 個低命中大陸來源（健康報・健康中國、丁香醫生／騰訊醫典組、中國健康焦點）
+# - 停用 9 個零命中／拖慢翻譯來源（ETtoday 星光雲、疾管署、中央社、明報健康網、5 本純學術英文期刊）
+# 欲重新啟用任一停用來源，將檔案最下方註解區移回 sources: 即可。
 # ==============================================================================
 
 sources:
-  # === 一、台灣健康、官方與消費紅綠燈（12 個）===
+  # === 一、台灣健康、官方與消費紅綠燈（10 個）===
   - name: TVBS 健康2.0
     url: https://news.google.com/rss/search?q=site:health.tvbs.com.tw+when:2d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant
     lang: zh
@@ -52,13 +47,6 @@ sources:
     max_items: 30
     enabled: true
 
-  - name: 中央社生活健康
-    url: https://feeds.feedburner.com/rsscna/lifehealth
-    lang: zh
-    type: rss
-    max_items: 20
-    enabled: true
-
   - name: 衛福部焦點新聞
     url: https://www.mohw.gov.tw/rss-16-1.html
     lang: zh
@@ -89,13 +77,6 @@ sources:
     max_age_hours: 168
     enabled: true
 
-  - name: 疾管署新聞稿
-    url: https://www.cdc.gov.tw/RSS/RssXml/Hh094B49-DRwe2RR4eFfrQ?type=1
-    lang: zh
-    type: rss
-    max_items: 15
-    enabled: true
-
   - name: 台灣健康焦點
     url: https://news.google.com/rss/headlines/section/topic/HEALTH?hl=zh-TW&gl=TW&ceid=TW:zh-Hant
     lang: zh
@@ -119,21 +100,13 @@ sources:
     max_age_hours: 48
     enabled: true
 
-  # === 三、影劇娛樂版名人健康／養生精選（3 個，自動過濾純緋聞八卦）===
+  # === 三、影劇娛樂版名人健康／養生精選（2 個，自動過濾純緋聞八卦）===
   - name: 影劇名人健康養生
     url: https://news.google.com/rss/search?q=(%E8%97%9D%E4%BA%BA+OR+%E5%A5%B3%E6%98%9F+OR+%E7%94%B7%E6%98%9F+OR+%E6%AD%8C%E6%89%8B+OR+%E4%B8%BB%E6%8C%81%E4%BA%BA+OR+%E5%90%8D%E5%98%B4)+(%E7%BD%B9%E7%99%8C+OR+%E4%BD%8F%E9%99%A2+OR+%E7%97%85%E9%80%9D+OR+%E7%8C%9D%E9%80%9D+OR+%E6%89%8B%E8%A1%93+OR+%E9%A4%8A%E7%94%9F+OR+%E6%9A%B4%E7%98%A6+OR+%E6%8A%97%E7%99%8C+OR+%E4%B8%AD%E9%A2%A8+OR+%E5%87%8D%E9%BD%A1+OR+%E7%BD%95%E7%97%85)+when:2d&hl=zh-TW&gl=TW&ceid=TW:zh-Hant
     lang: zh
     type: rss
     require_health_filter: true
     max_items: 20
-    enabled: true
-
-  - name: ETtoday 星光雲（健康精選）
-    url: https://feeds.feedburner.com/ettoday/star
-    lang: zh
-    type: rss
-    require_health_filter: true
-    max_items: 25
     enabled: true
 
   - name: Yahoo 奇摩娛樂（健康精選）
@@ -144,20 +117,12 @@ sources:
     max_items: 25
     enabled: true
 
-  # === 四、香港健康新聞（3 個）===
+  # === 四、香港健康新聞（2 個）===
   - name: 香港01 健康
     url: https://news.google.com/rss/search?q=site:hk01.com+(%E5%81%A5%E5%BA%B7+OR+%E9%86%AB%E7%94%9F+OR+%E9%A4%8A%E7%94%9F+OR+%E7%99%8C%E7%97%87+OR+%E9%A3%B2%E9%A3%9F)+when:2d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant
     lang: zh
     type: rss
     max_items: 15
-    enabled: true
-
-  - name: 明報健康網
-    url: https://news.google.com/rss/search?q=site:health.mingpao.com+when:7d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant
-    lang: zh
-    type: rss
-    max_items: 10
-    max_age_hours: 72
     enabled: true
 
   - name: 香港 TOPick・星島健康
@@ -167,27 +132,12 @@ sources:
     max_items: 15
     enabled: true
 
-  # === 五、中國大陸健康來源（6 個，自動離線簡轉繁）===
+  # === 五、中國大陸高命中健康來源（3 個，自動離線簡轉繁）===
   - name: 搜狐健康
     url: https://v2.sohu.com/public-api/feed?scene=CATEGORY&sceneId=24&page=1&size=20
     lang: zh-CN
     type: sohu_json
     max_items: 20
-    enabled: true
-
-  - name: 中國健康焦點
-    url: https://news.google.com/rss/headlines/section/topic/HEALTH?hl=zh-CN&gl=CN&ceid=CN:zh-Hans
-    lang: zh-CN
-    type: rss
-    max_items: 20
-    enabled: true
-
-  - name: 健康報・健康中國
-    url: https://news.google.com/rss/search?q=(%E5%81%A5%E5%BA%B7%E6%8A%A5+OR+%E5%81%A5%E5%BA%B7%E4%B8%AD%E5%9B%BD+OR+site:nhc.gov.cn)+(%E5%85%BB%E7%94%9F+OR+%E9%A5%AE%E9%A3%9F+OR+%E5%8C%BB%E7%94%9F+OR+%E7%96%BE%E7%97%85+OR+%E9%98%B2%E7%99%8C+OR+%E8%8A%82%E6%B0%94+OR+%E5%81%A5%E5%BA%B7)+when:3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans
-    lang: zh-CN
-    type: rss
-    max_items: 15
-    max_age_hours: 48
     enabled: true
 
   - name: 生命時報・健康時報
@@ -196,14 +146,6 @@ sources:
     type: rss
     max_items: 15
     max_age_hours: 48
-    enabled: true
-
-  - name: 丁香醫生・騰訊醫典・百度健康・家庭醫生
-    url: https://news.google.com/rss/search?q=(%E4%B8%81%E9%A6%99%E5%8C%BB%E7%94%9F+OR+%E8%85%BE%E8%AE%AF%E5%8C%BB%E5%85%B8+OR+%E7%99%BE%E5%BA%A6%E5%81%A5%E5%BA%B7%E5%8C%BB%E5%85%B8+OR+%E7%99%BE%E5%BA%A6%E5%81%A5%E5%BA%B7+OR+%E4%B8%AD%E5%9B%BD%E5%AE%B6%E5%BA%AD%E5%8C%BB%E7%94%9F)+(%E5%81%A5%E5%BA%B7+OR+%E5%85%BB%E7%94%9F+OR+%E5%8C%BB%E7%94%9F+OR+%E7%96%BE%E7%97%85+OR+%E7%99%8C%E7%97%87+OR+%E9%A5%AE%E9%A3%9F+OR+%E7%9D%A1%E7%9C%A0)+when:7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans
-    lang: zh-CN
-    type: rss
-    max_items: 12
-    max_age_hours: 72
     enabled: true
 
   - name: 澎湃健康醫療
@@ -229,7 +171,7 @@ sources:
     max_age_hours: 48
     enabled: true
 
-  # === 七、國際醫學新知與權威期刊（7 個，自動英翻繁中＋中英並陳）===
+  # === 七、國際大眾科普醫學新知（2 個，自動英翻繁中＋中英並陳）===
   - name: ScienceDaily Health
     url: https://www.sciencedaily.com/rss/top/health.xml
     lang: en
@@ -244,52 +186,108 @@ sources:
     max_items: 12
     enabled: true
 
-  - name: NEJM 新英格蘭醫學期刊
-    url: https://www.nejm.org/action/showFeed?jc=nejm&type=etoc&feed=rss
-    lang: en
-    type: rss
-    max_items: 8
-    max_age_hours: 168
-    enabled: true
-
-  - name: The Lancet 刺胳針期刊
-    url: https://www.thelancet.com/rssfeed/lancet_current.xml
-    lang: en
-    type: rss
-    max_items: 8
-    max_age_hours: 168
-    enabled: true
-
-  - name: JAMA 美國醫學會期刊
-    url: https://jamanetwork.com/rss/site_3/67.xml
-    lang: en
-    type: rss
-    max_items: 8
-    max_age_hours: 168
-    enabled: true
-
-  - name: Nature Medicine 期刊
-    url: https://www.nature.com/nm.rss
-    lang: en
-    type: rss
-    max_items: 8
-    max_age_hours: 168
-    enabled: true
-
-  - name: BMJ 英國醫學期刊
-    url: https://news.google.com/rss/search?q=site:bmj.com+when:7d&hl=en-US&gl=US&ceid=US:en
-    lang: en
-    type: rss
-    max_items: 6
-    max_age_hours: 168
-    enabled: true
-
 # ==============================================================================
-# 【備用來源】（想開啟時，把前面的「# 」刪掉即可）
+# 【已精簡停用來源（12 個，欲恢復請移除前方的「# 」並移回 sources:）】
 # ==============================================================================
+# --- 大陸低命中／官方政策來源（3 個）---
+#  - name: 健康報・健康中國            # 歷史 95 則 / 已選 0 則（多為官方體制政策文）
+#    url: https://news.google.com/rss/search?q=(%E5%81%A5%E5%BA%B7%E6%8A%A5+OR+%E5%81%A5%E5%BA%B7%E4%B8%AD%E5%9B%BD+OR+site:nhc.gov.cn)+(%E5%85%BB%E7%94%9F+OR+%E9%A5%AE%E9%A3%9F+OR+%E5%8C%BB%E7%94%9F+OR+%E7%96%BE%E7%97%85+OR+%E9%98%B2%E7%99%8C+OR+%E8%8A%82%E6%B0%94+OR+%E5%81%A5%E5%BA%B7)+when:3d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans
+#    lang: zh-CN
+#    type: rss
+#    max_items: 15
+#    max_age_hours: 48
+#    enabled: false
+#
+#  - name: 丁香醫生・騰訊醫典・百度健康・家庭醫生  # 歷史 17 則 / 今日 1 則 / 已選 0 則
+#    url: https://news.google.com/rss/search?q=(%E4%B8%81%E9%A6%99%E5%8C%BB%E7%94%9F+OR+%E8%85%BE%E8%AE%AF%E5%8C%BB%E5%85%B8+OR+%E7%99%BE%E5%BA%A6%E5%81%A5%E5%BA%B7%E5%8C%BB%E5%85%B8+OR+%E7%99%BE%E5%BA%A6%E5%81%A5%E5%BA%B7+OR+%E4%B8%AD%E5%9B%BD%E5%AE%B6%E5%BA%AD%E5%8C%BB%E7%94%9F)+(%E5%81%A5%E5%BA%B7+OR+%E5%85%BB%E7%94%9F+OR+%E5%8C%BB%E7%94%9F+OR+%E7%96%BE%E7%97%85+OR+%E7%99%8C%E7%97%87+OR+%E9%A5%AE%E9%A3%9F+OR+%E7%9D%A1%E7%9C%A0)+when:7d&hl=zh-CN&gl=CN&ceid=CN:zh-Hans
+#    lang: zh-CN
+#    type: rss
+#    max_items: 12
+#    max_age_hours: 72
+#    enabled: false
+#
+#  - name: 中國健康焦點                # 歷史 138 則 / 已選僅 1 則（雜訊高且與搜狐／澎湃重疊）
+#    url: https://news.google.com/rss/headlines/section/topic/HEALTH?hl=zh-CN&gl=CN&ceid=CN:zh-Hans
+#    lang: zh-CN
+#    type: rss
+#    max_items: 20
+#    enabled: false
+#
+# --- 零命中／冷門／高耗時翻譯來源（9 個）---
+#  - name: ETtoday 星光雲（健康精選）    # 歷史 0 則 / 已選 0 則
+#    url: https://feeds.feedburner.com/ettoday/star
+#    lang: zh
+#    type: rss
+#    require_health_filter: true
+#    max_items: 25
+#    enabled: false
+#
+#  - name: 疾管署新聞稿                  # 歷史 0 則 / 已選 0 則
+#    url: https://www.cdc.gov.tw/RSS/RssXml/Hh094B49-DRwe2RR4eFfrQ?type=1
+#    lang: zh
+#    type: rss
+#    max_items: 15
+#    enabled: false
+#
+#  - name: 中央社生活健康                # 歷史 124 則 / 已選 0 則（多為一般生活交通消息）
+#    url: https://feeds.feedburner.com/rsscna/lifehealth
+#    lang: zh
+#    type: rss
+#    max_items: 20
+#    enabled: false
+#
+#  - name: 明報健康網                    # 歷史 14 則 / 已選 0 則（保留香港01＋TOPick）
+#    url: https://news.google.com/rss/search?q=site:health.mingpao.com+when:7d&hl=zh-HK&gl=HK&ceid=HK:zh-Hant
+#    lang: zh
+#    type: rss
+#    max_items: 10
+#    max_age_hours: 72
+#    enabled: false
+#
+#  - name: NEJM 新英格蘭醫學期刊         # 歷史 55 則 / 已選 0 則（純英文期刊耗費翻譯額度）
+#    url: https://www.nejm.org/action/showFeed?jc=nejm&type=etoc&feed=rss
+#    lang: en
+#    type: rss
+#    max_items: 8
+#    max_age_hours: 168
+#    enabled: false
+#
+#  - name: The Lancet 刺胳針期刊         # 歷史 61 則 / 已選 0 則
+#    url: https://www.thelancet.com/rssfeed/lancet_current.xml
+#    lang: en
+#    type: rss
+#    max_items: 8
+#    max_age_hours: 168
+#    enabled: false
+#
+#  - name: JAMA 美國醫學會期刊           # 歷史 56 則 / 已選 0 則
+#    url: https://jamanetwork.com/rss/site_3/67.xml
+#    lang: en
+#    type: rss
+#    max_items: 8
+#    max_age_hours: 168
+#    enabled: false
+#
+#  - name: Nature Medicine 期刊          # 歷史 63 則 / 已選 0 則
+#    url: https://www.nature.com/nm.rss
+#    lang: en
+#    type: rss
+#    max_items: 8
+#    max_age_hours: 168
+#    enabled: false
+#
+#  - name: BMJ 英國醫學期刊              # 歷史 37 則 / 已選 0 則
+#    url: https://news.google.com/rss/search?q=site:bmj.com+when:7d&hl=en-US&gl=US&ceid=US:en
+#    lang: en
+#    type: rss
+#    max_items: 6
+#    max_age_hours: 168
+#    enabled: false
+#
+# --- 備用來源 ---
 #  - name: BBC Health
 #    url: https://feeds.bbci.co.uk/news/health/rss.xml
 #    lang: en
 #    type: rss
 #    max_items: 15
-#    enabled: true
+#    enabled: false

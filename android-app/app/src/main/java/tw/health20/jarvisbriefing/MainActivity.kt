@@ -6,13 +6,21 @@ import android.net.Uri
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.Newspaper
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
@@ -23,10 +31,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import kotlinx.coroutines.launch
@@ -44,6 +57,9 @@ import tw.health20.jarvisbriefing.ui.SettingsScreen
 import tw.health20.jarvisbriefing.ui.TodayScreen
 import tw.health20.jarvisbriefing.ui.components.Bottom3DNavBar
 import tw.health20.jarvisbriefing.ui.components.BottomNavTabSpec
+import tw.health20.jarvisbriefing.ui.components.Button3DVariant
+import tw.health20.jarvisbriefing.ui.components.Elevated3DCard
+import tw.health20.jarvisbriefing.ui.components.Gradient3DButton
 import tw.health20.jarvisbriefing.ui.theme.AppThemeMode
 import tw.health20.jarvisbriefing.ui.theme.JarvisBriefingTheme
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
@@ -211,22 +227,84 @@ private fun BriefingAppRoot(
     Scaffold(
         containerColor = palette.bg,
         bottomBar = {
-            // 底部等寬、大字、大圖示的實體立體主功能表
-            Bottom3DNavBar(
-                items = listOf(
-                    BottomNavTabSpec("今日晨報", Icons.Filled.Newspaper),
-                    BottomNavTabSpec("我的題庫", Icons.Filled.Bookmark),
-                    BottomNavTabSpec("設定", Icons.Filled.Settings)
-                ),
-                selectedIndex = currentTab,
-                onSelect = { index ->
-                    if (index == 1) {
-                        historyDates = repository.listHistoryDates()
-                        syncTopicsWithCloud()
+            Column(modifier = Modifier.fillMaxWidth()) {
+                // 播報中跨所有分頁常駐懸浮迷你控制列：滑到頁面最底也能一鍵暫停或停止
+                if (playbackState.isPlaying) {
+                    Elevated3DCard(
+                        borderColor = palette.primary.copy(alpha = 0.78f),
+                        borderWidth = 1.5.dp,
+                        cornerRadius = 15.dp,
+                        elevation = 8.dp,
+                        gradientColors = listOf(palette.primaryDim, palette.card),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 10.dp, vertical = 6.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        ) {
+                            Text(
+                                text = playbackState.statusNote.ifBlank { "健人晨報播報中" },
+                                color = palette.text,
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.Bold,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                            Gradient3DButton(
+                                onClick = { sendPlaybackAction(BriefingPlaybackService.ACTION_TOGGLE_PAUSE) },
+                                variant = Button3DVariant.PRIMARY,
+                                cornerRadius = 11.dp,
+                                minHeight = 40.dp,
+                                depth = 3.dp,
+                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                            ) {
+                                Text(
+                                    text = if (playbackState.isPaused) "▶ 繼續" else "⏸ 暫停",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                            Spacer(Modifier.width(2.dp))
+                            Gradient3DButton(
+                                onClick = { sendPlaybackAction(BriefingPlaybackService.ACTION_STOP) },
+                                variant = Button3DVariant.DANGER,
+                                cornerRadius = 11.dp,
+                                minHeight = 40.dp,
+                                depth = 3.dp,
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
+                            ) {
+                                Text(
+                                    text = "⏹ 停止",
+                                    fontSize = 14.sp,
+                                    fontWeight = FontWeight.ExtraBold
+                                )
+                            }
+                        }
                     }
-                    currentTab = index
                 }
-            )
+                // 底部等寬、大字、大圖示的實體立體主功能表
+                Bottom3DNavBar(
+                    items = listOf(
+                        BottomNavTabSpec("今日晨報", Icons.Filled.Newspaper),
+                        BottomNavTabSpec("我的題庫", Icons.Filled.Bookmark),
+                        BottomNavTabSpec("設定", Icons.Filled.Settings)
+                    ),
+                    selectedIndex = currentTab,
+                    onSelect = { index ->
+                        if (index == 1) {
+                            historyDates = repository.listHistoryDates()
+                            syncTopicsWithCloud()
+                        }
+                        currentTab = index
+                    }
+                )
+            }
         }
     ) { innerPadding ->
         Box(modifier = Modifier.padding(innerPadding)) {
