@@ -13,11 +13,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
 
 /**
- * 四種護眼介面配色模式（高對比立體化色票）：
+ * 六種高對比立體護眼／風格介面配色模式：
  * - DARK：深色模式
- * - LIGHT：白天明亮
  * - WARM_PAPER：暖紙護眼風（燕麥羊皮紙）
  * - SOFT_SAGE：靜謐鼠尾草綠（莫蘭迪霧綠）
+ * - ESPORTS_TECH：電競科技（深黑＋霓虹藍＋賽博黃／霓虹紅）
+ * - ROYAL_PURPLE_GOLD：高雅紫金（皇室深紫＋香檳金）
+ * - RED_BLACK_PRO：紅黑專業（專業正紅＋沉穩石墨灰黑）
  */
 enum class AppThemeMode(
     val key: String,
@@ -26,9 +28,11 @@ enum class AppThemeMode(
     val previewColorHex: Long
 ) {
     DARK("dark", "🌙 深色模式", "🌙 深色", 0xFF22D3EE),
-    LIGHT("light", "☀️ 白天明亮", "☀️ 明亮", 0xFF0369A1),
     WARM_PAPER("warm_paper", "📜 暖紙護眼風", "📜 暖紙", 0xFFB8583B),
-    SOFT_SAGE("soft_sage", "🌿 鼠尾草綠", "🌿 霧綠", 0xFF386B49);
+    SOFT_SAGE("soft_sage", "🌿 鼠尾草綠", "🌿 霧綠", 0xFF386B49),
+    ESPORTS_TECH("esports_tech", "⚡ 電競科技", "⚡ 電競", 0xFF0096FF),
+    ROYAL_PURPLE_GOLD("royal_purple_gold", "👑 高雅紫金", "👑 紫金", 0xFFD4AF37),
+    RED_BLACK_PRO("red_black_pro", "🔴 紅黑專業", "🔴 紅黑", 0xFFB71C1C);
 
     fun next(): AppThemeMode {
         val all = entries
@@ -36,8 +40,11 @@ enum class AppThemeMode(
     }
 
     companion object {
-        fun fromKey(key: String?): AppThemeMode =
-            entries.firstOrNull { it.key == key } ?: DARK
+        fun fromKey(key: String?): AppThemeMode {
+            // 舊版已移除「白天明亮」，自動平滑切換為「暖紙護眼風」
+            if (key == "light") return WARM_PAPER
+            return entries.firstOrNull { it.key == key } ?: DARK
+        }
     }
 }
 
@@ -122,43 +129,124 @@ val DarkPalette = AppPalette(
     red = Color(0xFFF87171)
 )
 
-val LightPalette = AppPalette(
+// C. 電競科技（深黑主底 #0B0E14/#141923 ＋ 電競霓虹藍 #0096FF/#0E2C47 ＋ 賽博黃 #FFD600 ＋ 霓虹紅 #FF2E54）
+val EsportsTechPalette = AppPalette(
+    isLight = false,
+    bg = Color(0xFF0B0E14),
+    card = Color(0xFF141923),
+    cardGradientEnd = Color(0xFF0E2036),
+    cardSaved = Color(0xFF0E2C47),
+    cardSavedGradientEnd = Color(0xFF0A1D33),
+    surfaceSoft = Color(0xFF0E2C47),
+    border = Color(0xFF0E5CA8),
+    borderHighlight = Color(0xFFFFD600),
+    borderSaved = Color(0xFFFFD600),
+    shadowColor = Color(0xFF000000),
+    primary = Color(0xFF0096FF),
+    primaryGradientStart = Color(0xFF00B4FF),
+    primaryGradientEnd = Color(0xFF0066CC),
+    primaryEdge = Color(0xFF003D80),
+    primaryDim = Color(0xFF0E2C47),
+    onPrimary = Color(0xFFFFFFFF),
+    secondaryBtnStart = Color(0xFF163554),
+    secondaryBtnEnd = Color(0xFF0E2238),
+    secondaryBtnEdge = Color(0xFF07111F),
+    greenButtonStart = Color(0xFF00C853),
+    greenButtonEnd = Color(0xFF008E3A),
+    greenButtonEdge = Color(0xFF005522),
+    dangerBtnStart = Color(0xFFFF2E54),
+    dangerBtnEnd = Color(0xFFC81438),
+    dangerBtnEdge = Color(0xFF7D0A22),
+    navBarBg = Color(0xFF0B0E14),
+    navBarTopBorder = Color(0xFFFFD600),
+    text = Color(0xFFF8FAFC),
+    textMuted = Color(0xFFC7D7EE),
+    enSubtitle = Color(0xFF5CE1FF),
+    amber = Color(0xFFFFD600),
+    green = Color(0xFF00E676),
+    greenButtonBg = Color(0xFF00A844),
+    orange = Color(0xFFFFD600),
+    red = Color(0xFFFF2E54)
+)
+
+// D. 高雅紫金（皇室深紫 #4B1D77 ＋ 奢華香檳金 #D4AF37 / #FBE7A6）
+val RoyalPurpleGoldPalette = AppPalette(
+    isLight = false,
+    bg = Color(0xFF1A0B2E),
+    card = Color(0xFF3A1660),
+    cardGradientEnd = Color(0xFF280E45),
+    cardSaved = Color(0xFF4B1D77),
+    cardSavedGradientEnd = Color(0xFF331254),
+    surfaceSoft = Color(0xFF4B1D77),
+    border = Color(0xFFD4AF37),
+    borderHighlight = Color(0xFFFBE7A6),
+    borderSaved = Color(0xFFFBE7A6),
+    shadowColor = Color(0xFF0D041A),
+    primary = Color(0xFFFBE7A6),
+    primaryGradientStart = Color(0xFFFBE7A6),
+    primaryGradientEnd = Color(0xFFD4AF37),
+    primaryEdge = Color(0xFF8F6F16),
+    primaryDim = Color(0xFF4B1D77),
+    onPrimary = Color(0xFF230A3D),
+    secondaryBtnStart = Color(0xFF59258C),
+    secondaryBtnEnd = Color(0xFF3B1561),
+    secondaryBtnEdge = Color(0xFF200938),
+    greenButtonStart = Color(0xFF2E8B57),
+    greenButtonEnd = Color(0xFF1D623C),
+    greenButtonEdge = Color(0xFF103B23),
+    dangerBtnStart = Color(0xFFD63858),
+    dangerBtnEnd = Color(0xFF9C1D38),
+    dangerBtnEdge = Color(0xFF630E20),
+    navBarBg = Color(0xFF1F0C36),
+    navBarTopBorder = Color(0xFFD4AF37),
+    text = Color(0xFFFFFBF0),
+    textMuted = Color(0xFFE2D4F0),
+    enSubtitle = Color(0xFFFBE7A6),
+    amber = Color(0xFFFBE7A6),
+    green = Color(0xFF6EE7B7),
+    greenButtonBg = Color(0xFF26784B),
+    orange = Color(0xFFF5C563),
+    red = Color(0xFFFF7A90)
+)
+
+// E. 紅黑專業（專業正紅 #B71C1C ＋ 沉穩石墨灰黑 #454C59 / #F1F3F6）
+val RedBlackProPalette = AppPalette(
     isLight = true,
-    bg = Color(0xFFE6EDF5),
+    bg = Color(0xFFE5E9EF),
     card = Color(0xFFFFFFFF),
-    cardGradientEnd = Color(0xFFF5F8FC),
-    cardSaved = Color(0xFFF0FDF4),
-    cardSavedGradientEnd = Color(0xFFDCFCE7),
-    surfaceSoft = Color(0xFFEEF4FA),
-    border = Color(0xFFB8C7D9),
+    cardGradientEnd = Color(0xFFF1F3F6),
+    cardSaved = Color(0xFFFFF5F5),
+    cardSavedGradientEnd = Color(0xFFFCE8E8),
+    surfaceSoft = Color(0xFFF1F3F6),
+    border = Color(0xFFC2C8D2),
     borderHighlight = Color(0xFFFFFFFF),
-    borderSaved = Color(0xFF15803D),
-    shadowColor = Color(0xFF1E3A5F),
-    primary = Color(0xFF0369A1),
-    primaryGradientStart = Color(0xFF0EA5E9),
-    primaryGradientEnd = Color(0xFF0369A1),
-    primaryEdge = Color(0xFF07466B),
-    primaryDim = Color(0xFFD6EEFC),
+    borderSaved = Color(0xFFB71C1C),
+    shadowColor = Color(0xFF242933),
+    primary = Color(0xFFB71C1C),
+    primaryGradientStart = Color(0xFFD32F2F),
+    primaryGradientEnd = Color(0xFFB71C1C),
+    primaryEdge = Color(0xFF7F0F0F),
+    primaryDim = Color(0xFFFDE8E8),
     onPrimary = Color(0xFFFFFFFF),
     secondaryBtnStart = Color(0xFFFFFFFF),
-    secondaryBtnEnd = Color(0xFFE3EDF7),
-    secondaryBtnEdge = Color(0xFFACC0D6),
-    greenButtonStart = Color(0xFF22C55E),
-    greenButtonEnd = Color(0xFF15803D),
-    greenButtonEdge = Color(0xFF0F5C2B),
-    dangerBtnStart = Color(0xFFEF4444),
-    dangerBtnEnd = Color(0xFFB91C1C),
-    dangerBtnEdge = Color(0xFF7F1D1D),
-    navBarBg = Color(0xFFF1F5FA),
-    navBarTopBorder = Color(0xFFB8C7D9),
-    text = Color(0xFF0B1324),
-    textMuted = Color(0xFF334155),
-    enSubtitle = Color(0xFF1D4ED8),
+    secondaryBtnEnd = Color(0xFFE6EAF0),
+    secondaryBtnEdge = Color(0xFF454C59),
+    greenButtonStart = Color(0xFF2E7D32),
+    greenButtonEnd = Color(0xFF1B5E20),
+    greenButtonEdge = Color(0xFF0E3812),
+    dangerBtnStart = Color(0xFFD32F2F),
+    dangerBtnEnd = Color(0xFF9A1515),
+    dangerBtnEdge = Color(0xFF630A0A),
+    navBarBg = Color(0xFFF1F3F6),
+    navBarTopBorder = Color(0xFF454C59),
+    text = Color(0xFF1C2026),
+    textMuted = Color(0xFF454C59),
+    enSubtitle = Color(0xFF454C59),
     amber = Color(0xFFB45309),
-    green = Color(0xFF15803D),
-    greenButtonBg = Color(0xFF15803D),
-    orange = Color(0xFFC2410C),
-    red = Color(0xFFB91C1C)
+    green = Color(0xFF1B5E20),
+    greenButtonBg = Color(0xFF2E7D32),
+    orange = Color(0xFFC62828),
+    red = Color(0xFFB71C1C)
 )
 
 // A. 暖紙護眼風（Warm Paper / 燕麥羊皮紙）
@@ -258,19 +346,49 @@ private val DarkColorScheme = darkColorScheme(
     error = DarkPalette.red
 )
 
-private val LightColorScheme = lightColorScheme(
-    primary = LightPalette.primary,
-    onPrimary = LightPalette.onPrimary,
-    secondary = Color(0xFF0EA5E9),
-    onSecondary = LightPalette.onPrimary,
-    background = LightPalette.bg,
-    onBackground = LightPalette.text,
-    surface = LightPalette.card,
-    onSurface = LightPalette.text,
-    surfaceVariant = LightPalette.surfaceSoft,
-    onSurfaceVariant = LightPalette.textMuted,
-    outline = LightPalette.border,
-    error = LightPalette.red
+private val EsportsTechColorScheme = darkColorScheme(
+    primary = EsportsTechPalette.primary,
+    onPrimary = EsportsTechPalette.onPrimary,
+    secondary = EsportsTechPalette.amber,
+    onSecondary = Color(0xFF0B0E14),
+    background = EsportsTechPalette.bg,
+    onBackground = EsportsTechPalette.text,
+    surface = EsportsTechPalette.card,
+    onSurface = EsportsTechPalette.text,
+    surfaceVariant = EsportsTechPalette.surfaceSoft,
+    onSurfaceVariant = EsportsTechPalette.textMuted,
+    outline = EsportsTechPalette.border,
+    error = EsportsTechPalette.red
+)
+
+private val RoyalPurpleGoldColorScheme = darkColorScheme(
+    primary = RoyalPurpleGoldPalette.primary,
+    onPrimary = RoyalPurpleGoldPalette.onPrimary,
+    secondary = Color(0xFFD4AF37),
+    onSecondary = RoyalPurpleGoldPalette.onPrimary,
+    background = RoyalPurpleGoldPalette.bg,
+    onBackground = RoyalPurpleGoldPalette.text,
+    surface = RoyalPurpleGoldPalette.card,
+    onSurface = RoyalPurpleGoldPalette.text,
+    surfaceVariant = RoyalPurpleGoldPalette.surfaceSoft,
+    onSurfaceVariant = RoyalPurpleGoldPalette.textMuted,
+    outline = RoyalPurpleGoldPalette.border,
+    error = RoyalPurpleGoldPalette.red
+)
+
+private val RedBlackProColorScheme = lightColorScheme(
+    primary = RedBlackProPalette.primary,
+    onPrimary = RedBlackProPalette.onPrimary,
+    secondary = Color(0xFF454C59),
+    onSecondary = Color.White,
+    background = RedBlackProPalette.bg,
+    onBackground = RedBlackProPalette.text,
+    surface = RedBlackProPalette.card,
+    onSurface = RedBlackProPalette.text,
+    surfaceVariant = RedBlackProPalette.surfaceSoft,
+    onSurfaceVariant = RedBlackProPalette.textMuted,
+    outline = RedBlackProPalette.border,
+    error = RedBlackProPalette.red
 )
 
 private val WarmPaperColorScheme = lightColorScheme(
@@ -310,15 +428,19 @@ fun JarvisBriefingTheme(
 ) {
     val palette = when (themeMode) {
         AppThemeMode.DARK -> DarkPalette
-        AppThemeMode.LIGHT -> LightPalette
         AppThemeMode.WARM_PAPER -> WarmPaperPalette
         AppThemeMode.SOFT_SAGE -> SoftSagePalette
+        AppThemeMode.ESPORTS_TECH -> EsportsTechPalette
+        AppThemeMode.ROYAL_PURPLE_GOLD -> RoyalPurpleGoldPalette
+        AppThemeMode.RED_BLACK_PRO -> RedBlackProPalette
     }
     val colorScheme = when (themeMode) {
         AppThemeMode.DARK -> DarkColorScheme
-        AppThemeMode.LIGHT -> LightColorScheme
         AppThemeMode.WARM_PAPER -> WarmPaperColorScheme
         AppThemeMode.SOFT_SAGE -> SoftSageColorScheme
+        AppThemeMode.ESPORTS_TECH -> EsportsTechColorScheme
+        AppThemeMode.ROYAL_PURPLE_GOLD -> RoyalPurpleGoldColorScheme
+        AppThemeMode.RED_BLACK_PRO -> RedBlackProColorScheme
     }
 
     val typography = Typography(

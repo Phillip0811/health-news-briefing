@@ -405,7 +405,7 @@ fun Bottom3DNavBar(
                                         .width(28.dp)
                                         .height(3.5.dp)
                                         .clip(RoundedCornerShape(2.dp))
-                                        .background(Color.White.copy(alpha = 0.92f))
+                                        .background(fgColor.copy(alpha = 0.90f))
                                 )
                                 Spacer(Modifier.height(3.dp))
                             }

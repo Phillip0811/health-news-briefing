@@ -59,7 +59,7 @@ import kotlin.math.roundToInt
  * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
  * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
- * - 底部「關於健人晨報」版本說明（v1.0.11）與版權宣告
+ * - 底部「關於健人晨報」版本說明（v1.0.12）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -137,21 +137,22 @@ fun SettingsScreen(
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "介面配色模式（對眼睛友善）",
+                    text = "介面配色模式（6 種高質感風格）",
                     color = palette.text,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.height(4.dp))
                 Text(
-                    text = "除深色與明亮外，新增「暖紙護眼」與「鼠尾草綠」減藍光配色",
+                    text = "提供深色、暖紙護眼、鼠尾草綠、電競科技、高雅紫金與紅黑專業配色",
                     color = palette.textMuted,
                     fontSize = 14.sp
                 )
                 Spacer(Modifier.height(10.dp))
                 val themeRows = listOf(
-                    listOf(AppThemeMode.DARK, AppThemeMode.LIGHT),
-                    listOf(AppThemeMode.WARM_PAPER, AppThemeMode.SOFT_SAGE)
+                    listOf(AppThemeMode.DARK, AppThemeMode.WARM_PAPER),
+                    listOf(AppThemeMode.SOFT_SAGE, AppThemeMode.ESPORTS_TECH),
+                    listOf(AppThemeMode.ROYAL_PURPLE_GOLD, AppThemeMode.RED_BLACK_PRO)
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     themeRows.forEach { rowItems ->
@@ -633,7 +634,10 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.11（目前版本）\n" +
+                    text = "● v1.0.12（目前版本）\n" +
+                        "・移除「白天明亮」配色（原使用者自動切換為暖紙護眼風）\n" +
+                        "・新增「電競科技」（深黑霓虹藍＋賽博黃／霓虹紅）、「高雅紫金」（皇室深紫＋香檳金）、「紅黑專業」（專業正紅＋石墨灰黑），共 6 套高質感立體配色\n\n" +
+                        "● v1.0.11\n" +
                         "・全面強化免開 App 一鍵停止／播放：修復鎖定螢幕媒體控制卡片，並將「停止」移至鎖定畫面緊湊列前排\n" +
                         "・桌面小工具（2×1／4×2）播報中自動切換為紅色「⏹ 停止」按鈕，點一下立刻停止\n" +
                         "・新增下拉控制中心「快速設定方塊（健人晨報播報）」，免解鎖下滑即可暫停／停止／播報\n" +
@@ -771,7 +775,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.11）",
+                        text = "Release 版本說明（v1.0.12）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold
