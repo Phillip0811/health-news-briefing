@@ -454,7 +454,7 @@ private data class ButtonVisualColors(
 
 /**
  * 滾輪轉盤式（Wheel Dial）時間選擇器：
- * 左輪 0~23 小時、右輪 0~59 分鐘，支援上下滑動循環撥轉與點擊上下數字微調。
+ * 左輪 0~23 小時、右輪每 10 分鐘級距（00/10/20/30/40/50），支援上下滑動循環撥轉與點擊上下數字微調。
  */
 @Composable
 fun WheelTimeDialPicker(
@@ -467,6 +467,8 @@ fun WheelTimeDialPicker(
     val palette = LocalAppPalette.current
     val rowHeight = 48.dp
     val totalHeight = rowHeight * 3
+    val hourOptions = remember { (0..23).toList() }
+    val minuteOptions = remember { listOf(0, 10, 20, 30, 40, 50) }
 
     Box(
         modifier = modifier
@@ -493,17 +495,19 @@ fun WheelTimeDialPicker(
         ) {
             SingleWheelDialColumn(
                 value = hour,
-                rangeSize = 24,
+                options = hourOptions,
                 unitLabel = "小時",
                 rowHeight = rowHeight,
+                formatter = { it.toString() },
                 onValueChange = onHourChange,
                 modifier = Modifier.weight(1f)
             )
             SingleWheelDialColumn(
                 value = minute,
-                rangeSize = 60,
+                options = minuteOptions,
                 unitLabel = "分鐘",
                 rowHeight = rowHeight,
+                formatter = { it.toString().padStart(2, '0') },
                 onValueChange = onMinuteChange,
                 modifier = Modifier.weight(1f)
             )
@@ -514,29 +518,38 @@ fun WheelTimeDialPicker(
 @Composable
 private fun SingleWheelDialColumn(
     value: Int,
-    rangeSize: Int,
+    options: List<Int>,
     unitLabel: String,
     rowHeight: Dp,
+    formatter: (Int) -> String,
     onValueChange: (Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val palette = LocalAppPalette.current
     val density = LocalDensity.current
     val stepPx = with(density) { 32.dp.toPx() }
+    val size = options.size
 
-    val currentValue by rememberUpdatedState(value)
+    // 若傳入數值不在選項內，自動對應至最接近的級距項目
+    val selectedIndex = options.indices.minByOrNull { idx ->
+        val diff = options[idx] - value
+        if (diff < 0) -diff else diff
+    } ?: 0
+
+    val currentIndex by rememberUpdatedState(selectedIndex)
     val currentOnChange by rememberUpdatedState(onValueChange)
     var dragAccumPx by remember { mutableFloatStateOf(0f) }
 
-    val prevVal = (value - 1 + rangeSize) % rangeSize
-    val nextVal = (value + 1) % rangeSize
+    val prevVal = options[(selectedIndex - 1 + size) % size]
+    val currVal = options[selectedIndex]
+    val nextVal = options[(selectedIndex + 1) % size]
     val visualShiftPx = (dragAccumPx * 0.45f).coerceIn(-stepPx * 0.45f, stepPx * 0.45f)
 
     Column(
         modifier = modifier
             .height(rowHeight * 3)
             .clip(RoundedCornerShape(12.dp))
-            .pointerInput(rangeSize) {
+            .pointerInput(options) {
                 detectVerticalDragGestures(
                     onDragEnd = { dragAccumPx = 0f },
                     onDragCancel = { dragAccumPx = 0f },
@@ -545,11 +558,11 @@ private fun SingleWheelDialColumn(
                         dragAccumPx += dragAmount
                         while (dragAccumPx <= -stepPx) {
                             dragAccumPx += stepPx
-                            currentOnChange((currentValue + 1) % rangeSize)
+                            currentOnChange(options[(currentIndex + 1) % size])
                         }
                         while (dragAccumPx >= stepPx) {
                             dragAccumPx -= stepPx
-                            currentOnChange((currentValue - 1 + rangeSize) % rangeSize)
+                            currentOnChange(options[(currentIndex - 1 + size) % size])
                         }
                     }
                 )
@@ -557,7 +570,7 @@ private fun SingleWheelDialColumn(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        // 上一個數字（可點擊 -1）
+        // 上一個選項（可點擊切換）
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -569,7 +582,7 @@ private fun SingleWheelDialColumn(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = prevVal.toString(),
+                text = formatter(prevVal),
                 color = palette.textMuted.copy(alpha = 0.50f),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Medium,
@@ -588,7 +601,7 @@ private fun SingleWheelDialColumn(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
-                text = value.toString(),
+                text = formatter(currVal),
                 color = palette.text,
                 fontSize = 24.sp,
                 fontWeight = FontWeight.ExtraBold,
@@ -603,7 +616,7 @@ private fun SingleWheelDialColumn(
             )
         }
 
-        // 下一個數字（可點擊 +1）
+        // 下一個選項（可點擊切換）
         Box(
             modifier = Modifier
                 .fillMaxWidth()
@@ -615,7 +628,7 @@ private fun SingleWheelDialColumn(
             contentAlignment = Alignment.Center
         ) {
             Text(
-                text = nextVal.toString(),
+                text = formatter(nextVal),
                 color = palette.textMuted.copy(alpha = 0.50f),
                 fontSize = 18.sp,
                 fontWeight = FontWeight.Medium,

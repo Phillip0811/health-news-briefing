@@ -59,7 +59,7 @@ import kotlin.math.roundToInt
  * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
  * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
- * - 底部「關於健人晨報」版本說明（v1.0.13）與版權宣告
+ * - 底部「關於健人晨報」版本說明（v1.0.14）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -79,7 +79,7 @@ fun SettingsScreen(
 
     var alarmEnabled by remember { mutableStateOf(prefs.alarmEnabled) }
     var alarmHour by remember { mutableIntStateOf(prefs.alarmHour) }
-    var alarmMinute by remember { mutableIntStateOf(prefs.alarmMinute) }
+    var alarmMinute by remember { mutableIntStateOf((prefs.alarmMinute / 10) * 10) }
     var briefingCount by remember { mutableIntStateOf(prefs.briefingCount) }
     var speechSpeed by remember { mutableFloatStateOf(prefs.speechSpeed) }
     var baseUrl by remember { mutableStateOf(prefs.baseUrl) }
@@ -510,7 +510,9 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.13（目前版本）\n" +
+                    text = "● v1.0.14（目前版本）\n" +
+                        "・每日自動播報鬧鐘雙欄滾輪時間選擇器調整為每 10 分鐘級距（00、10、20、30、40、50），撥轉設定更快速\n\n" +
+                        "● v1.0.13\n" +
                         "・大幅精簡設定頁冗餘文字與說明卡片，畫面更清爽直覺\n" +
                         "・每日自動播報鬧鐘升級為滾輪轉盤（Dial）時間選擇器，上下滑動即可輕鬆設定時分\n" +
                         "・修復立體漸層主按鈕文字對比度，深色／紅黑／電競配色文字更清晰\n\n" +
@@ -655,7 +657,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.13）",
+                        text = "Release 版本說明（v1.0.14）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold
