@@ -59,7 +59,7 @@ import kotlin.math.roundToInt
  * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
  * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
- * - 底部「關於健人晨報」版本說明（v1.0.15）與版權宣告
+ * - 底部「關於健人晨報」版本說明（v1.0.16）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -203,48 +203,6 @@ fun SettingsScreen(
                         }
                     }
                 }
-            }
-        }
-
-        // 1. 每日自動播報鬧鐘時間（滾輪轉盤選擇）
-        Elevated3DCard(
-            cornerRadius = 16.dp,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "每日自動播報鬧鐘",
-                        color = palette.text,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Switch(
-                        checked = alarmEnabled,
-                        onCheckedChange = { alarmEnabled = it }
-                    )
-                }
-
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = String.format("播報時間：%02d:%02d", alarmHour, alarmMinute),
-                    color = palette.primary,
-                    fontSize = 24.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Spacer(Modifier.height(10.dp))
-
-                WheelTimeDialPicker(
-                    hour = alarmHour,
-                    minute = alarmMinute,
-                    onHourChange = { alarmHour = it },
-                    onMinuteChange = { alarmMinute = it }
-                )
             }
         }
 
@@ -485,6 +443,48 @@ fun SettingsScreen(
             }
         }
 
+        // 每日自動播報鬧鐘時間（置於「關於健人晨報」正上方，精簡防誤觸滾輪轉盤）
+        Elevated3DCard(
+            cornerRadius = 16.dp,
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "每日自動播報鬧鐘",
+                        color = palette.text,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Switch(
+                        checked = alarmEnabled,
+                        onCheckedChange = { alarmEnabled = it }
+                    )
+                }
+
+                Spacer(Modifier.height(6.dp))
+                Text(
+                    text = String.format("播報時間：%02d:%02d", alarmHour, alarmMinute),
+                    color = palette.primary,
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold
+                )
+                Spacer(Modifier.height(8.dp))
+
+                WheelTimeDialPicker(
+                    hour = alarmHour,
+                    minute = alarmMinute,
+                    onHourChange = { alarmHour = it },
+                    onMinuteChange = { alarmMinute = it }
+                )
+            }
+        }
+
         // 6. 關於健人晨報（參考「記帳小飛」範本設計）
         AboutSectionCard(
             onOpenReleaseNotes = { showReleaseDialog = true },
@@ -571,7 +571,10 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.15（目前版本）\n" +
+                    text = "● v1.0.16（目前版本）\n" +
+                        "・將「每日自動播報鬧鐘」移至「關於健人晨報」正上方，避免瀏覽設定時頻繁誤滑\n" +
+                        "・縮小雙欄滾輪時間選擇器並留出左右安全滑動區、提高單格滑動門檻，大幅降低誤觸\n\n" +
+                        "● v1.0.15\n" +
                         "・重新設計「電競科技」配色：改為純霧黑底＋賽博黃主按鈕＋霓虹紅強調，與深色模式一眼區分\n" +
                         "・重新設計「高雅紫金」配色：改為珍珠白底＋純白卡片＋皇室深紫按鈕配香檳金字與金細框\n" +
                         "・將「儲存設定並更新鬧鐘排程」改為設定頁底部永遠固定的翡翠綠立體按鈕，並加入未儲存變更提醒\n\n" +
@@ -722,7 +725,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.15）",
+                        text = "Release 版本說明（v1.0.16）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

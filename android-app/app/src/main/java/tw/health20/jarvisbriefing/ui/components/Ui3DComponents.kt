@@ -453,8 +453,9 @@ private data class ButtonVisualColors(
 )
 
 /**
- * 滾輪轉盤式（Wheel Dial）時間選擇器：
- * 左輪 0~23 小時、右輪每 10 分鐘級距（00/10/20/30/40/50），支援上下滑動循環撥轉與點擊上下數字微調。
+ * 滾輪轉盤式（Wheel Dial）時間選擇器（精簡防誤觸版）：
+ * 左輪 0~23 小時、右輪每 10 分鐘級距（00/10/20/30/40/50），
+ * 縮小置中並保留左右安全滑動區，避免滑動設定頁時誤觸時間。
  */
 @Composable
 fun WheelTimeDialPicker(
@@ -465,52 +466,58 @@ fun WheelTimeDialPicker(
     modifier: Modifier = Modifier
 ) {
     val palette = LocalAppPalette.current
-    val rowHeight = 48.dp
+    val rowHeight = 36.dp
     val totalHeight = rowHeight * 3
     val hourOptions = remember { (0..23).toList() }
     val minuteOptions = remember { listOf(0, 10, 20, 30, 40, 50) }
 
+    // 外層置中，左右留出寬裕安全區供手指滑動捲動設定頁
     Box(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(totalHeight),
+        modifier = modifier.fillMaxWidth(),
         contentAlignment = Alignment.Center
     ) {
-        // 中間選中列圓角底帶（對齊直覺滾輪選中視覺）
         Box(
             modifier = Modifier
-                .fillMaxWidth()
-                .height(rowHeight)
-                .clip(RoundedCornerShape(12.dp))
-                .background(palette.surfaceSoft)
-                .border(1.dp, palette.border.copy(alpha = 0.7f), RoundedCornerShape(12.dp))
-        )
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
+                .width(216.dp)
                 .height(totalHeight),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
+            contentAlignment = Alignment.Center
         ) {
-            SingleWheelDialColumn(
-                value = hour,
-                options = hourOptions,
-                unitLabel = "小時",
-                rowHeight = rowHeight,
-                formatter = { it.toString() },
-                onValueChange = onHourChange,
-                modifier = Modifier.weight(1f)
+            // 中間選中列圓角底帶（精簡比例）
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(rowHeight)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(palette.surfaceSoft)
+                    .border(1.dp, palette.border.copy(alpha = 0.75f), RoundedCornerShape(10.dp))
             )
-            SingleWheelDialColumn(
-                value = minute,
-                options = minuteOptions,
-                unitLabel = "分鐘",
-                rowHeight = rowHeight,
-                formatter = { it.toString().padStart(2, '0') },
-                onValueChange = onMinuteChange,
-                modifier = Modifier.weight(1f)
-            )
+
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(totalHeight),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                SingleWheelDialColumn(
+                    value = hour,
+                    options = hourOptions,
+                    unitLabel = "小時",
+                    rowHeight = rowHeight,
+                    formatter = { it.toString() },
+                    onValueChange = onHourChange,
+                    modifier = Modifier.weight(1f)
+                )
+                SingleWheelDialColumn(
+                    value = minute,
+                    options = minuteOptions,
+                    unitLabel = "分鐘",
+                    rowHeight = rowHeight,
+                    formatter = { it.toString().padStart(2, '0') },
+                    onValueChange = onMinuteChange,
+                    modifier = Modifier.weight(1f)
+                )
+            }
         }
     }
 }
@@ -527,7 +534,8 @@ private fun SingleWheelDialColumn(
 ) {
     val palette = LocalAppPalette.current
     val density = LocalDensity.current
-    val stepPx = with(density) { 32.dp.toPx() }
+    // 提高單格滑動觸發門檻至 44.dp，避免輕輕劃過時誤轉時間
+    val stepPx = with(density) { 44.dp.toPx() }
     val size = options.size
 
     // 若傳入數值不在選項內，自動對應至最接近的級距項目
@@ -584,7 +592,7 @@ private fun SingleWheelDialColumn(
             Text(
                 text = formatter(prevVal),
                 color = palette.textMuted.copy(alpha = 0.50f),
-                fontSize = 18.sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.graphicsLayer { translationY = visualShiftPx }
@@ -603,15 +611,15 @@ private fun SingleWheelDialColumn(
             Text(
                 text = formatter(currVal),
                 color = palette.text,
-                fontSize = 24.sp,
+                fontSize = 20.sp,
                 fontWeight = FontWeight.ExtraBold,
                 textAlign = TextAlign.End
             )
-            Spacer(Modifier.width(6.dp))
+            Spacer(Modifier.width(4.dp))
             Text(
                 text = unitLabel,
                 color = palette.text,
-                fontSize = 17.sp,
+                fontSize = 14.sp,
                 fontWeight = FontWeight.Bold
             )
         }
@@ -630,7 +638,7 @@ private fun SingleWheelDialColumn(
             Text(
                 text = formatter(nextVal),
                 color = palette.textMuted.copy(alpha = 0.50f),
-                fontSize = 18.sp,
+                fontSize = 15.sp,
                 fontWeight = FontWeight.Medium,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.graphicsLayer { translationY = visualShiftPx }
