@@ -32,7 +32,7 @@ enum class AppThemeMode(
     SOFT_SAGE("soft_sage", "🌿 鼠尾草綠", "🌿 霧綠", 0xFF386B49),
     ESPORTS_TECH("esports_tech", "⚡ 電競科技", "⚡ 電競", 0xFF0096FF),
     ROYAL_PURPLE_GOLD("royal_purple_gold", "👑 高雅紫金", "👑 紫金", 0xFFD4AF37),
-    RED_BLACK_PRO("red_black_pro", "🔴 紅黑專業", "🔴 紅黑", 0xFFB71C1C);
+    RED_BLACK_PRO("red_black_pro", "💼 紅黑專業", "💼 紅黑", 0xFFB71C1C);
 
     fun next(): AppThemeMode {
         val all = entries
@@ -447,30 +447,25 @@ fun JarvisBriefingTheme(
         headlineSmall = TextStyle(
             fontSize = 24.sp,
             fontWeight = FontWeight.Bold,
-            lineHeight = 32.sp,
-            color = palette.text
+            lineHeight = 32.sp
         ),
         titleLarge = TextStyle(
             fontSize = 21.sp,
             fontWeight = FontWeight.Bold,
-            lineHeight = 29.sp,
-            color = palette.text
+            lineHeight = 29.sp
         ),
         titleMedium = TextStyle(
             fontSize = 18.sp,
             fontWeight = FontWeight.SemiBold,
-            lineHeight = 26.sp,
-            color = palette.text
+            lineHeight = 26.sp
         ),
         bodyLarge = TextStyle(
             fontSize = 17.sp,
-            lineHeight = 25.sp,
-            color = palette.text
+            lineHeight = 25.sp
         ),
         bodyMedium = TextStyle(
             fontSize = 15.sp,
-            lineHeight = 22.sp,
-            color = palette.textMuted
+            lineHeight = 22.sp
         ),
         labelLarge = TextStyle(
             fontSize = 15.sp,

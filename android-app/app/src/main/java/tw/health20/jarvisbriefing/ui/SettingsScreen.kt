@@ -43,13 +43,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.OutlinedTextField
 import kotlinx.coroutines.launch
-import tw.health20.jarvisbriefing.alarm.AlarmScheduler
 import tw.health20.jarvisbriefing.data.GoogleDriveBackup
 import tw.health20.jarvisbriefing.data.PreferenceInsights
 import tw.health20.jarvisbriefing.data.PrefsStore
 import tw.health20.jarvisbriefing.ui.components.Button3DVariant
 import tw.health20.jarvisbriefing.ui.components.Elevated3DCard
 import tw.health20.jarvisbriefing.ui.components.Gradient3DButton
+import tw.health20.jarvisbriefing.ui.components.WheelTimeDialPicker
 import tw.health20.jarvisbriefing.ui.theme.AppThemeMode
 import tw.health20.jarvisbriefing.ui.theme.LocalAppPalette
 import kotlin.math.roundToInt
@@ -59,7 +59,7 @@ import kotlin.math.roundToInt
  * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
  * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
- * - 底部「關於健人晨報」版本說明（v1.0.12）與版權宣告
+ * - 底部「關於健人晨報」版本說明（v1.0.13）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -130,23 +130,17 @@ fun SettingsScreen(
             fontWeight = FontWeight.Bold
         )
 
-        // 0. 介面配色切換（4 種高對比護眼配色）
+        // 0. 介面配色切換
         Elevated3DCard(
             cornerRadius = 16.dp,
             modifier = Modifier.fillMaxWidth()
         ) {
             Column(modifier = Modifier.padding(16.dp)) {
                 Text(
-                    text = "介面配色模式（6 種高質感風格）",
+                    text = "介面配色模式",
                     color = palette.text,
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = "提供深色、暖紙護眼、鼠尾草綠、電競科技、高雅紫金與紅黑專業配色",
-                    color = palette.textMuted,
-                    fontSize = 14.sp
                 )
                 Spacer(Modifier.height(10.dp))
                 val themeRows = listOf(
@@ -187,51 +181,7 @@ fun SettingsScreen(
             }
         }
 
-        // 0.5 每 3 日選題學習洞察
-        if (preferenceInsights != null) {
-            Elevated3DCard(
-                cornerRadius = 16.dp,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Column(
-                    modifier = Modifier.padding(16.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    Text(
-                        text = "🧠 每 3 日選題學習分析（下週評分參考）",
-                        color = palette.text,
-                        fontSize = 17.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    if (preferenceInsights.summary.isNotBlank()) {
-                        Text(
-                            text = preferenceInsights.summary,
-                            color = palette.textMuted,
-                            fontSize = 14.sp,
-                            lineHeight = 20.sp
-                        )
-                    }
-                    preferenceInsights.topReasons.forEach { reason ->
-                        Text(
-                            text = "• $reason",
-                            color = palette.primary,
-                            fontSize = 14.sp,
-                            fontWeight = FontWeight.SemiBold,
-                            lineHeight = 20.sp
-                        )
-                    }
-                    if (preferenceInsights.nextAnalysisDate.isNotBlank()) {
-                        Text(
-                            text = "下次自動分析日：${preferenceInsights.nextAnalysisDate}",
-                            color = palette.textMuted,
-                            fontSize = 13.sp
-                        )
-                    }
-                }
-            }
-        }
-
-        // 1. 每日自動播報鬧鐘時間
+        // 1. 每日自動播報鬧鐘時間（滾輪轉盤選擇）
         Elevated3DCard(
             cornerRadius = 16.dp,
             modifier = Modifier.fillMaxWidth()
@@ -242,75 +192,34 @@ fun SettingsScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "每日自動播報鬧鐘",
-                            color = palette.text,
-                            fontSize = 18.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = "準點響起前 5 分鐘會先預載雲端新聞與 MP3",
-                            color = palette.textMuted,
-                            fontSize = 14.sp
-                        )
-                    }
+                    Text(
+                        text = "每日自動播報鬧鐘",
+                        color = palette.text,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f)
+                    )
                     Switch(
                         checked = alarmEnabled,
                         onCheckedChange = { alarmEnabled = it }
                     )
                 }
 
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(8.dp))
                 Text(
                     text = String.format("播報時間：%02d:%02d", alarmHour, alarmMinute),
                     color = palette.primary,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold
                 )
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(10.dp))
 
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    Gradient3DButton(
-                        onClick = { alarmHour = (alarmHour + 23) % 24 },
-                        variant = Button3DVariant.SECONDARY,
-                        cornerRadius = 11.dp,
-                        minHeight = 44.dp,
-                        depth = 3.dp,
-                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
-                        modifier = Modifier.weight(1f)
-                    ) { Text("時 -1", fontSize = 14.sp, fontWeight = FontWeight.Bold) }
-                    Gradient3DButton(
-                        onClick = { alarmHour = (alarmHour + 1) % 24 },
-                        variant = Button3DVariant.SECONDARY,
-                        cornerRadius = 11.dp,
-                        minHeight = 44.dp,
-                        depth = 3.dp,
-                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
-                        modifier = Modifier.weight(1f)
-                    ) { Text("時 +1", fontSize = 14.sp, fontWeight = FontWeight.Bold) }
-                    Gradient3DButton(
-                        onClick = { alarmMinute = (alarmMinute + 55) % 60 },
-                        variant = Button3DVariant.SECONDARY,
-                        cornerRadius = 11.dp,
-                        minHeight = 44.dp,
-                        depth = 3.dp,
-                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
-                        modifier = Modifier.weight(1f)
-                    ) { Text("分 -5", fontSize = 14.sp, fontWeight = FontWeight.Bold) }
-                    Gradient3DButton(
-                        onClick = { alarmMinute = (alarmMinute + 5) % 60 },
-                        variant = Button3DVariant.SECONDARY,
-                        cornerRadius = 11.dp,
-                        minHeight = 44.dp,
-                        depth = 3.dp,
-                        contentPadding = PaddingValues(horizontal = 4.dp, vertical = 4.dp),
-                        modifier = Modifier.weight(1f)
-                    ) { Text("分 +5", fontSize = 14.sp, fontWeight = FontWeight.Bold) }
-                }
+                WheelTimeDialPicker(
+                    hour = alarmHour,
+                    minute = alarmMinute,
+                    onHourChange = { alarmHour = it },
+                    onMinuteChange = { alarmMinute = it }
+                )
             }
         }
 
@@ -325,11 +234,6 @@ fun SettingsScreen(
                     color = palette.text,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = "當離線或改用手機內建中文語音朗讀時要念幾則標題",
-                    color = palette.textMuted,
-                    fontSize = 14.sp
                 )
                 Spacer(Modifier.height(8.dp))
                 Row(
@@ -388,19 +292,13 @@ fun SettingsScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = "☁️ Google Drive 雙向同步＆每日備份",
-                            color = palette.text,
-                            fontSize = 17.sp,
-                            fontWeight = FontWeight.Bold
-                        )
-                        Text(
-                            text = "填入同一組 Apps Script 網址，即可自動與電腦網頁版雙向同步「我的題庫」，並於每日播報後自動備份",
-                            color = palette.textMuted,
-                            fontSize = 13.sp
-                        )
-                    }
+                    Text(
+                        text = "☁️ Google Drive 雙向同步＆每日備份",
+                        color = palette.text,
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.weight(1f)
+                    )
                     Switch(
                         checked = gdriveAutoBackup,
                         onCheckedChange = { gdriveAutoBackup = it }
@@ -570,7 +468,7 @@ fun SettingsScreen(
             )
         }
 
-        // 5. 測試與權限檢查區
+        // 5. 播放測試
         Elevated3DCard(
             cornerRadius = 16.dp,
             modifier = Modifier.fillMaxWidth()
@@ -580,7 +478,7 @@ fun SettingsScreen(
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
                 Text(
-                    text = "測試與權限診斷",
+                    text = "播放測試",
                     color = palette.text,
                     fontSize = 17.sp,
                     fontWeight = FontWeight.Bold
@@ -592,29 +490,7 @@ fun SettingsScreen(
                     minHeight = 50.dp,
                     modifier = Modifier.fillMaxWidth()
                 ) {
-                    Text("🎧 立即測試播放晨報（含進場音樂）", fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                }
-                Gradient3DButton(
-                    onClick = {
-                        onTestAlarm10Sec()
-                        feedbackMsg = "已設定 10 秒後響鈴測試！請先鎖定螢幕或切回桌面等候。"
-                    },
-                    variant = Button3DVariant.SECONDARY,
-                    cornerRadius = 13.dp,
-                    minHeight = 48.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Text("⏰ 測試 10 秒後精確鬧鐘自動播報", fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
-                }
-                Gradient3DButton(
-                    onClick = onOpenOnboarding,
-                    variant = Button3DVariant.SECONDARY,
-                    cornerRadius = 13.dp,
-                    minHeight = 48.dp,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    val exactTxt = if (AlarmScheduler.canScheduleExact(context)) "已授權" else "未授權"
-                    Text("🛡️ 重開權限引導與防殺設定（精確鬧鐘：$exactTxt）", fontSize = 14.sp, fontWeight = FontWeight.SemiBold)
+                    Text("🎧 立即測試播放晨報", fontSize = 16.sp, fontWeight = FontWeight.Bold)
                 }
             }
         }
@@ -634,7 +510,11 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.12（目前版本）\n" +
+                    text = "● v1.0.13（目前版本）\n" +
+                        "・大幅精簡設定頁冗餘文字與說明卡片，畫面更清爽直覺\n" +
+                        "・每日自動播報鬧鐘升級為滾輪轉盤（Dial）時間選擇器，上下滑動即可輕鬆設定時分\n" +
+                        "・修復立體漸層主按鈕文字對比度，深色／紅黑／電競配色文字更清晰\n\n" +
+                        "● v1.0.12\n" +
                         "・移除「白天明亮」配色（原使用者自動切換為暖紙護眼風）\n" +
                         "・新增「電競科技」（深黑霓虹藍＋賽博黃／霓虹紅）、「高雅紫金」（皇室深紫＋香檳金）、「紅黑專業」（專業正紅＋石墨灰黑），共 6 套高質感立體配色\n\n" +
                         "● v1.0.11\n" +
@@ -775,13 +655,13 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.12）",
+                        text = "Release 版本說明（v1.0.13）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold
                     )
                     Text(
-                        text = "查看各版本更新項目與功能歷程\n（Android Release 正式版）",
+                        text = "Android Release 正式版",
                         color = palette.textMuted,
                         fontSize = 14.sp,
                         lineHeight = 20.sp
@@ -845,23 +725,6 @@ private fun AboutSectionCard(
                     color = palette.textMuted,
                     fontSize = 24.sp,
                     fontWeight = FontWeight.Bold
-                )
-            }
-
-            Spacer(Modifier.height(12.dp))
-
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clip(RoundedCornerShape(12.dp))
-                    .background(palette.surfaceSoft)
-                    .padding(14.dp)
-            ) {
-                Text(
-                    text = "本應用程式「健人晨報」之設計、程式碼與圖文內容，版權均屬 Phillip Hsu 所有，保留一切權利。個人題庫與備份資料僅儲存於使用者本機裝置或使用者自行指定之雲端空間。",
-                    color = palette.textMuted,
-                    fontSize = 14.sp,
-                    lineHeight = 21.sp
                 )
             }
         }

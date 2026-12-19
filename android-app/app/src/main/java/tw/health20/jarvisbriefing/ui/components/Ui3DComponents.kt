@@ -6,6 +6,7 @@ import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -26,11 +27,16 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
+import androidx.compose.material3.LocalTextStyle
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -40,9 +46,13 @@ import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -185,14 +195,16 @@ fun Gradient3DButton(
             propagateMinConstraints = true
         ) {
             CompositionLocalProvider(LocalContentColor provides contentColor) {
-                Row(
-                    modifier = Modifier
-                        .defaultMinSize(minHeight = (minHeight - depth).coerceAtLeast(32.dp))
-                        .padding(contentPadding),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                    content = content
-                )
+                ProvideTextStyle(value = LocalTextStyle.current.copy(color = contentColor)) {
+                    Row(
+                        modifier = Modifier
+                            .defaultMinSize(minHeight = (minHeight - depth).coerceAtLeast(32.dp))
+                            .padding(contentPadding),
+                        horizontalArrangement = Arrangement.Center,
+                        verticalAlignment = Alignment.CenterVertically,
+                        content = content
+                    )
+                }
             }
         }
     }
@@ -439,3 +451,177 @@ private data class ButtonVisualColors(
     val content: Color,
     val border: Color
 )
+
+/**
+ * 滾輪轉盤式（Wheel Dial）時間選擇器：
+ * 左輪 0~23 小時、右輪 0~59 分鐘，支援上下滑動循環撥轉與點擊上下數字微調。
+ */
+@Composable
+fun WheelTimeDialPicker(
+    hour: Int,
+    minute: Int,
+    onHourChange: (Int) -> Unit,
+    onMinuteChange: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalAppPalette.current
+    val rowHeight = 48.dp
+    val totalHeight = rowHeight * 3
+
+    Box(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(totalHeight),
+        contentAlignment = Alignment.Center
+    ) {
+        // 中間選中列圓角底帶（對齊直覺滾輪選中視覺）
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(rowHeight)
+                .clip(RoundedCornerShape(12.dp))
+                .background(palette.surfaceSoft)
+                .border(1.dp, palette.border.copy(alpha = 0.7f), RoundedCornerShape(12.dp))
+        )
+
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(totalHeight),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            SingleWheelDialColumn(
+                value = hour,
+                rangeSize = 24,
+                unitLabel = "小時",
+                rowHeight = rowHeight,
+                onValueChange = onHourChange,
+                modifier = Modifier.weight(1f)
+            )
+            SingleWheelDialColumn(
+                value = minute,
+                rangeSize = 60,
+                unitLabel = "分鐘",
+                rowHeight = rowHeight,
+                onValueChange = onMinuteChange,
+                modifier = Modifier.weight(1f)
+            )
+        }
+    }
+}
+
+@Composable
+private fun SingleWheelDialColumn(
+    value: Int,
+    rangeSize: Int,
+    unitLabel: String,
+    rowHeight: Dp,
+    onValueChange: (Int) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val palette = LocalAppPalette.current
+    val density = LocalDensity.current
+    val stepPx = with(density) { 32.dp.toPx() }
+
+    val currentValue by rememberUpdatedState(value)
+    val currentOnChange by rememberUpdatedState(onValueChange)
+    var dragAccumPx by remember { mutableFloatStateOf(0f) }
+
+    val prevVal = (value - 1 + rangeSize) % rangeSize
+    val nextVal = (value + 1) % rangeSize
+    val visualShiftPx = (dragAccumPx * 0.45f).coerceIn(-stepPx * 0.45f, stepPx * 0.45f)
+
+    Column(
+        modifier = modifier
+            .height(rowHeight * 3)
+            .clip(RoundedCornerShape(12.dp))
+            .pointerInput(rangeSize) {
+                detectVerticalDragGestures(
+                    onDragEnd = { dragAccumPx = 0f },
+                    onDragCancel = { dragAccumPx = 0f },
+                    onVerticalDrag = { change, dragAmount ->
+                        change.consume()
+                        dragAccumPx += dragAmount
+                        while (dragAccumPx <= -stepPx) {
+                            dragAccumPx += stepPx
+                            currentOnChange((currentValue + 1) % rangeSize)
+                        }
+                        while (dragAccumPx >= stepPx) {
+                            dragAccumPx -= stepPx
+                            currentOnChange((currentValue - 1 + rangeSize) % rangeSize)
+                        }
+                    }
+                )
+            },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        // 上一個數字（可點擊 -1）
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(rowHeight)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null
+                ) { currentOnChange(prevVal) },
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = prevVal.toString(),
+                color = palette.textMuted.copy(alpha = 0.50f),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Medium,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.graphicsLayer { translationY = visualShiftPx }
+            )
+        }
+
+        // 中間選中數字與單位
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(rowHeight)
+                .graphicsLayer { translationY = visualShiftPx },
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = value.toString(),
+                color = palette.text,
+                fontSize = 24.sp,
+                fontWeight = FontWeight.ExtraBold,
+                textAlign = TextAlign.End
+            )
+            Spacer(Modifier.width(6.dp))
+            Text(
+                text = unitLabel,
+                color = palette.text,
+                fontSize = 17.sp,
+                fontWeight = FontWeight.Bold
+            )
+        }
+
+        // 下一個數字（可點擊 +1）
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(rowHeight)
+                .clickable(
+                    interactionSource = remember { MutableInteractionSource() },
+                    indication = null
+                ) { currentOnChange(nextVal) },
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = nextVal.toString(),
+                color = palette.textMuted.copy(alpha = 0.50f),
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Medium,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.graphicsLayer { translationY = visualShiftPx }
+            )
+        }
+    }
+}
