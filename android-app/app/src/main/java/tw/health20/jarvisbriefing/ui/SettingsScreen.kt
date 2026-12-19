@@ -59,7 +59,7 @@ import kotlin.math.roundToInt
  * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
  * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
- * - 底部「關於健人晨報」版本說明（v1.0.17）與版權宣告
+ * - 底部「關於健人晨報」版本說明（v1.0.18）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -169,9 +169,9 @@ fun SettingsScreen(
                 )
                 Spacer(Modifier.height(10.dp))
                 val themeRows = listOf(
-                    listOf(AppThemeMode.DARK, AppThemeMode.ESPORTS_TECH),
                     listOf(AppThemeMode.SOFT_SAGE, AppThemeMode.WARM_PAPER),
-                    listOf(AppThemeMode.ROYAL_PURPLE_GOLD, AppThemeMode.RED_BLACK_PRO)
+                    listOf(AppThemeMode.ROYAL_PURPLE_GOLD, AppThemeMode.RED_BLACK_PRO),
+                    listOf(AppThemeMode.DARK, AppThemeMode.ESPORTS_TECH)
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     themeRows.forEach { rowItems ->
@@ -571,7 +571,10 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.17（目前版本）\n" +
+                    text = "● v1.0.18（目前版本）\n" +
+                        "・「刪指定日前收藏」按鈕改名為「刪除過期收藏」，並調整與「全部題庫」按鈕等寬\n" +
+                        "・將「深色模式」與「電競科技」配色按鈕移至配色列表最下方\n\n" +
+                        "● v1.0.17\n" +
                         "・對調「暖紙護眼風」與「電競科技」配色按鈕位置（深色／電競同列、霧綠／暖紙同列）\n" +
                         "・移除「我的題庫」中的「歷史日期」分頁，新增「刪除指定日期前收藏」功能（支援日曆選日、確認筆數與雲端同步刪除）\n" +
                         "・在「我的題庫」新增即時關鍵字搜尋功能，支援多關鍵字與科別聯動篩選\n\n" +
@@ -729,7 +732,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.17）",
+                        text = "Release 版本說明（v1.0.18）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

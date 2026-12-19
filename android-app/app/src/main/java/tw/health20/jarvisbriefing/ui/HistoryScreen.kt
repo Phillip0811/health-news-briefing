@@ -169,10 +169,10 @@ fun HistoryScreen(
                     cornerRadius = 13.dp,
                     minHeight = 48.dp,
                     contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
-                    modifier = Modifier.weight(1.25f)
+                    modifier = Modifier.weight(1f)
                 ) {
                     Text(
-                        text = "🗑️ 刪指定日前收藏",
+                        text = "🗑️ 刪除過期收藏",
                         fontSize = 15.sp,
                         fontWeight = FontWeight.Bold,
                         maxLines = 1

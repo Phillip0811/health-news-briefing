@@ -27,12 +27,12 @@ enum class AppThemeMode(
     val shortLabel: String,
     val previewColorHex: Long
 ) {
-    DARK("dark", "🌙 深色模式", "🌙 深色", 0xFF22D3EE),
-    ESPORTS_TECH("esports_tech", "⚡ 電競科技", "⚡ 電競", 0xFFFFD600),
     SOFT_SAGE("soft_sage", "🌿 鼠尾草綠", "🌿 霧綠", 0xFF386B49),
     WARM_PAPER("warm_paper", "📜 暖紙護眼風", "📜 暖紙", 0xFFB8583B),
     ROYAL_PURPLE_GOLD("royal_purple_gold", "👑 高雅紫金", "👑 紫金", 0xFFD4AF37),
-    RED_BLACK_PRO("red_black_pro", "💼 紅黑專業", "💼 紅黑", 0xFFB71C1C);
+    RED_BLACK_PRO("red_black_pro", "💼 紅黑專業", "💼 紅黑", 0xFFB71C1C),
+    DARK("dark", "🌙 深色模式", "🌙 深色", 0xFF22D3EE),
+    ESPORTS_TECH("esports_tech", "⚡ 電競科技", "⚡ 電競", 0xFFFFD600);
 
     fun next(): AppThemeMode {
         val all = entries
