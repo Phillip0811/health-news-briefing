@@ -59,7 +59,7 @@ import kotlin.math.roundToInt
  * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
  * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
- * - 底部「關於健人晨報」版本說明（v1.0.14）與版權宣告
+ * - 底部「關於健人晨報」版本說明（v1.0.15）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -86,6 +86,26 @@ fun SettingsScreen(
 
     var gdriveAutoBackup by remember { mutableStateOf(prefs.gdriveAutoBackup) }
     var gdriveWebhookUrl by remember { mutableStateOf(prefs.gdriveWebhookUrl) }
+
+    // 追蹤已儲存的設定快照，即時偵測是否有未儲存的變更
+    var savedAlarmEnabled by remember { mutableStateOf(alarmEnabled) }
+    var savedAlarmHour by remember { mutableIntStateOf(alarmHour) }
+    var savedAlarmMinute by remember { mutableIntStateOf(alarmMinute) }
+    var savedBriefingCount by remember { mutableIntStateOf(briefingCount) }
+    var savedSpeechSpeed by remember { mutableFloatStateOf(speechSpeed) }
+    var savedBaseUrl by remember { mutableStateOf(baseUrl) }
+    var savedGdriveAutoBackup by remember { mutableStateOf(gdriveAutoBackup) }
+    var savedGdriveWebhookUrl by remember { mutableStateOf(gdriveWebhookUrl) }
+
+    val hasUnsavedChanges = alarmEnabled != savedAlarmEnabled ||
+        alarmHour != savedAlarmHour ||
+        alarmMinute != savedAlarmMinute ||
+        briefingCount != savedBriefingCount ||
+        kotlin.math.abs(speechSpeed - savedSpeechSpeed) > 0.001f ||
+        baseUrl.trim().trimEnd('/') != savedBaseUrl.trim().trimEnd('/') ||
+        gdriveAutoBackup != savedGdriveAutoBackup ||
+        gdriveWebhookUrl.trim() != savedGdriveWebhookUrl.trim()
+
     var backupStatus by remember { mutableStateOf(prefs.lastBackupStatus) }
     var isBackingUp by remember { mutableStateOf(false) }
     var syncStatus by remember { mutableStateOf(prefs.lastSyncStatus) }
@@ -119,10 +139,15 @@ fun SettingsScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(palette.bg)
-            .verticalScroll(rememberScrollState())
-            .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+        // 上方設定項目捲動區
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
         Text(
             text = "晨報系統設定",
             color = palette.text,
@@ -433,41 +458,6 @@ fun SettingsScreen(
             }
         }
 
-        Gradient3DButton(
-            onClick = {
-                prefs.gdriveAutoBackup = gdriveAutoBackup
-                prefs.gdriveWebhookUrl = gdriveWebhookUrl
-                onSaveSettings(alarmEnabled, alarmHour, alarmMinute, briefingCount, speechSpeed, baseUrl)
-                val preloadMin = (alarmHour * 60 + alarmMinute - 5 + 1440) % 1440
-                val preloadStr = String.format("%02d:%02d", preloadMin / 60, preloadMin % 60)
-                val alarmStr = String.format("%02d:%02d", alarmHour, alarmMinute)
-                feedbackMsg = if (alarmEnabled) {
-                    "已儲存！預載時間：$preloadStr，準點播報：$alarmStr"
-                } else {
-                    "已儲存設定（每日自動鬧鐘目前已關閉）"
-                }
-            },
-            variant = Button3DVariant.PRIMARY,
-            cornerRadius = 15.dp,
-            minHeight = 56.dp,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(
-                text = "💾 儲存設定並更新鬧鐘排程",
-                fontSize = 17.sp,
-                fontWeight = FontWeight.ExtraBold
-            )
-        }
-
-        if (feedbackMsg != null) {
-            Text(
-                text = feedbackMsg!!,
-                color = palette.green,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold
-            )
-        }
-
         // 5. 播放測試
         Elevated3DCard(
             cornerRadius = 16.dp,
@@ -501,7 +491,78 @@ fun SettingsScreen(
             onOpenCopyright = { showCopyrightDialog = true }
         )
 
-        Spacer(Modifier.height(16.dp))
+            Spacer(Modifier.height(8.dp))
+        }
+
+        // 底部常駐固定儲存列（永遠可見免往下捲動，並即時提醒未儲存變更）
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(palette.card)
+        ) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(1.5.dp)
+                    .background(if (hasUnsavedChanges) palette.orange else palette.border)
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 16.dp, vertical = 10.dp)
+            ) {
+                if (hasUnsavedChanges) {
+                    Text(
+                        text = "⚠️ 尚有未儲存的設定變更，請點擊下方按鈕儲存",
+                        color = palette.orange,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.height(6.dp))
+                } else if (feedbackMsg != null) {
+                    Text(
+                        text = "✅ $feedbackMsg",
+                        color = palette.green,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                    Spacer(Modifier.height(6.dp))
+                }
+                Gradient3DButton(
+                    onClick = {
+                        prefs.gdriveAutoBackup = gdriveAutoBackup
+                        prefs.gdriveWebhookUrl = gdriveWebhookUrl
+                        onSaveSettings(alarmEnabled, alarmHour, alarmMinute, briefingCount, speechSpeed, baseUrl)
+                        savedAlarmEnabled = alarmEnabled
+                        savedAlarmHour = alarmHour
+                        savedAlarmMinute = alarmMinute
+                        savedBriefingCount = briefingCount
+                        savedSpeechSpeed = speechSpeed
+                        savedBaseUrl = baseUrl
+                        savedGdriveAutoBackup = gdriveAutoBackup
+                        savedGdriveWebhookUrl = gdriveWebhookUrl
+                        val preloadMin = (alarmHour * 60 + alarmMinute - 5 + 1440) % 1440
+                        val preloadStr = String.format("%02d:%02d", preloadMin / 60, preloadMin % 60)
+                        val alarmStr = String.format("%02d:%02d", alarmHour, alarmMinute)
+                        feedbackMsg = if (alarmEnabled) {
+                            "已儲存！預載：$preloadStr，準點播報：$alarmStr"
+                        } else {
+                            "已儲存設定（每日自動鬧鐘已關閉）"
+                        }
+                    },
+                    variant = Button3DVariant.SUCCESS,
+                    cornerRadius = 14.dp,
+                    minHeight = 52.dp,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Text(
+                        text = "💾 儲存設定並更新鬧鐘排程",
+                        fontSize = 17.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+            }
+        }
     }
 
     if (showReleaseDialog) {
@@ -510,7 +571,11 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.14（目前版本）\n" +
+                    text = "● v1.0.15（目前版本）\n" +
+                        "・重新設計「電競科技」配色：改為純霧黑底＋賽博黃主按鈕＋霓虹紅強調，與深色模式一眼區分\n" +
+                        "・重新設計「高雅紫金」配色：改為珍珠白底＋純白卡片＋皇室深紫按鈕配香檳金字與金細框\n" +
+                        "・將「儲存設定並更新鬧鐘排程」改為設定頁底部永遠固定的翡翠綠立體按鈕，並加入未儲存變更提醒\n\n" +
+                        "● v1.0.14\n" +
                         "・每日自動播報鬧鐘雙欄滾輪時間選擇器調整為每 10 分鐘級距（00、10、20、30、40、50），撥轉設定更快速\n\n" +
                         "● v1.0.13\n" +
                         "・大幅精簡設定頁冗餘文字與說明卡片，畫面更清爽直覺\n" +
@@ -657,7 +722,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.14）",
+                        text = "Release 版本說明（v1.0.15）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold
