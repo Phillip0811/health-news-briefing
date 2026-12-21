@@ -4,17 +4,17 @@
   "is_solar_term_today": true,
   "solar_term": "冬至",
   "solar_term_spoken": "今天是節氣冬至",
-  "weather_summary": "台北多雲時晴，氣溫 15 到 23 度，降雨機率百分之 0",
-  "generated_at": "2026-12-22T00:21:12.606324+08:00",
-  "updated_display": "12/22 00:21",
-  "total_count": 209,
-  "excluded_count": 14,
+  "weather_summary": "台北陰天，氣溫 15 到 22 度，降雨機率百分之 0",
+  "generated_at": "2026-12-22T06:51:48.478763+08:00",
+  "updated_display": "12/22 06:51",
+  "total_count": 211,
+  "excluded_count": 11,
   "star_counts": {
-    "1": 80,
-    "2": 45,
+    "1": 78,
+    "2": 50,
     "3": 39,
-    "4": 17,
-    "5": 28
+    "4": 14,
+    "5": 30
   },
   "has_audio": true,
   "audio_file": "briefing.mp3",
@@ -90,7 +90,7 @@
     },
     {
       "name": "50+ 熟齡健康",
-      "count": 6,
+      "count": 7,
       "status": "成功"
     },
     {
@@ -100,7 +100,7 @@
     },
     {
       "name": "Yahoo 奇摩健康",
-      "count": 30,
+      "count": 28,
       "status": "成功"
     },
     {
@@ -111,21 +111,21 @@
     {
       "name": "食藥署本署新聞",
       "count": 0,
-      "status": "失敗: TimeoutError"
+      "status": "成功"
     },
     {
       "name": "食藥署・食品消費紅綠燈",
       "count": 0,
-      "status": "失敗: TimeoutError"
+      "status": "成功"
     },
     {
       "name": "食藥署・藥品消費紅綠燈",
-      "count": 0,
-      "status": "失敗: TimeoutError"
+      "count": 1,
+      "status": "成功"
     },
     {
       "name": "台灣健康焦點",
-      "count": 16,
+      "count": 18,
       "status": "成功"
     },
     {
@@ -135,12 +135,12 @@
     },
     {
       "name": "名醫健康專搜",
-      "count": 8,
+      "count": 7,
       "status": "成功"
     },
     {
       "name": "影劇名人健康養生",
-      "count": 6,
+      "count": 4,
       "status": "成功"
     },
     {
@@ -284,56 +284,6 @@
       "rank": 2
     },
     {
-      "title": "冬至手腳冰冷別急著進補！中醫揭3種體質原因，喝對茶、按對穴才能暖身",
-      "title_zh": "冬至手腳冰冷別急著進補！中醫揭3種體質原因，喝對茶、按對穴才能暖身",
-      "title_original": "冬至手腳冰冷別急著進補！中醫揭3種體質原因，喝對茶、按對穴才能暖身",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMitANBVV95cUxNblZwaUJERUR0U3N1aUhPMElQc0hIdlRjTnU5SUR4TU1IVWtHNDZvNGlhYUJhVlpaTTdLRlZSUklKaXRLdWROZF9oT2owOHlXekhYbmF2R2FLTl9EUXhPUWM4SHZxdjdtT3JxYUQzdEMtek5EcXB3TnBxRE9lU1ZfWU94T3F0UkZlQU1SaWV2N2dBdEdUVUtMOV9oQnd5MzBQNFZ1d3IweVoyMmNfOGJYNF93eS1mcXF3SUFoZjAySTQwZm9ySG5hX3lNLXEzd2lQdGFiMERoYmJXWDVxYUdvYXVsV1g1OFFMX0FuWHpCcGFGM1J4dUZ3VnRUOTVTdTdOTnVCMGw4Y21CVkk3c2VWVTNWbUtJUFJNV1QzNGVjelVmT3NQZ2U0ODlWSnVEdU5qWUhPU1VsaWhBcHRoQzgtX3NYS0FsMXBVajd4SkhjdjBSelR0M2VPejhleUU3Qk96RzN6anpsSURkS3A4R3FvNVNob2xxM252TFRSTlE2dFNzS2dCdm8wMzJjeHRHZTJFcFlTdUdhMkhuU0dqZEF3d281aVh0bWNvQXlGeG9LbWVMclBB?oc=5",
-      "source": "中醫養生・穴道食療專搜・Yahoo新聞",
-      "lang": "zh",
-      "published_at": "2026-12-21T09:41:03+08:00",
-      "published_display": "12/21 09:41",
-      "stars": 5,
-      "score": 16.5,
-      "matched_categories": [
-        "反常識禁忌與錯誤養生",
-        "當令節氣與實用食譜",
-        "飲食營養與保健品",
-        "🎯 黃金解方公式",
-        "當令節氣（冬至）"
-      ],
-      "matched_keywords": [
-        "醫揭",
-        "暖身",
-        "茶",
-        "進補"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [
-        {
-          "source": "ETtoday 健康雲",
-          "title": "手腳冰冷不一定是虛寒 中醫揭3種體質：補錯恐上火",
-          "url": "https://health.ettoday.net/news/3292237"
-        },
-        {
-          "source": "康健雜誌・康健雜誌",
-          "title": "冬至手腳冰冷怎麼辦？中醫教你喝對3款茶飲、按對7個穴位",
-          "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5RLXVQMk50Mm83OEw2aGZtd2dKMFdZM2hrSURfRGtGUU85TGZGb1VCY3NLSkNBSUYtSElMQU94dlFTSTlEeldjdlI2b3RRWEdqd2NabWNGbW4?oc=5"
-        }
-      ],
-      "other_sources": [
-        "ETtoday 健康雲",
-        "康健雜誌・康健雜誌"
-      ],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 3
-    },
-    {
       "title": "看牙醫竟能發現糖尿病、睡眠呼吸中止症警訊？嘴巴透露的6大健康線索",
       "title_zh": "看牙醫竟能發現糖尿病、睡眠呼吸中止症警訊？嘴巴透露的6大健康線索",
       "title_original": "看牙醫竟能發現糖尿病、睡眠呼吸中止症警訊？嘴巴透露的6大健康線索",
@@ -367,7 +317,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 4
+      "rank": 3
     },
     {
       "title": "飲食、運動誰最降血脂？醫揭「1關鍵」 膽固醇忽高忽低更危險",
@@ -407,7 +357,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 5
+      "rank": 4
     },
     {
       "title": "心血管風險別只看血糖血脂！AHA揭男女不同警訊：孕期、勃起功能都要留意",
@@ -446,7 +396,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 6
+      "rank": 5
     },
     {
       "title": "「這節目」又一歌手亡 40歲伍佳麗乳癌逝！發病時已中晚期 醫揭多活6年的祕密",
@@ -479,7 +429,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 7
+      "rank": 6
     },
     {
       "title": "護腎食物｜日本名醫推9大護腎食材 降三高改善腎功能",
@@ -507,6 +457,45 @@
       "academic_capped": false,
       "suggested_department_id": 7,
       "suggested_department_name": "泌尿腎臟",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 7
+    },
+    {
+      "title": "冬至養生別踩雷！運動掌握3大原則、湯圓減糖少油 降低心血管負擔",
+      "title_zh": "冬至養生別踩雷！運動掌握3大原則、湯圓減糖少油 降低心血管負擔",
+      "title_original": "冬至養生別踩雷！運動掌握3大原則、湯圓減糖少油 降低心血管負擔",
+      "summary": "【健康醫療網／記者陳靖安報導】冬季氣溫驟降，早晚溫差大，血管容易收縮、血壓升高，運動及飲食都要留意心血管負擔。國民健康署提醒，冬季運動應做好保暖、充分暖身及適時補水，若出現胸悶、胸痛或呼吸困難等症狀，應立即停止運動。而隨著冬至將至，享用湯圓也要注意減糖、少油及主食替換，避免攝取過多熱量及醣類。 冬季清晨路跑重保暖、暖身…",
+      "link": "https://tw.news.yahoo.com/%E5%86%AC%E8%87%B3%E9%A4%8A%E7%94%9F%E5%88%A5%E8%B8%A9%E9%9B%B7-%E9%81%8B%E5%8B%95%E6%8E%8C%E6%8F%A13%E5%A4%A7%E5%8E%9F%E5%89%87-%E6%B9%AF%E5%9C%93%E6%B8%9B%E7%B3%96%E5%B0%91%E6%B2%B9-%E9%99%8D%E4%BD%8E%E5%BF%83%E8%A1%80%E7%AE%A1%E8%B2%A0%E6%93%94-090000835.html",
+      "source": "Yahoo 奇摩健康",
+      "lang": "zh",
+      "published_at": "2026-12-21T09:00:00+08:00",
+      "published_display": "12/21 09:00",
+      "stars": 5,
+      "score": 13.6,
+      "matched_categories": [
+        "小症狀大反轉與視覺警訊",
+        "當令節氣與實用食譜",
+        "三高心血管與慢性病",
+        "飲食營養與保健品",
+        "🎯 黃金解方公式",
+        "當令節氣（冬至）"
+      ],
+      "matched_keywords": [
+        "胸悶",
+        "暖身",
+        "血管",
+        "血壓",
+        "養生",
+        "飲食"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -549,40 +538,84 @@
       "rank": 9
     },
     {
-      "title": "睡前吃東西、飯後久坐會得大腸癌嗎？名醫：沒有證據",
-      "title_zh": "睡前吃東西、飯後久坐會得大腸癌嗎？名醫：沒有證據",
-      "title_original": "睡前吃東西、飯後久坐會得大腸癌嗎？名醫：沒有證據",
-      "summary": "睡前吃東西、飯後坐著不動，真的會增加大腸癌風險嗎？許多人擔心，晚餐吃得太晚、睡前吃宵夜，甚至吃飽後坐著滑手機，都可能讓大腸癌找上門。究竟這些生活習慣與癌症有沒有直接關聯？中天新聞節目《小麥的健康筆記》邀請健康診所院長、肝膽腸胃科名醫林峰年醫師，深入解析大腸癌風險因子，破解常見健康迷思。林峰年指出，大腸癌的發生與基因、家…",
-      "link": "https://tw.news.yahoo.com/%E7%9D%A1%E5%89%8D%E5%90%83%E6%9D%B1%E8%A5%BF-%E9%A3%AF%E5%BE%8C%E4%B9%85%E5%9D%90%E6%9C%83%E5%BE%97%E5%A4%A7%E8%85%B8%E7%99%8C%E5%97%8E-%E5%90%8D%E9%86%AB-%E6%B2%92%E6%9C%89%E8%AD%89%E6%93%9A-063525308.html",
-      "source": "Yahoo 奇摩健康",
+      "title": "手腳冰冷不一定是虛寒 中醫揭3種體質：補錯恐上火",
+      "title_zh": "手腳冰冷不一定是虛寒 中醫揭3種體質：補錯恐上火",
+      "title_original": "手腳冰冷不一定是虛寒 中醫揭3種體質：補錯恐上火",
+      "summary": "近日氣溫下降，不少人開始出現手腳冰冷的情況，甚至冷到手腳麻木、影響睡眠。中醫師提醒，手腳冰冷不一定都是體質虛寒，臨床上可分為陽虛、氣血不足及肝鬱氣滯3種類型，若沒有辨明體質就盲目進補，恐怕不但無法改善，還可能越補越上火，建議依個人體質選擇適合的茶飲調養。 《詳全文...》",
+      "link": "https://health.ettoday.net/news/3292237",
+      "source": "ETtoday 健康雲",
       "lang": "zh",
-      "published_at": "2026-12-21T06:35:25+08:00",
-      "published_display": "12/21 06:35",
+      "published_at": "2026-12-21T11:06:00+08:00",
+      "published_display": "12/21 11:06",
       "stars": 5,
       "score": 12.1,
       "matched_categories": [
-        "名人健康、養生與病逝",
-        "癌症防治與案例",
-        "居家日用、醫美與迷思破解",
-        "飲食營養與保健品"
+        "反常識禁忌與錯誤養生",
+        "當令節氣與實用食譜",
+        "飲食營養與保健品",
+        "心理與睡眠困擾",
+        "🎯 黃金解方公式"
       ],
       "matched_keywords": [
-        "名醫",
-        "大腸癌",
-        "癌症",
-        "迷思",
-        "晚餐"
+        "醫揭",
+        "茶飲",
+        "茶",
+        "進補",
+        "睡眠"
       ],
       "academic_capped": false,
-      "suggested_department_id": 5,
-      "suggested_department_name": "血液腫瘤",
+      "suggested_department_id": 12,
+      "suggested_department_name": "精神科",
+      "merged_sources": [
+        {
+          "source": "中醫養生・穴道食療專搜・maygoddejia.com.tw",
+          "title": "冬至進補別亂補！手腳冰冷分三型喝錯恐上火",
+          "url": "https://news.google.com/rss/articles/CBMisgJBVV95cUxQcmlGZUNqaXZRcENXamlsYW1fRWVPVENCMjNkN0NnZ1ZwYXFTZi0xLUhjWV8xaUlEZUxrSmZRbEhROUFlLTUweUpkSFp6YUgtcll1VzZtc3FIdWR2TU10dGJheG11Rnlwa1pqSTlSLUVpVjhIbWRhdzJKMW92S0dPRXhfcDluSFZ3ZVREQjBOb244M0JTMUNCZnJ2ZXhQdmxHMHpLX3hkUVlRcEVadXZTSWlDYlNwck5UMFpqYmgxNTlfblAzSk5hU1pqd3RZMGNLNUNERlBtckNIcy1pVmJPSjRUNUVlNVBGdTdfV2UzR0NWTHZ3YzI2WnZ3ZUFnYlRBWnpYSzdFdGtqdUFpVzRDaGZ3YzgtSGJ1dWYwSm9fN0JITVhoZmZDRzJSTjI0Z2lqZ0E?oc=5"
+        }
+      ],
+      "other_sources": [
+        "中醫養生・穴道食療專搜・maygoddejia.com.tw"
+      ],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 10
+    },
+    {
+      "title": "長照扛出病／半癱父噎成植物人又遇母失智 女星重度憂鬱一度想不開",
+      "title_zh": "長照扛出病／半癱父噎成植物人又遇母失智 女星重度憂鬱一度想不開",
+      "title_original": "長照扛出病／半癱父噎成植物人又遇母失智 女星重度憂鬱一度想不開",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBmUTZfcFVkclFUUk1yTFZYRnRaZk0tUFUtS1BJdGJyM3VXaVZ6emlHbHpIY0VkYmZvWXJRX1lvTV9feWVTT1ZyYmsyZU5WMEJyWEh5TlloOU5mcVk?oc=5",
+      "source": "台灣健康焦點・鏡週刊Mirror Media",
+      "lang": "zh",
+      "published_at": "2026-12-22T06:28:58+08:00",
+      "published_display": "12/22 06:28",
+      "stars": 5,
+      "score": 12.0,
+      "matched_categories": [
+        "名人健康、養生與病逝",
+        "失智與神經退化",
+        "銀髮與親子健康",
+        "心理與睡眠困擾"
+      ],
+      "matched_keywords": [
+        "女星",
+        "失智",
+        "長照",
+        "憂鬱"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 4,
+      "suggested_department_name": "神經內外科",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 10
+      "rank": 11
     },
     {
       "title": "58歲生日才喊「好好愛自己」！《紅樓夢》女星乳癌病逝 曾替尪還千萬債",
@@ -613,16 +646,22 @@
           "source": "影劇名人健康養生・女人我最大",
           "title": "《紅樓夢》女星驚傳乳癌病逝享年58歲！昔為夫還千萬債務耗9年淚訴：為什麼要堅持",
           "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBxMGN6Y1BzWDdoMkxBTVNkaVE5dVZhVnFXT0ZyWFJzSThXWDZMY196bUp0N21BSkwtT080dWgyTmpHODI3czJPZXVxb3lVdE8tX2RCUXpIcXY?oc=5"
+        },
+        {
+          "source": "影劇名人健康養生・Yahoo新聞",
+          "title": "《紅樓夢》女星乳腺癌逝！昔替尪扛千萬債務 享年58歲",
+          "url": "https://news.google.com/rss/articles/CBMiygJBVV95cUxNTnJsRUFIaXM1NWFMWDd6Q1VSYWJOQzZkaVJjWHFIOHRxMUVUazdaTVlYTzh0bGRzNlREMjRFc1BubEJJUm5NYnB0UnZWWHdWX1hpbUg1MkhESlRjN2xpeG90RldiWklaNUNXQ3JUd0x4ZGVFOXNWcHM1V0tNZzFTMFBreHV0bl9PdHkwR2JYVUVIYWFWTG1HM3pBMlN1SDdqOGxONDM5blRZTEN0eW13U1pSRVFZR2VON3hqVWhRbzlvMFlMMjA0NVlFTFl3anZPMzRUalBkNy1OZGV3a21keWxZQko4VUJXNVJ2aFg3OWpMaEhxWDRBV29KZ3ktaGRzR0RhZmdTeXMyWWVTaXdJUHdqNUxYdWZzVk5xR1ZGREc3bFI1S0NvZGRVNFNBNDF3YUYtczgzOGw5cjFXb3ZoV3I4TW5oWHlnN3c?oc=5"
         }
       ],
       "other_sources": [
-        "影劇名人健康養生・女人我最大"
+        "影劇名人健康養生・女人我最大",
+        "影劇名人健康養生・Yahoo新聞"
       ],
       "stance": null,
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 11
+      "rank": 12
     },
     {
       "title": "海綿用到發黑！養生婦竟急性腎損傷 醫揭家中「2物」恐藏致病菌",
@@ -664,7 +703,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 12
+      "rank": 13
     },
     {
       "title": "51歲男患晚期肝癌腫瘤13cm大 靠治療兼吃1種平民蔬菜 隔年腫瘤全消失",
@@ -698,7 +737,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 13
+      "rank": 14
     },
     {
       "title": "起床第一步最明顯 醫揭「足底筋膜炎」警訊3情況最危險",
@@ -730,7 +769,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 14
+      "rank": 15
     },
     {
       "title": "減脂肪肝不用餓肚子！研究：一個飲食調整，肝臟脂肪減少22%，血糖也好轉",
@@ -764,7 +803,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 15
+      "rank": 16
     },
     {
       "title": "減肥總是瘦不下來？營養師揭4大關鍵 別再盲目跟風",
@@ -799,7 +838,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 16
+      "rank": 17
     },
     {
       "title": "常吃核桃「糖尿病風險低53%」 哈佛研究揭2大可能原因",
@@ -836,7 +875,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 17
+      "rank": 18
     },
     {
       "title": "雞蛋1吃法暗藏「掉髮斷甲」危機！營養師提醒：阻礙維生素吸收",
@@ -871,7 +910,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 18
+      "rank": 19
     },
     {
       "title": "冬天睡不好不只是壓力大！中醫揭冬季失眠原因：日照不足、晚餐吃太飽都可能影響睡眠",
@@ -906,7 +945,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 19
+      "rank": 20
     },
     {
       "title": "70歲婦換膝怕痛！打針推拿白花錢 醫揭這技術「幾乎不痛」當晚能走",
@@ -937,7 +976,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 20
+      "rank": 21
     },
     {
       "title": "裝了心臟支架就安全了？李康生歷經中風、血管阻塞，醫揭不可忽視的健康風險",
@@ -969,14 +1008,14 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 21
+      "rank": 22
     },
     {
       "title": "喝綠茶真的能減肥？《此刻的生活》唐嫣養生秘訣，日本營養師公開5大飲茶觀念",
       "title_zh": "喝綠茶真的能減肥？《此刻的生活》唐嫣養生秘訣，日本營養師公開5大飲茶觀念",
       "title_original": "喝綠茶真的能減肥？《此刻的生活》唐嫣養生秘訣，日本營養師公開5大飲茶觀念",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE0xZ1Rpc2xFa05KcDVET3FveXkwUVZ2c2dZRXlSUmFTMXJSS01nU3dueG1WeTh5WXhraXpORHVQX1NJZ0VSMjFDdUFJc045TVpSWVA1c1BGelRYeENDbVlN0gFfQVVfeXFMTTFnVGlzbEVrTkpwNURPcW95eTBRVnZzZ1lFeVJSYVMxclJLTWdTd254bVZ5OHlZeGtpek5EdVBfU0lnRVIyMUN1QUlzTjlNWlJZUDVzUEZ6VFh4Q0NtWU0?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBNN1BmYUM0LWJ6eDJtb0g3WjR1TmNXZTZKQ2RPZHVZNjZWV1lhT0EwQlFUUnAtR2hSNTdnWjZjcmRPTmxFdzMtV1RZWlRZNUpSakJoR1ZZMGtCZ9IBX0FVX3lxTE0xZ1Rpc2xFa05KcDVET3FveXkwUVZ2c2dZRXlSUmFTMXJSS01nU3dueG1WeTh5WXhraXpORHVQX1NJZ0VSMjFDdUFJc045TVpSWVA1c1BGelRYeENDbVlN?oc=5",
       "source": "中醫養生・穴道食療專搜・udnSTYLE",
       "lang": "zh",
       "published_at": "2026-12-21T11:00:00+08:00",
@@ -1004,7 +1043,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 22
+      "rank": 23
     },
     {
       "title": "冰箱醬料放太久別再吃！醫揭過期沙茶醬藏毒 恐傷腎又致癌",
@@ -1036,7 +1075,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 23
+      "rank": 24
     },
     {
       "title": "咖啡喝冰的還是熱的？醫生揭「最佳飲用溫度」 2種喝法恐傷身",
@@ -1068,7 +1107,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 24
+      "rank": 25
     },
     {
       "title": "乳癌荷爾蒙治療解析 醫師揭Tamoxifen抑癌機轉",
@@ -1099,7 +1138,39 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 25
+      "rank": 26
+    },
+    {
+      "title": "降血壓別只盯鹽！研究證實：這種幾塊錢一斤的菜，有助降壓- 湖北日報新聞客戶端",
+      "title_zh": "降血壓別只盯鹽！研究證實：這種幾塊錢一斤的菜，有助降壓- 湖北日報新聞客戶端",
+      "title_original": "降血压别只盯盐！研究证实：这种几块钱一斤的菜，有助降压- 湖北日报新闻客户端",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ubGFOS3VUMzd2dDBJT3BQbFdBX0t0amdnVmt5U0lxekNETVJBdlNNaklSYXJZUHdlUHl0Vm4zZXhwSkIxaHdQaXpfN3NjSTNvTUlFdXVUUFlEQUVTVWc?oc=5",
+      "source": "生命時報・健康時報・湖北日報傳媒集團",
+      "lang": "zh-CN",
+      "published_at": "2026-12-20T18:02:33+08:00",
+      "published_display": "12/20 18:02",
+      "stars": 5,
+      "score": 8.5,
+      "matched_categories": [
+        "三高心血管與慢性病",
+        "居家日用、醫美與迷思破解",
+        "🎯 迷思反轉"
+      ],
+      "matched_keywords": [
+        "血壓",
+        "別只"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 27
     },
     {
       "title": "五星級酒店兒童浴缸側翻致9歲女童手指骨折，家長提起訴訟：事後女兒多次做噩夢，醫院診斷為心理焦慮狀態；酒店：浴缸已加固整改",
@@ -1132,7 +1203,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 26
+      "rank": 28
     },
     {
       "title": "61歲男子上班時發病次日死亡，未被認定工傷，家屬起訴稱「醫院明確告知已無搶救成功可能，放棄搶救屬無奈之舉」，一審判了",
@@ -1162,7 +1233,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 27
+      "rank": 29
     },
     {
       "title": "侯友宜養胃最愛：苦茶油麵線怎麼吃最好？營養師揭苦茶油吃法與選油3原則",
@@ -1188,78 +1259,6 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 28
-    },
-    {
-      "title": "《Can't Take My Eyes Off You》傳奇歌手Frankie Valli病逝享年92歲唯一在世隊友Bob Gaudio悼念",
-      "title_zh": "《Can't Take My Eyes Off You》傳奇歌手Frankie Valli病逝享年92歲唯一在世隊友Bob Gaudio悼念",
-      "title_original": "《Can't Take My Eyes Off You》傳奇歌手Frankie Valli病逝享年92歲唯一在世隊友Bob Gaudio悼念",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5RRHotMXJVYmdHQ21YaXY5alJudVl1VXJqOFU0UjlzYUhPT1B6NlRBMGk2Y24wRkROa0F6VFNSQ0JOMXVMTFF3UlhTT0x5MEdlX2tXejN1R0ExUzJ1ODZESllKRnhGdkI2TW5rQkV3?oc=5",
-      "source": "影劇名人健康養生・singtao.ca",
-      "lang": "zh",
-      "published_at": "2026-12-21T20:58:02+08:00",
-      "published_display": "12/21 20:58",
-      "stars": 4,
-      "score": 7.6,
-      "matched_categories": [
-        "名人健康、養生與病逝"
-      ],
-      "matched_keywords": [
-        "病逝",
-        "享年",
-        "歌手"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [
-        {
-          "source": "影劇名人健康養生・星島頭條",
-          "title": "《Can't Take My Eyes Off You》傳奇歌手Frankie Valli病逝 享年92歲 唯一在世隊友Bob Gaudio悼念",
-          "url": "https://news.google.com/rss/articles/CBMi6wJBVV95cUxPSUdhTXhxSDJtVzF3T05IRDJDaVNJSm90MGpDdk9naXJRYkQ2SzVoTHR2VVBuVGFxU1pjQ3pEeUxzX3YzcTVUb1RyS2ZEWGJIUE1qZm9NOGV5WlNSY3d2djhBTEV2SUJHaEdTOVAwQWZHSGU0UDM1di15OVBIU3J1LWIxY2FoVl9oSUhCX1V1RVpOYTNQb3RGS2lrVzg1UEg4VmhXNHlfQk9wZEkxMExWYWlfaV9iRzJfOGpxcm5wcHA5dHF2WHRxSEs3OXFPbEsyRkluRGk4UDJiNWl5V2ZOOWc0LVp0SHNWREs2cjZCQ0hueUVzWGltSUtFZ3dCWDRSMUVmaHdCYS14ZjRNenpYWVpHVE91RUJnRk5TNWg5SzNDbWRQNVBHLTlPcnlMOVRzaWN6bUhfUDJHS09rMTBoem0xelJ0QXBpbW41VFlBb1FkOV8wWnlEZXl2YW1LTmFNeVMxck1DN3JsclU?oc=5"
-        }
-      ],
-      "other_sources": [
-        "影劇名人健康養生・星島頭條"
-      ],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 29
-    },
-    {
-      "title": "圖片|這不是生啤酒或檸檬酸...糖尿病專家說，「可以幫助您減肥而不提高血糖水平的酒精類型」[與酒精互動的 3 種方式] - PRESIDENT Online｜画像 | 生ビールでもレモンサワーでもない…糖尿病専門医が｢血糖値を上げずに痩せる効果もある｣と話す\"お酒の種類\"【酒との付き合い3選】 - PRESIDENT Online（プレジデントオンライン）",
-      "title_zh": "圖片|這不是生啤酒或檸檬酸...糖尿病專家說，「可以幫助您減肥而不提高血糖水平的酒精類型」[與酒精互動的 3 種方式] - PRESIDENT Online",
-      "title_original": "画像 | 生ビールでもレモンサワーでもない…糖尿病専門医が｢血糖値を上げずに痩せる効果もある｣と話す\"お酒の種類\"【酒との付き合い3選】 - PRESIDENT Online（プレジデントオンライン）",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE44WHE2Y2dETUZDX1JtZFlXZmZIWkNXX2JoY3RNQzA1YzhxZGN5VjFtUlc0Y1J6TVJyTk1XTUtsVTJsbFBCaXNNTWFJNFk4Q1Q3MV9iMzROeEFkTW8?oc=5",
-      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
-      "lang": "ja",
-      "published_at": "2026-12-21T16:25:03+08:00",
-      "published_display": "12/21 16:25",
-      "stars": 4,
-      "score": 7.5,
-      "matched_categories": [
-        "三高心血管與慢性病",
-        "飲食營養與保健品",
-        "🎯 黃金解方公式"
-      ],
-      "matched_keywords": [
-        "糖尿病",
-        "血糖",
-        "減肥"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 8,
-      "suggested_department_name": "新陳代謝",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -1330,23 +1329,24 @@
       "rank": 32
     },
     {
-      "title": "58歲玉女歌手曝光！超正美女阿嬤帶孫 超狂凍齡「露纖腰宛如少女」",
-      "title_zh": "58歲玉女歌手曝光！超正美女阿嬤帶孫 超狂凍齡「露纖腰宛如少女」",
-      "title_original": "58歲玉女歌手曝光！超正美女阿嬤帶孫 超狂凍齡「露纖腰宛如少女」",
+      "title": "別只當零食吃，每天一個蘋果，從抗炎到護心都在起作用|蘋果_新浪新聞",
+      "title_zh": "別只當零食吃，每天一個蘋果，從抗炎到護心都在起作用|蘋果_新浪新聞",
+      "title_original": "别只当零食吃，每天一个苹果，从抗炎到护心都在起作用|苹果_新浪新闻",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5ZbElzRkpKdlZhNnM1Y2Q1WVlUaTh4T0V5SWpPbUU1UnNacHhKdHQtU1pJdy1MWXltWmVpWnBsaU9BaEc5Q0ZPUGlKQnJ0SmhjOGVMRWplN3NmZ9IBX0FVX3lxTFBhdmtRQXFiNHZHMURFREtBRlJJTHJhcjVpNml4ZDkxZ3ZJdEhlNF9DX0lwVGxUV1ZiVFNnd3Q4Zks2V0FCSEdZcWg4UTFWeWdjdlVudUdjSFlNckltWXZv?oc=5",
-      "source": "影劇名人健康養生・噓！星聞",
-      "lang": "zh",
-      "published_at": "2026-12-21T06:45:25+08:00",
-      "published_display": "12/21 06:45",
+      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE45aFZocVdzTkpYNExZNktPLTY2Y0VnMUdpcHFvME9fLWJ6eFBMMHl4dXdMaERYSjVkQm1nVmhoTmgzSzJ5emFvVHRkTVhpS0l1RHhFaGlQZkR4OUFRc1hSaGFaTQ?oc=5",
+      "source": "生命時報・健康時報・手機新浪網",
+      "lang": "zh-CN",
+      "published_at": "2026-12-21T21:30:00+08:00",
+      "published_display": "12/21 21:30",
       "stars": 4,
-      "score": 6.6,
+      "score": 7.0,
       "matched_categories": [
-        "名人健康、養生與病逝"
+        "居家日用、醫美與迷思破解",
+        "🎯 黃金解方公式",
+        "🎯 迷思反轉"
       ],
       "matched_keywords": [
-        "歌手",
-        "凍齡"
+        "別只"
       ],
       "academic_capped": false,
       "suggested_department_id": 1,
@@ -1358,6 +1358,37 @@
       "previous_date": null,
       "previous_title": null,
       "rank": 33
+    },
+    {
+      "title": "《Can't Take My Eyes Off You》傳奇歌手Frankie Valli病逝 享年92歲 唯一在世隊友Bob Gaudio悼念",
+      "title_zh": "《Can't Take My Eyes Off You》傳奇歌手Frankie Valli病逝 享年92歲 唯一在世隊友Bob Gaudio悼念",
+      "title_original": "《Can't Take My Eyes Off You》傳奇歌手Frankie Valli病逝 享年92歲 唯一在世隊友Bob Gaudio悼念",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMilgNBVV95cUxNNk84cTNCUXpsVE1zNEJ3aHBPS3JTQXpGZG1qVmszZVdXVUhXQ2dIbU55Z2wtV25ObGhYaElMUFVuZkFHaFVNWDVRY0RmNDE0NG0xWU41REt6MV9wZ1Q4b0kzQUdrV2JoTnRFRm1GR1k2WUxxTEMyZ09EMTVmVVk5ai16Tk5IV0pZdTJRY1Mxd0stVVpKUFlVX3hLd2NsTThkVnlfS2Q3ZkJaSkZqUWRwaDRXWkRsTFBuRk1ySzlrblZhVmF6dGpGRTJaRGNDNVhhQ2FCZjMxVjhDWWphODRVUFZnZjAtcUVob0lNVjhSZWlreUpGdzZud0ZpeWp6dHBzMmhzMFhKd1VkbDlLdTFwQXd4QWc5dWZzNEtjRFBMVmk3NVdjSUNtOHF3dEdEcDMzNGwyNG10eVpnd3E4SUdFOGtjVnFwQmVPMkxaSTNQVWFuSDMySkhJdXJxYzBGcXhjT2k2NHV3RGxFMU5Sd3VWeW1EREFGZVhyREM0MnlXVXFNQzNyYkk3dm1La3VwS3o2Q1dyWGRR0gGMAUFVX3lxTFBFNHlVSHR4TDVXMjIyZ3RENlRwSElTSG15d1E1SmhIRHp1cWtjR2s3aGFGUVc0OFVYcUkzVkY2cWQtQmpCVHB1MlI2NkFqaFliU2JvQjVQd05SMlVPRlNXMFUxckZLWHdUR1NKVURJenRVM19SMlJUQ0V2akRBNHdxZnVlMG40T3ZqNGx1?oc=5",
+      "source": "影劇名人健康養生・singtao.ca",
+      "lang": "zh",
+      "published_at": "2026-12-21T22:27:15+08:00",
+      "published_display": "12/21 22:27",
+      "stars": 4,
+      "score": 6.6,
+      "matched_categories": [
+        "名人健康、養生與病逝"
+      ],
+      "matched_keywords": [
+        "病逝",
+        "享年",
+        "歌手"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 34
     },
     {
       "title": "比含糖飲更毒！「它」喝來不甜 卻毀腎、傷腸道",
@@ -1388,7 +1419,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 34
+      "rank": 35
     },
     {
       "title": "佘詩曼媽媽離世｜陳欣健痛心落淚揭最後對話 葉子楣爆佘媽2個月前出院仍愛扮靚",
@@ -1418,37 +1449,38 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 35
+      "rank": 36
     },
     {
-      "title": "醫保局原局長向轄區某醫院撥一次錢就收一次好處費，默許、縱容該醫院違規使用醫保基金，獲刑三年六個月",
-      "title_zh": "醫保局原局長向轄區某醫院撥一次錢就收一次好處費，默許、縱容該醫院違規使用醫保基金，獲刑三年六個月",
-      "title_original": "医保局原局长向辖区某医院拨一次钱就收一次好处费，默许、纵容该医院违规使用医保基金，获刑三年六个月",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE83aDdiOFlvaW1Lek9TRGdibkY1UUdUWUh0MHU2TWRCcWRUTmxhMWdJTUZzUFphYVlkOVV4WnRZWHlCTDF2OTl1VFpKZTZFR000c0FHdnZWWUdiNmo3VlZPTQ?oc=5",
-      "source": "澎湃健康醫療・ThePaper.cn",
+      "title": "雷諾氏症手指遇冷發白刺痛如何做好日常防護與就醫判斷",
+      "title_zh": "雷諾氏症手指遇冷發白刺痛如何做好日常防護與就醫判斷",
+      "title_original": "雷诺氏症手指遇冷发白刺痛如何做好日常防护与就医判断",
+      "summary": "作者：遼瀋晴途生活｜標籤：手指、防護、血管、氏症",
+      "link": "https://www.sohu.com/a/1117987342_122956115",
+      "source": "搜狐健康",
       "lang": "zh-CN",
-      "published_at": "2026-12-21T18:26:07+08:00",
-      "published_display": "12/21 18:26",
+      "published_at": "2026-12-22T02:32:05+08:00",
+      "published_display": "12/22 02:32",
       "stars": 4,
       "score": 6.5,
       "matched_categories": [
-        "食安回收與民生警訊",
-        "🎯 黃金解方公式"
+        "小症狀大反轉與視覺警訊",
+        "三高心血管與慢性病"
       ],
       "matched_keywords": [
-        "違規"
+        "刺痛",
+        "血管"
       ],
       "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
+      "suggested_department_id": 4,
+      "suggested_department_name": "神經內外科",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 36
+      "rank": 37
     },
     {
       "title": "氣溫驟降35歲女手腳冰冷、失眠 中醫揪出「壓力」惹禍",
@@ -1479,28 +1511,30 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 37
+      "rank": 38
     },
     {
-      "title": "李力持痛失至親 91歲老父李標安然辭世 貼溫馨合照公開「悼慈父感言」",
-      "title_zh": "李力持痛失至親 91歲老父李標安然辭世 貼溫馨合照公開「悼慈父感言」",
-      "title_original": "李力持痛失至親 91歲老父李標安然辭世 貼溫馨合照公開「悼慈父感言」",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMixwNBVV95cUxPZEgxZGM1TllJQTQ5SGZlVkJXbkd1VFFkYmVKeC1MN25fYi1LS1hvMERGX1R3MGVXcGFjc3JvYUNIMmlOaWZCUHMtR0t0NnBZTFgwcEhYS3A1NWlfcnpuRUk0NTFWVEg4Z1g0M0tNWU1nZHBxeTBGUjlZNlJ1ZXlEakQwc3JyWnJjaHBrQmdaeDl6clNXUkxIVHhGU3hxVnhUOGFhcDJxUnhBbXZOZ1BYT2Y5VnNDemFJS0tjcmdlZ0lLYmx3elpCbV9TR0pfclFjcmFjZ1VDTUU4MDZkMXpMVDgxenJCRkNlVzlHYjRNTV9rWVFScjZOUFRaMW5xcmZGMDZwcjJmUEpYUks2Zkc4M0puY2d5dGdSd0Z6ck50alZOWmJHeUVKcWlSNFU0dVJIYWVOZVBXNUJDdUJTaFpFZ2N0a0ZNVXlNZGRVNWJHX2E3YkdwMEZNcjlWNkNTOF9QSHg3VlFOb21BQXpsa2d3MTRFMXNtTk8yLUlMeEl0S3hTVG05dGszYV91ZW9NTDN4c2dJX2VuVklsUWtfRkptNUhHVE4zV2c5djlidms3Y1FJQWFFWm5XQWhPY0NJVlpUSmNqV05ncw?oc=5",
-      "source": "香港 TOPick・星島健康・星島頭條",
-      "lang": "zh",
-      "published_at": "2026-12-21T23:00:00+08:00",
-      "published_display": "12/21 23:00",
-      "stars": 4,
-      "score": 6.0,
+      "title": "廣泛使用的工具可能低估乳癌倖存者罹患心臟病的風險｜A widely used tool may underestimate heart disease risk among breast cancer survivors",
+      "title_zh": "廣泛使用的工具可能低估乳癌倖存者罹患心臟病的風險",
+      "title_original": "A widely used tool may underestimate heart disease risk among breast cancer survivors",
+      "summary": "通常用於預測患者患心臟衰竭、冠心病或中風的可能性的計算模型可能會低估…的風險。",
+      "link": "https://medicalxpress.com/news/2026-12-widely-tool-underestimate-heart-disease.html",
+      "source": "Medical Xpress",
+      "lang": "en",
+      "published_at": "2026-12-22T06:00:06+08:00",
+      "published_display": "12/22 06:00",
+      "stars": 3,
+      "score": 6.5,
       "matched_categories": [
-        "名人健康、養生與病逝"
+        "癌症防治與案例",
+        "三高心血管與慢性病"
       ],
       "matched_keywords": [
-        "辭世",
-        "痛失"
+        "乳癌",
+        "心臟病",
+        "中風"
       ],
-      "academic_capped": false,
+      "academic_capped": true,
       "suggested_department_id": 1,
       "suggested_department_name": "心臟腦血管",
       "merged_sources": [],
@@ -1509,7 +1543,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 38
+      "rank": 39
     },
     {
       "title": "這3種常見的睡眠習慣可能正在悄悄讓你的大腦老化｜These 3 common sleep habits may be quietly aging your brain",
@@ -1543,7 +1577,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 39
+      "rank": 40
     },
     {
       "title": "頭髮變少、指甲有橫溝是老化還是生病？專家：50歲後照鏡子多觀察4處，及早發現健康警訊",
@@ -1572,7 +1606,38 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 40
+      "rank": 41
+    },
+    {
+      "title": "心臟科醫評健康長壽5方法「只有2項拿滿分」：不是飲食和運動",
+      "title_zh": "心臟科醫評健康長壽5方法「只有2項拿滿分」：不是飲食和運動",
+      "title_original": "心臟科醫評健康長壽5方法「只有2項拿滿分」：不是飲食和運動",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE16Y21QOENuVEpqXy11MTlocWJKVVlfTTBDZUZDZEFnWWluWWJMR2NBWk42RENEWVFHbE9FcjJvR2hTYWYwdzVhQ2c2SDNVZkY5SDZacmMwUWJ0SC0tTi01TWFjVDc3WkVMSVE4NmhHallUZ9IBYkFVX3lxTE9vbjk4NFFneW5LNFZ2TkZzbno3WHh0OHgyR0lMWUpWamNfQkZVZk1KM1lzcGlBbUJTVFJBYXdKb2ZHQ0NtNUdaZXJ2cFVZSjNxcGRad1VjUHhkWHNRc1VvNW1B?oc=5",
+      "source": "台灣健康焦點・元氣網",
+      "lang": "zh",
+      "published_at": "2026-12-21T08:11:15+08:00",
+      "published_display": "12/21 08:11",
+      "stars": 3,
+      "score": 5.5,
+      "matched_categories": [
+        "數字清單與具體解方",
+        "飲食營養與保健品"
+      ],
+      "matched_keywords": [
+        "長壽",
+        "飲食"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 42
     },
     {
       "title": "隨著年齡的增長，肌肉流失可能意味著罹患失智症的風險增加 42%｜Losing muscle as you age could signal a 42% higher risk of dementia",
@@ -1603,7 +1668,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 41
+      "rank": 43
     },
     {
       "title": "生酮飲食能抑制被認為會助長「與老化相關發炎」的免疫細胞針對小鼠與人類的研究，為生酮飲食可能的抗老功效提供了線索",
@@ -1634,94 +1699,60 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 42
+      "rank": 44
     },
     {
-      "title": "堅果、腸道菌群與血糖：7738 人的一項研究，把「該吃什麼\"又往前推了一步",
-      "title_zh": "堅果、腸道菌群與血糖：7738 人的一項研究，把「該吃什麼\"又往前推了一步",
-      "title_original": "坚果、肠道菌群与血糖：7738 人的一项研究，把“该吃什么\"又往前推了一步",
-      "summary": "作者：健康控糖說｜標籤：什麼、配料表、&quot、腸道",
-      "link": "https://www.sohu.com/a/1117867605_122595500",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T18:46:22+08:00",
-      "published_display": "12/21 18:46",
+      "title": "更遵守國家飲食指南可以延長壽命嗎？加拿大的教訓｜Could greater adherence to national dietary guidelines extend life expectancy? Lessons from Canada",
+      "title_zh": "更遵守國家飲食指南可以延長壽命嗎？加拿大的教訓",
+      "title_original": "Could greater adherence to national dietary guidelines extend life expectancy? Lessons from Canada",
+      "summary": "我們怎樣才能延長預期壽命並減少過早死亡率？這個問題長期以來一直是公共衛生和生物醫學研究的核心。從營養...",
+      "link": "https://medicalxpress.com/news/2026-12-greater-adherence-national-dietary-guidelines.html",
+      "source": "Medical Xpress",
+      "lang": "en",
+      "published_at": "2026-12-22T03:20:04+08:00",
+      "published_display": "12/22 03:20",
       "stars": 3,
-      "score": 5.0,
+      "score": 5.5,
       "matched_categories": [
-        "三高心血管與慢性病",
+        "數字清單與具體解方",
         "飲食營養與保健品"
       ],
       "matched_keywords": [
-        "血糖",
-        "腸道"
+        "長壽",
+        "飲食",
+        "營養"
       ],
       "academic_capped": false,
-      "suggested_department_id": 3,
-      "suggested_department_name": "胃腸肝膽",
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 43
+      "rank": 45
     },
     {
-      "title": "即使睡眠時間相同 7 小時，您的生理時鐘也會發生 2.5 小時的變化…哈佛大學的研究揭示了一個比睡眠時間更重要的衡量標準 - PRESIDENT Online｜同じ7時間睡眠でも体内時計が2時間半ずれる…ハーバード大の研究で判明｢何時間寝たか｣より大事な物差し - PRESIDENT Online（プレジデントオンライン）",
-      "title_zh": "即使睡眠時間相同 7 小時，您的生理時鐘也會發生 2.5 小時的變化…哈佛大學的研究揭示了一個比睡眠時間更重要的衡量標準 - PRESIDENT Online",
-      "title_original": "同じ7時間睡眠でも体内時計が2時間半ずれる…ハーバード大の研究で判明｢何時間寝たか｣より大事な物差し - PRESIDENT Online（プレジデントオンライン）",
+      "title": "幼兒面臨這種高度傳染性病毒感染肺炎的風險。｜幼い子供たちは、この感染力の強いウイルスによる肺炎のリスクにさらされている。",
+      "title_zh": "幼兒面臨這種高度傳染性病毒感染肺炎的風險。",
+      "title_original": "幼い子供たちは、この感染力の強いウイルスによる肺炎のリスクにさらされている。",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8yRUNLV2tVWU9oTllFMk1OWVBCYktfMG9LZnJoYXJOVTZTVEo2Y0NwQnFVd1hLdDlDQjVJeFNWejJJdzdhM1otQ21vc1hQcGI3WVJhTGQ1MG8?oc=5",
-      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
+      "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxORGdDR3JvcV9NVjlaSzVwaTBfNXVrS1pmTVdvNWdkUUctSkV0Rnloa21nRzBPZkMyd3NEbEctNXR6X2doUXYwbHRMV1pvZVZhNjFmVDhjWEFIOEMyNFZhZkYwTjNuWDBPZFJvLTBoQ0ZEM3JzU0ZIZzVyM3pOOGM3OFpteDY2cV9Ia2hIcg?oc=5",
+      "source": "日本健康焦點・Vietnam.vn",
       "lang": "ja",
-      "published_at": "2026-12-21T18:00:00+08:00",
-      "published_display": "12/21 18:00",
+      "published_at": "2026-12-21T15:02:15+08:00",
+      "published_display": "12/21 15:02",
       "stars": 3,
-      "score": 5.0,
+      "score": 5.5,
       "matched_categories": [
-        "心理與睡眠困擾",
-        "醫學新知與研究",
-        "🎯 黃金解方公式"
+        "疫情與流行傳染病",
+        "銀髮與親子健康"
       ],
       "matched_keywords": [
-        "睡眠",
-        "研究揭"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 12,
-      "suggested_department_name": "精神科",
-      "merged_sources": [
-        {
-          "source": "日本養生醫訊（日經Gooday・President・Diamond）",
-          "title": "圖片|即使睡眠時間相同 7 小時，您的生理時鐘也會發生 2.5 小時的變化…哈佛大學研究表明，這比您睡了多少小時更重要 - PRESIDENT Online",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPZEdJdWJJMThIUkpfTi1VdlFBMktQQXBVTGROejltd185TWwzenliV1Y5aTJkb1VGdTd1dk1wR0VpR00wRS1yQ29URW1xcVJaRmt3c3JPQnNTZmkwYm8zdUdZOUlTMEJuX21zNVJfV0dOa21KUlkzN0g2OHE4Y014d3NmUGpkbnBVa0xhQV9kbDJZQWZyRkk2UUF6VmZzZkwzdGtyYU40LWFZM1pO?oc=5"
-        }
-      ],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 44
-    },
-    {
-      "title": "五色蔬果吃對護五臟！中醫揭黑豆補腎梨潤肺 三高患者慎吃1顏色",
-      "title_zh": "五色蔬果吃對護五臟！中醫揭黑豆補腎梨潤肺 三高患者慎吃1顏色",
-      "title_original": "五色蔬果吃對護五臟！中醫揭黑豆補腎梨潤肺 三高患者慎吃1顏色",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMipgNBVV95cUxQSlIzdDBMWVNMUDFYcmFKYzl3RmhidkYzNkthSmlyakRHU3lBZHJTcHNMdHpjTXo1ZExpMmJERTd6aXpyR2c5WVVLcTl1Y3hYQVRzdXJOakU5OU85UUppOHlzQTVKUzNmSk5qZ0JYZWdoLWpETnZlcFJ3LU0zNkhSWU1iSGQ1bDVrQTVxWXY1cmc1VGl1QkVQSThaZEQzMUp4QTNTa1lOWTNabDdMbUxHQXFUeHFoRnpTdk8xMkRxUzZaTmpjU2Vfd2lTbkxscW1jMWM5VFVsOVV4ZnEyM25pQ2YwUlFSRkd1cUVXM2NrMjNnaGQ3RkJjRUpfT09QejZtanh0VHpuLUFqZklJS1IyMzJqV1BSSkVwVGpHaDFBRnYwUUVHYmdMeDBtbmZBOVhQNHByVHVvLVI4dnRSa3Y1a2xLYzItMjJsU09OV21zYnBjWXB4c093SF9kUURPWUNMMFhKOXl3bE82TkUwLW9SOG9CS3lJN29ETm44ZWg4TE4tRWhRMEFLYXYtMlVHVE13RG1CNVFETDFTdWNWSkxmLUNuaGgtUQ?oc=5",
-      "source": "中醫養生・穴道食療專搜・香港01",
-      "lang": "zh",
-      "published_at": "2026-12-21T15:00:37+08:00",
-      "published_display": "12/21 15:00",
-      "stars": 3,
-      "score": 5.0,
-      "matched_categories": [
-        "反常識禁忌與錯誤養生"
-      ],
-      "matched_keywords": [
-        "醫揭"
+        "病毒",
+        "肺炎",
+        "幼兒"
       ],
       "academic_capped": false,
       "suggested_department_id": 6,
@@ -1732,7 +1763,36 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 45
+      "rank": 46
+    },
+    {
+      "title": "《東周刊》揭秘密吊「聰明針」 鄧凱文直認：藝人要有內涵",
+      "title_zh": "《東周刊》揭秘密吊「聰明針」 鄧凱文直認：藝人要有內涵",
+      "title_original": "《東周刊》揭秘密吊「聰明針」 鄧凱文直認：藝人要有內涵",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMikwNBVV95cUxOY3dlejNMY2hNNFVZUDlIa0IwaE85WUxyWnZBTmMzUldFN004U3JFR3lLZXM3b1Y0T04tR3BpVDJOaTYxWWdOZk0zY19fSnpJRHJGcm1XT2NGOVN2QmE2ZWZuSkdpR2s0bkgtanNneHhPSGk1N0RoNFlZdms5VU1GSDd2QW9WVEZBenlkZzdOYWJESEhEXzFiM21wdzVHUGxFbi1GQjFra0o1VXNjeTFXRHBCN2t0bHZURHkyQ3ZFMU1HZ3R6VXZWZXBHcG5LRklrMXIxdEI3YWRGcHZKVmYtUndaSktabFBKeHFVLXRMcEhQT2Z6TWVvSXY2VlB5aFRZTWtMME5nN3MwTXRuTGZabS1TV2FZeXExUmEtaWlWT3ZVY0dJcjNVNlNoZ2RJa2FHSDhLOWxFbUlMdUNBdlpmV2FpT2ZFV0hibm9tOTNGd0Qtd05ZdXZrZEU4V1BVdEpIVFBoVnhVZlE4NGdqWmhubzAzRHZmQlQ5NEUzRHRqQ2Nkc2UyWXk1VDNnWmZtQUZ3UWJR?oc=5",
+      "source": "香港 TOPick・星島健康・星島頭條",
+      "lang": "zh",
+      "published_at": "2026-12-22T03:00:00+08:00",
+      "published_display": "12/22 03:00",
+      "stars": 3,
+      "score": 5.0,
+      "matched_categories": [
+        "名人健康、養生與病逝"
+      ],
+      "matched_keywords": [
+        "藝人"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 47
     },
     {
       "title": "佘詩曼媽媽離世｜佘媽與古媽、冬嬸組最強星媽團 阿佘多謝陪伴 君如媽赴飯局缺Lily相伴",
@@ -1755,65 +1815,6 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 46
-    },
-    {
-      "title": "聰明的病人在檢查室裡的對話完全不同…和田英樹醫生說「請原諒我」的典型病人【3名醫生的誠實想法】 - PRESIDENT Online｜賢い患者は診察室での会話がまったく違う…医師･和田秀樹が｢ご容赦願いたい｣という患者の典型【医者の本音3選】 - PRESIDENT Online（プレジデントオンライン）",
-      "title_zh": "聰明的病人在檢查室裡的對話完全不同…和田英樹醫生說「請原諒我」的典型病人【3名醫生的誠實想法】 - PRESIDENT Online",
-      "title_original": "賢い患者は診察室での会話がまったく違う…医師･和田秀樹が｢ご容赦願いたい｣という患者の典型【医者の本音3選】 - PRESIDENT Online（プレジデントオンライン）",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBmRi1tVWxEeUU5S3FlUS1oTUxWOGRvZi1SWFY1MGViNnl1eUhLZ0lvUjB5UXBnV0llSEw2X00yVUh0VGlDWTE0Z3E3Rm5DME1weS1jY0pjMDA?oc=5",
-      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
-      "lang": "ja",
-      "published_at": "2026-12-21T19:00:00+08:00",
-      "published_display": "12/21 19:00",
-      "stars": 3,
-      "score": 5.0,
-      "matched_categories": [
-        "名人健康、養生與病逝"
-      ],
-      "matched_keywords": [
-        "名醫"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 47
-    },
-    {
-      "title": "好膽固醇太低、骨頭竟會跟著變差？最新14萬人研究告訴你真相",
-      "title_zh": "好膽固醇太低、骨頭竟會跟著變差？最新14萬人研究告訴你真相",
-      "title_original": "好膽固醇太低、骨頭竟會跟著變差？最新14萬人研究告訴你真相",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE1xNDV4SkZ6cHNHdm1IMHVWR0xvb3pILUpaM1ZlSkJzZVBnamZISWtYdVk2a1lxdEt0OTBFTGpzXzhGY0VkZTl4ektTREpsUXNEOXk3Q1cwREVVa0V0ZTdyN2dNQQ?oc=5",
-      "source": "名醫健康專搜・TVBS 健康2.0",
-      "lang": "zh",
-      "published_at": "2026-12-20T06:40:00+08:00",
-      "published_display": "12/20 06:40",
-      "stars": 3,
-      "score": 4.6,
-      "matched_categories": [
-        "三高心血管與慢性病",
-        "🎯 大數據有感"
-      ],
-      "matched_keywords": [
-        "膽固醇"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 8,
-      "suggested_department_name": "新陳代謝",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -1885,24 +1886,22 @@
       "rank": 50
     },
     {
-      "title": "Q：基因分析將 14 個基因與先天性心臟病聯繫起來，其中包括四個新候選基因｜Q&A: Genetic analysis ties 14 genes to congenital heart defects, including four new candidates",
-      "title_zh": "Q：基因分析將 14 個基因與先天性心臟病聯繫起來，其中包括四個新候選基因",
-      "title_original": "Q&A: Genetic analysis ties 14 genes to congenital heart defects, including four new candidates",
-      "summary": "揭示心臟缺陷的遺傳原因就像大海撈針一樣。奧爾登堡大學人類遺傳學研究人員...",
-      "link": "https://medicalxpress.com/news/2026-12-qa-genetic-analysis-genes-congenital.html",
-      "source": "Medical Xpress",
-      "lang": "en",
-      "published_at": "2026-12-21T23:40:06+08:00",
-      "published_display": "12/21 23:40",
+      "title": "圖片|一個月夥食費2萬日元，為了買車搬家兩次…年收入500萬日元的20多歲上班族如何買下2000萬日元的法拉利 - PRESIDENT Online｜画像 | 食費は月2万円､車のために2度引っ越し…｢年収500万円｣の20代会社員女性が2000万円のフェラーリを買えたワケ - PRESIDENT Online（プレジデントオンライン）",
+      "title_zh": "圖片|一個月夥食費2萬日元，為了買車搬家兩次…年收入500萬日元的20多歲上班族如何買下2000萬日元的法拉利 - PRESIDENT Online",
+      "title_original": "画像 | 食費は月2万円､車のために2度引っ越し…｢年収500万円｣の20代会社員女性が2000万円のフェラーリを買えたワケ - PRESIDENT Online（プレジデントオンライン）",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBLWmUtdWY5UGZKTzFKZGpBeHBONDlILUV0LUNGZ0dPX1hHY1U2bFVCZUxaYmptUDVrb084dFRHS0I3T0x3RUdGekd3dk9TOXRzV2FteFdsam5JTHM?oc=5",
+      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
+      "lang": "ja",
+      "published_at": "2026-12-22T06:02:33+08:00",
+      "published_display": "12/22 06:02",
       "stars": 3,
       "score": 4.5,
       "matched_categories": [
-        "三高心血管與慢性病",
+        "真人病例情境",
         "🎯 黃金解方公式"
       ],
-      "matched_keywords": [
-        "心臟病"
-      ],
+      "matched_keywords": [],
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心臟腦血管",
@@ -2173,26 +2172,26 @@
       "rank": 59
     },
     {
-      "title": "預防肺結核有方法，注意通風戴口罩遠離久咳盜汗的困擾難受",
-      "title_zh": "預防肺結核有方法，注意通風戴口罩遠離久咳盜汗的困擾難受",
-      "title_original": "预防肺结核有方法，注意通风戴口罩远离久咳盗汗的困扰难受",
-      "summary": "作者：邦迪健康網｜標籤：防護、治療、症狀、傳播",
-      "link": "https://www.sohu.com/a/1110472764_122965615",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T19:06:51+08:00",
-      "published_display": "12/21 19:06",
+      "title": "隨著 Xofluza 顆粒的出現，藥師應該注意什麼｜ゾフルーザ顆粒の登場で薬剤師が注意すべきこと",
+      "title_zh": "隨著 Xofluza 顆粒的出現，藥師應該注意什麼",
+      "title_original": "ゾフルーザ顆粒の登場で薬剤師が注意すべきこと",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNdEhjMEJqaGVyZWxkNUdjY3FrNGNRczl4TXJaOUVxQk8xUzQ5RnY0QVJMaXpvNVFnRERlTnU3MDRTRTAtdnN6elFFUkNpUG1FT2RkRWpBWkU4OERSU1NXeWZWSXhkcUJudDluQnJBRnV3M2lHWXVnREkxSUxwUXlBUzJDbFp4UEF4NFE?oc=5",
+      "source": "日本健康焦點・日経メディカル",
+      "lang": "ja",
+      "published_at": "2026-12-22T05:45:01+08:00",
+      "published_display": "12/22 05:45",
       "stars": 3,
       "score": 4.0,
       "matched_categories": [
-        "身體微小異狀與生活現象解謎"
+        "居家日用、醫美與迷思破解"
       ],
       "matched_keywords": [
-        "久咳"
+        "藥師"
       ],
       "academic_capped": false,
-      "suggested_department_id": 6,
-      "suggested_department_name": "胸腔感染",
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -2202,28 +2201,26 @@
       "rank": 60
     },
     {
-      "title": "家福村衛生院正在為孩子們接種肺炎球菌疫苗。｜ジアフー村の保健所では、子供たちに肺炎球菌ワクチンを接種している。",
-      "title_zh": "家福村衛生院正在為孩子們接種肺炎球菌疫苗。",
-      "title_original": "ジアフー村の保健所では、子供たちに肺炎球菌ワクチンを接種している。",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNY1dkNXE5aWU0ZGdlN21uZ09DakRtNFVINUIyU3dRVHJ2emIzdjNueTZUVk11WWJpMXNMVE9id2lFd1pXUkpTNDc1ZVNmME5Xc0VPcUoxYUdseFQ3WDVUZUd1S0lNZkhSTWFyaGR2YWY0Mm5tNFhvaEluRHpwTWM5MFFFX1FJRzU4U1c1SlQyNA?oc=5",
-      "source": "日本健康焦點・Vietnam.vn",
-      "lang": "ja",
-      "published_at": "2026-12-21T18:52:42+08:00",
-      "published_display": "12/21 18:52",
+      "title": "贛州醫美機構前十怎麼看，本地求美決策與科室能力盤點",
+      "title_zh": "贛州醫美機構前十怎麼看，本地求美決策與科室能力盤點",
+      "title_original": "赣州医美机构前十怎么看，本地求美决策与科室能力盘点",
+      "summary": "作者：醫美大眾科普1｜標籤：方案、美容、機構、皮膚",
+      "link": "https://www.sohu.com/a/1117989116_122895500",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T02:33:44+08:00",
+      "published_display": "12/22 02:33",
       "stars": 3,
       "score": 4.0,
       "matched_categories": [
-        "疫情與流行傳染病",
-        "醫學新知與研究"
+        "居家日用、醫美與迷思破解"
       ],
       "matched_keywords": [
-        "肺炎",
-        "疫苗"
+        "醫美"
       ],
       "academic_capped": false,
-      "suggested_department_id": 6,
-      "suggested_department_name": "胸腔感染",
+      "suggested_department_id": 11,
+      "suggested_department_name": "耳鼻喉眼牙皮膚",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -2233,30 +2230,26 @@
       "rank": 61
     },
     {
-      "title": "冬季房顫、跌倒、兒童咳嗽高發！安徽多學科專家送上防護指南",
-      "title_zh": "冬季房顫、跌倒、兒童咳嗽高發！安徽多學科專家送上防護指南",
-      "title_original": "冬季房颤、跌倒、儿童咳嗽高发！安徽多学科专家送上防护指南",
-      "summary": "作者：央廣網｜標籤：學科、防護、睡眠、疫苗",
-      "link": "https://www.sohu.com/a/1117907121_362042",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T20:53:21+08:00",
-      "published_display": "12/21 20:53",
+      "title": "網傳黎智英入院 消息指有在囚人士疑肝臟發炎 情況穩定",
+      "title_zh": "網傳黎智英入院 消息指有在囚人士疑肝臟發炎 情況穩定",
+      "title_original": "網傳黎智英入院 消息指有在囚人士疑肝臟發炎 情況穩定",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxORlNiU29Qd180aUtOampUWFRTSTFKS2QwV2dwOWJySlZGMEhUSXNYdXlTUVZwOTVEUU1JYUNFMGtjdzB5ZkxZczNNekJ4c1ZZVjVfLVFVOXRjYnk3Q2tVaUhGT3BxaTY0dGdfeEJESGdwQ0N6cU52QUpaRmRmYlgtZTZBQVM3YVhPamNXZXVDTjBaMkRMVXJtV01zeVltUE14VmlfaVlJU0dmYTlRVy1TWV9pSVlyXzFtclhNT2RRM2VQbkZEZndfdDkzbWs4WFFGVHhNYkZUN0tVOVdPMktOM2JBaURXVU5uSlRRVVJtaVUxYWhpNlNkMTlnWmZxN2dycWdsbVZMYWJKZkZkeTcxRGNHNGItc01odkI2b2dZSk5PUUZOQ1hqUmVjQk9lYmMxLVJHdTFXdHFRS2V2TTBIUjl0akJsTzYxX0lzWmNUeFBRbUVEZWlRNmVKUkk5NnljeWE0dGNxZHVwaFNIVEM0YVZPZ1JoUmto?oc=5",
+      "source": "香港 TOPick・星島健康・星島頭條",
+      "lang": "zh",
+      "published_at": "2026-12-22T01:45:35+08:00",
+      "published_display": "12/22 01:45",
       "stars": 3,
-      "score": 3.8,
+      "score": 4.0,
       "matched_categories": [
-        "銀髮與親子健康",
-        "心理與睡眠困擾",
-        "醫學新知與研究"
+        "居家日用、醫美與迷思破解"
       ],
       "matched_keywords": [
-        "兒童",
-        "睡眠",
-        "疫苗"
+        "網傳"
       ],
       "academic_capped": false,
-      "suggested_department_id": 6,
-      "suggested_department_name": "胸腔感染",
+      "suggested_department_id": 3,
+      "suggested_department_name": "胃腸肝膽",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -2322,6 +2315,66 @@
       "rank": 64
     },
     {
+      "title": "停經後女性多運動，深層睡眠可能增加！214人研究揭開運動與睡眠關聯！",
+      "title_zh": "停經後女性多運動，深層睡眠可能增加！214人研究揭開運動與睡眠關聯！",
+      "title_original": "停經後女性多運動，深層睡眠可能增加！214人研究揭開運動與睡眠關聯！",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE9EeVBsZVI2QlZwVzNPM1JmWEFCSFczRVh1c3l3eGNPeFhIZGxoaVJYeFVuZlBvY2NoNVl4UFM2UHI3UUc1ZjF0MHpzWmw?oc=5",
+      "source": "台灣健康焦點・JUKSY 街星",
+      "lang": "zh",
+      "published_at": "2026-12-22T04:01:35+08:00",
+      "published_display": "12/22 04:01",
+      "stars": 3,
+      "score": 3.5,
+      "matched_categories": [
+        "心理與睡眠困擾",
+        "醫學新知與研究"
+      ],
+      "matched_keywords": [
+        "睡眠",
+        "研究揭"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 12,
+      "suggested_department_name": "精神科",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 65
+    },
+    {
+      "title": "一名35歲的女性「因癌症只剩下半年生命」，而她的女兒已經17歲了。 「我想為因預算限製而失去的生命做點什麼。」總統接受了癌症預防的挑戰，以及他的新業務將保護他的員工的生命（智者的選擇繼承）｜35歳女性が「がんで余命半年」娘は17歳 「予算の都合で失われる命を何とかしたい」がん予防に挑む社長、従業員の命を守る新事業とは（賢者の選択サクセッション）",
+      "title_zh": "一名35歲的女性「因癌症只剩下半年生命」，而她的女兒已經17歲了。 「我想為因預算限製而失去的生命做點什麼。」總統接受了癌症預防的挑戰，以及他的新業務將保護他的員工的生命（智者的選擇繼承）",
+      "title_original": "35歳女性が「がんで余命半年」娘は17歳 「予算の都合で失われる命を何とかしたい」がん予防に挑む社長、従業員の命を守る新事業とは（賢者の選択サクセッション）",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE1rczY1ZE1mdWhQVUltbFN0QmVvZE5OTV9qbDZkT3poYzV0OXlFNkwzZVpSWmVNemJ4cWtpbVFWQmdUUW9sT1lFSjdORllQaXhCc0dQWkpMYUd1azdydnFFd1FCVTR1MUctLVRSOVNsWURUbWVaMHZtRlFRbjJuQmM?oc=5",
+      "source": "日本健康焦點・Yahoo!ニュース",
+      "lang": "ja",
+      "published_at": "2026-12-22T05:30:53+08:00",
+      "published_display": "12/22 05:30",
+      "stars": 3,
+      "score": 3.5,
+      "matched_categories": [
+        "癌症防治與案例"
+      ],
+      "matched_keywords": [
+        "癌症"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 5,
+      "suggested_department_name": "血液腫瘤",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 66
+    },
+    {
       "title": "德國研究團隊首度以PET影像辨識「殭屍細胞」，於胰臟癌患者身上獲得驗證",
       "title_zh": "德國研究團隊首度以PET影像辨識「殭屍細胞」，於胰臟癌患者身上獲得驗證",
       "title_original": "德國研究團隊首度以PET影像辨識「殭屍細胞」，於胰臟癌患者身上獲得驗證",
@@ -2348,14 +2401,14 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 65
+      "rank": 67
     },
     {
-      "title": "癌症資助計劃2026｜李嘉誠基金會推癌症資助計劃合資格可獲$5萬生活津貼即睇申請方法+申請時限",
-      "title_zh": "癌症資助計劃2026｜李嘉誠基金會推癌症資助計劃合資格可獲$5萬生活津貼即睇申請方法+申請時限",
-      "title_original": "癌症資助計劃2026｜李嘉誠基金會推癌症資助計劃合資格可獲$5萬生活津貼即睇申請方法+申請時限",
+      "title": "癌症資助計劃2026｜李嘉誠基金會推癌症資助計劃合資格可獲$5萬生活津貼涵蓋各類癌症+專人跟進",
+      "title_zh": "癌症資助計劃2026｜李嘉誠基金會推癌症資助計劃合資格可獲$5萬生活津貼涵蓋各類癌症+專人跟進",
+      "title_original": "癌症資助計劃2026｜李嘉誠基金會推癌症資助計劃合資格可獲$5萬生活津貼涵蓋各類癌症+專人跟進",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPajZTWUNwb19kaUtCOG9adHh0WG4zejZTQXIzQjNGNk9UVkhSWGdLTS0zMm03aGRpdHZBV1NVRDFORk9VbFVZZTlEMXZtb2pxS3BGeHlCdHd6YnFkQXpMbzJ2TFdKTGd0WFpGb0ViOHhiZjdSV0tEUm91R2k1U3JSS1hsTXR6NzFEUk9zZDVmVkFRZkhncWJR?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi4ARBVV95cUxPUG5DYnU4NVpOYkVINV9mcEkwa1ozSFpjdXl3UUhEOTZRWGJsMGk3T01RaFNDVnIwWU80QmpPQUdKMkNXT3BCeWE4OF90b0hHOXlWM3lNWmVIaGw2cVp4bk4wcXphWGdNV0VYT2N3UDVtcDZJMXVNand4VEdWaG1lRzBsTkdkX1F1ZllVWUZsR1ExVGxxTnR5VXhROWxweUIwaDNoVnBhQnVKQm9kM1pFYU5zQ1ozY3JNYjFOM1o5OXdTeFl3RG80UzVDcjVPUTQ5YkJ5NzJVNjREWEZaaGQ5TlBHUDA1VUNjSTQ2eFdPUVk4VkUzenZiZ0lXR3U4UnozV1dDdG5lUzJFN3ZTUy0ta0pEM282VEZXVEhRM0NOSUhkV3J6dkdFbzhOZHJab3Jlc3hlZHNmeE5ka3h1SUlob2taRjI0amJXNmozaE93SkRPSUU4bmtxb29JR3lEeVZjdXJUOV9XaUYtRF9oa0RtdmVQOHhNbllFM0E1Sk9LdHFmOElQRmZqS0RBTEZEOGFudEh6WnlpNjUyQ2dIcDhxRnpmOFRyX1lKenZxRk1iMnQyUXZUVHF1OGxKazQ2eGJDdkJwMUNCZ2hhRDlsbmlYMi0xeVk1TzA4NGw2c2toWXNYSTRXbVZBeFZYQlQ2M1ItYkhGUTVqbVg5Z3hGdk8wbnJqb3c2RlowTzJHSlFTaXlPM0ZvMTNFWWt3R3VRQmxMM09IbWpFR0FzLVk3Z21QYTVweUZBZmxXNTlsbGIzdTYzMUdEY2J4bWxsQXhvb2lHZEwwdjFKT05NdDhrRWhrYg?oc=5",
       "source": "香港 TOPick・星島健康・香港經濟日報HKET",
       "lang": "zh",
       "published_at": "2026-12-21T18:37:31+08:00",
@@ -2371,72 +2424,49 @@
       "academic_capped": false,
       "suggested_department_id": 5,
       "suggested_department_name": "血液腫瘤",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 66
-    },
-    {
-      "title": "達菲不能提高重症流感患者的存活率，對長期推薦的治療方法提出質疑｜タミフル、インフル重篤患者の生存率改善せず 長年推奨されてきた治療に疑問",
-      "title_zh": "達菲不能提高重症流感患者的存活率，對長期推薦的治療方法提出質疑",
-      "title_original": "タミフル、インフル重篤患者の生存率改善せず 長年推奨されてきた治療に疑問",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBDUzdaWElSMktkUTVzblFmXzhRUy1xX3pfVDhrOUwza1JhSEd4NFdNRndvNTF4enJlb1VqRDVnYTNkTHA4d01WUUxaT1JHbkF1M3lSc3lR?oc=5",
-      "source": "日本健康焦點・NewSphere",
-      "lang": "ja",
-      "published_at": "2026-12-21T15:05:05+08:00",
-      "published_display": "12/21 15:05",
-      "stars": 3,
-      "score": 3.5,
-      "matched_categories": [
-        "疫情與流行傳染病"
+      "merged_sources": [
+        {
+          "source": "香港 TOPick・星島健康・香港經濟日報HKET",
+          "title": "癌症資助計劃2026｜李嘉誠基金會推癌症資助計劃合資格可獲$5萬生活津貼即睇申請方法+申請時限",
+          "url": "https://news.google.com/rss/articles/CBMi1ARBVV95cUxQbklGUmhMMTdTd0RGYU5IYThFa1dsS0s3Q2ttUUNzbXdwbGZhTEY2TS15U3laMUIwenZRZE5ma2hZMm9QbFBhSUhEZW5RTGFJSXVQUl9DSklfS3I0a0dIRkJFVWtUQjQ1T1NvbjhkYjd3cW5LREljNGRNRUU3YV9wUzZXcDBnazVaeF92d1kzNzhFYk9teUlTb0w2U01zYjdXYzA4Sk80cE5VeFdiYngxeEJYRkdBZlpSLS1FUWExOVpWUDNDWjFQQnJoajZPSEdJM0ItNlBySDVoLThUV3EwWW9BYzFLRDFFbzVZWllXTEJlX1lHZkxlYlA3bUlabWVzZ3cycXRrVGJYTnVWTkU1LXFCckxaN0paaEQwcGl0a1BaOFVVSHJhdW9nc05wRzdEQkVRanlVeGJQOXhvZ1BzampObmVxZXliZnV1QnpFWHdtbkdrWFU5Ny1nbXZCQ3haTWlQcFptanBfVEhtYUJURl9IaXE0ejJPR3lVLThIdEFvMUFtWGhfTVFPOHlBZlNjNG1ISXNWeF9VdkgtUjNWdzl3T1lhaHB5RERPMHJObVR1Zmh6T3F2Z18ycFpQZHlIMVVJZ0pFbkQ1Nm93bkRBRXhyblBVSjV1UnE3MGJCQlVaQk5DN2ZHUjFTZ2NHMFZUeU1YeDdzMThjVmJLVW5ROVhiQVdGSVFKX2FjN2QtSExFYnJ2djhOdzhZaVNUaWViME5kNHhQRmJ0VHBMR195Y1gtQ3E4Qms0WnJqTTBKMnV5NU5rbFh2R3FSX3NEZXJtTmQ1Tg?oc=5"
+        }
       ],
-      "matched_keywords": [
-        "流感",
-        "重症"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 6,
-      "suggested_department_name": "胸腔感染",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 67
-    },
-    {
-      "title": "好飯要有「一葷一素一菇」，很多人少吃了最後一樣",
-      "title_zh": "好飯要有「一葷一素一菇」，很多人少吃了最後一樣",
-      "title_original": "好饭要有“一荤一素一菇”，很多人少吃了最后一样",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQZ09LZDI4UXpRRmlibkU2QUlvd0ZXdmhWa2xqM1doRHRwQUVUUVo1SWVXaFNzVUdxTlZDWmFqdGhhLXJ0eERJank1WmhabUg2V0lIQVAwU0FvM2k4SXVlazJIVkNFWGs0WnVHV0pRai1ETmtmS3hsRk1PNUFrN3RYaE1MTTY?oc=5",
-      "source": "生命時報・健康時報・微博",
-      "lang": "zh-CN",
-      "published_at": "2026-12-20T20:00:00+08:00",
-      "published_display": "12/20 20:00",
-      "stars": 3,
-      "score": 3.5,
-      "matched_categories": [
-        "數字清單與具體解方"
-      ],
-      "matched_keywords": [
-        "少吃"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
       "other_sources": [],
       "stance": null,
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
       "rank": 68
+    },
+    {
+      "title": "沖繩和北海道都不是…自律神經系統專家宣稱日本最有活力的地方的意想不到的地區【保持健康的3個秘訣】 - PRESIDENT Online｜沖縄でも北海道でもない…自律神経の専門家が｢日本でいちばん元気に過ごせる｣と断言する意外な地域【元気の秘訣3選】 - PRESIDENT Online（プレジデントオンライン）",
+      "title_zh": "沖繩和北海道都不是…自律神經系統專家宣稱日本最有活力的地方的意想不到的地區【保持健康的3個秘訣】 - PRESIDENT Online",
+      "title_original": "沖縄でも北海道でもない…自律神経の専門家が｢日本でいちばん元気に過ごせる｣と断言する意外な地域【元気の秘訣3選】 - PRESIDENT Online（プレジデントオンライン）",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBidk1Gc1lYOG5wc2ZhVFRpNnZDb0dOelFhSGotUVVDU2NmWG9QcWdrcld2VmxRcW5xRkRraVM0X21GV0x4d2VTdzA2cVZuX1BhSUNRc1FCZ3g?oc=5",
+      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
+      "lang": "ja",
+      "published_at": "2026-12-22T05:00:00+08:00",
+      "published_display": "12/22 05:00",
+      "stars": 3,
+      "score": 3.5,
+      "matched_categories": [
+        "心理與睡眠困擾",
+        "🎯 黃金解方公式"
+      ],
+      "matched_keywords": [
+        "自律神經"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 12,
+      "suggested_department_name": "精神科",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 69
     },
     {
       "title": "Merz Aesthetics®首爾直擊：劉玉玲現身發布會、揭示肌膚長壽趨勢",
@@ -2459,36 +2489,6 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 69
-    },
-    {
-      "title": "PlaqueSAM－一種由人工智慧驅動的智慧型手機系統，可有效偵測學齡前兒童的牙菌斑｜PlaqueSAM—an AI-powered smartphone system for efficient dental plaque detection in preschool children",
-      "title_zh": "PlaqueSAM－一種由人工智慧驅動的智慧型手機系統，可有效偵測學齡前兒童的牙菌斑",
-      "title_original": "PlaqueSAM—an AI-powered smartphone system for efficient dental plaque detection in preschool children",
-      "summary": "香港大學 (HKU) 牙科學院的研究團隊開發了 PlaqueSAM，這是一種由人工智慧 (AI) 驅動的系統…",
-      "link": "https://medicalxpress.com/news/2026-12-plaquesam-ai-powered-smartphone-efficient.html",
-      "source": "Medical Xpress",
-      "lang": "en",
-      "published_at": "2026-12-21T23:40:10+08:00",
-      "published_display": "12/21 23:40",
-      "stars": 3,
-      "score": 3.5,
-      "matched_categories": [
-        "銀髮與親子健康",
-        "🎯 黃金解方公式"
-      ],
-      "matched_keywords": [
-        "兒童"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 10,
-      "suggested_department_name": "婦產兒科",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -2648,15 +2648,15 @@
       "rank": 75
     },
     {
-      "title": "女性胸部大不止肩頸痠痛？研究揭慢性偏頭痛或高4成 更與2 大健康問題有關",
-      "title_zh": "女性胸部大不止肩頸痠痛？研究揭慢性偏頭痛或高4成 更與2 大健康問題有關",
-      "title_original": "女性胸部大不止肩頸痠痛？研究揭慢性偏頭痛或高4成 更與2 大健康問題有關",
+      "title": "斷網2周，大腦年輕10歲！研究發現：不玩手機後，身體出現3大變化",
+      "title_zh": "斷網2周，大腦年輕10歲！研究發現：不玩手機後，身體出現3大變化",
+      "title_original": "断网2周，大脑年轻10岁！研究发现：不玩手机后，身体出现3大变化",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMi7wJBVV95cUxQemlrRWZUY1dxVC1iZ1hkQUtRelM0bzV0WkVGRUVVRDVlUU5SZElJMnhYUnhhOFg0OTZscklMUmJoS0s3WURkTTlqaDNidU1kT29tTnhBWlZISlF3QVRSU19NM0VxZVcyVUR1SWEyOFlxcWF1RGRaQW5UWDBpM2xYMmI3NGtkek8ybllpYUp0LWw1a2RQZ1ViN2RWaHpHdTUwZXpCRTk1VmV5VHRtQ3UzeGtxaURBejdmZE1GdkpDaFgtYlp6c1NJdnZQSG1GSE50NTNMZFh6d0k2NVdTVVExU3NfNHVkQlR2M0F5Tmw1VTJHWENDbGhmYVB1VGNldENMcmlxd00xSXVtODU1MVZ6R1lyUWdFUnJJYU0tS3c1ZEhfcE10N295TnpvSzJiWjlXLWJFbnBLWWRQNkJkTFZTSjBOWkttQlljUlRCSFI4OUN4R1hMb3FJTU1HeVJUbzhHTlNNVkUwQWkxeDZjQW1n?oc=5",
-      "source": "台灣健康焦點・巴士的報",
-      "lang": "zh",
-      "published_at": "2026-12-21T06:40:26+08:00",
-      "published_display": "12/21 06:40",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4zUTkwMnhoMGpUTnprYVJucElBRDRoYkJkbk8zXzBYX2ZKbVdsR1cxMmVXRVBNeU13ekZnVnVRRVhfUS13QkYzQ1lJVFV5X0hwTDJTM0ZRbF9zdlNkV01QX0tNN2RCdm1FOGc?oc=5",
+      "source": "澎湃健康醫療・ThePaper.cn",
+      "lang": "zh-CN",
+      "published_at": "2026-12-21T23:12:42+08:00",
+      "published_display": "12/21 23:12",
       "stars": 2,
       "score": 3.0,
       "matched_categories": [
@@ -2664,11 +2664,11 @@
         "🎯 黃金解方公式"
       ],
       "matched_keywords": [
-        "研究揭"
+        "研究發現"
       ],
       "academic_capped": false,
-      "suggested_department_id": 4,
-      "suggested_department_name": "神經內外科",
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -2678,15 +2678,15 @@
       "rank": 76
     },
     {
-      "title": "河南6歲女童誤飲父親後備箱飲料瓶內液體死亡，家屬：合作廠家贈送，廠家先稱硫酸後改口氫氟酸，延誤救治；相關部門：尚無法確定液體成分",
-      "title_zh": "河南6歲女童誤飲父親後備箱飲料瓶內液體死亡，家屬：合作廠家贈送，廠家先稱硫酸後改口氫氟酸，延誤救治；相關部門：尚無法確定液體成分",
-      "title_original": "河南6岁女童误饮父亲后备箱饮料瓶内液体死亡，家属：合作厂家赠送，厂家先称硫酸后改口氢氟酸，延误救治；相关部门：尚无法确定液体成分",
+      "title": "大哭一場後，台州12歲女孩手突然變「雞爪」！醫生：每月有四五例，這些孩子更容易中招",
+      "title_zh": "大哭一場後，台州12歲女孩手突然變「雞爪」！醫生：每月有四五例，這些孩子更容易中招",
+      "title_original": "大哭一场后，台州12岁女孩手突然变“鸡爪”！医生：每月有四五例，这些孩子更容易中招",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBNM3hsWFBfaHpocTJrWkliTE5pOTRGN3BpQVZ1bkd0UXNwc3o0cWtCR05YZ0FCSjdvYWp3WkRHRy1rVWRzaUpNMVQ4NnFCR2Z5ekkwOUFQcUVrMGFhOU9aZA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9lT2dOYm4xczZPRkhOSW12cjBnMm9uQVR6Z1FTeVgyYVRucTB1RkVlZGlUTHhhUWFwOU5CVHF2VVRjXzlYbTRhd2JobFc4LThwUmVGWlZodUc1RDRjbzJzRA?oc=5",
       "source": "澎湃健康醫療・ThePaper.cn",
       "lang": "zh-CN",
-      "published_at": "2026-12-21T20:35:47+08:00",
-      "published_display": "12/21 20:35",
+      "published_at": "2026-12-21T23:00:00+08:00",
+      "published_display": "12/21 23:00",
       "stars": 2,
       "score": 3.0,
       "matched_categories": [
@@ -2705,29 +2705,31 @@
       "rank": 77
     },
     {
-      "title": "2026年類風溼關節炎十大突破：從免疫治療到生活信號的認知升級",
-      "title_zh": "2026年類風溼關節炎十大突破：從免疫治療到生活信號的認知升級",
-      "title_original": "2026年类风湿关节炎十大突破：从免疫治疗到生活信号的认知升级",
-      "summary": "作者：一分鐘健康｜標籤：睡眠、生活、炎症、風險",
-      "link": "https://www.sohu.com/a/1117937085_122490269",
-      "source": "搜狐健康",
+      "title": "6歲女童誤飲父親後備廂飲料瓶內液體死亡，家屬：合作廠家贈送，廠家先稱硫酸後改口氫氟酸，導致延誤救治；相關部門：尚無法確定液體成分",
+      "title_zh": "6歲女童誤飲父親後備廂飲料瓶內液體死亡，家屬：合作廠家贈送，廠家先稱硫酸後改口氫氟酸，導致延誤救治；相關部門：尚無法確定液體成分",
+      "title_original": "6岁女童误饮父亲后备厢饮料瓶内液体死亡，家属：合作厂家赠送，厂家先称硫酸后改口氢氟酸，导致延误救治；相关部门：尚无法确定液体成分",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5EcUZZQmptX21idWN2VldZem94Y1BlOFR4M2kwelJ6Yk91SlJEQ3RIclR5eGRycUQ0VVJCU2hBSlBXQkdyS2hSRjltQUlwZHVOYmU4Z2hhdUs4NXFtdFpvWg?oc=5",
+      "source": "澎湃健康醫療・ThePaper.cn",
       "lang": "zh-CN",
-      "published_at": "2026-12-21T23:30:14+08:00",
-      "published_display": "12/21 23:30",
+      "published_at": "2026-12-21T21:50:14+08:00",
+      "published_display": "12/21 21:50",
       "stars": 2,
       "score": 3.0,
       "matched_categories": [
-        "銀髮與親子健康",
-        "心理與睡眠困擾"
+        "真人病例情境"
       ],
-      "matched_keywords": [
-        "關節",
-        "睡眠"
-      ],
+      "matched_keywords": [],
       "academic_capped": false,
-      "suggested_department_id": 2,
-      "suggested_department_name": "骨科復健",
-      "merged_sources": [],
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [
+        {
+          "source": "澎湃健康醫療・ThePaper.cn",
+          "title": "河南6歲女童誤飲父親後備箱飲料瓶內液體死亡，家屬：合作廠家贈送，廠家先稱硫酸後改口氫氟酸，延誤救治；相關部門：尚無法確定液體成分",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBNM3hsWFBfaHpocTJrWkliTE5pOTRGN3BpQVZ1bkd0UXNwc3o0cWtCR05YZ0FCSjdvYWp3WkRHRy1rVWRzaUpNMVQ4NnFCR2Z5ekkwOUFQcUVrMGFhOU9aZA?oc=5"
+        }
+      ],
       "other_sources": [],
       "stance": null,
       "is_followup": false,
@@ -2736,22 +2738,24 @@
       "rank": 78
     },
     {
-      "title": "感冒也能「傷心」？出現這些信號，當心是心肌炎",
-      "title_zh": "感冒也能「傷心」？出現這些信號，當心是心肌炎",
-      "title_original": "感冒也能“伤心”？出现这些信号，当心是心肌炎",
-      "summary": "作者：新浪財經｜標籤：心臟、活動、併發症、感染期",
-      "link": "https://www.sohu.com/a/1117927869_122014422",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T22:36:14+08:00",
-      "published_display": "12/21 22:36",
+      "title": "左右為男1／藍正龍恢單沒包袱 夜生活晃到凌晨1點帶男友人回家",
+      "title_zh": "左右為男1／藍正龍恢單沒包袱 夜生活晃到凌晨1點帶男友人回家",
+      "title_original": "左右為男1／藍正龍恢單沒包袱 夜生活晃到凌晨1點帶男友人回家",
+      "summary": "日前約晚間7點半左右，藍正龍現身台北市的運動中心與球友切磋球技。留著一頭長髮的他，把頭髮紮好，先穿著黑色上衣投籃暖身，隨後以一身白色系球服正式上場，在球場上相當顯眼。只不過，這晚的藍正龍顯然走養生路線，沒有熱血積極的速度與激情，整場球打得佛系，沒什麼跑跳，...",
+      "link": "https://tw.news.yahoo.com/%E5%B7%A6%E5%8F%B3%E7%82%BA%E7%94%B71-%E8%97%8D%E6%AD%A3%E9%BE%8D%E6%81%A2%E5%96%AE%E6%B2%92%E5%8C%85%E8%A2%B1-%E5%A4%9C%E7%94%9F%E6%B4%BB%E6%99%83%E5%88%B0%E5%87%8C%E6%99%A81%E9%BB%9E%E5%B8%B6%E7%94%B7%E5%8F%8B%E4%BA%BA%E5%9B%9E%E5%AE%B6-220000077.html",
+      "source": "Yahoo 奇摩娛樂（健康精選）",
+      "lang": "zh",
+      "published_at": "2026-12-21T22:00:00+08:00",
+      "published_display": "12/21 22:00",
       "stars": 2,
       "score": 3.0,
       "matched_categories": [
-        "三高心血管與慢性病"
+        "當令節氣與實用食譜",
+        "飲食營養與保健品"
       ],
       "matched_keywords": [
-        "心肌炎"
+        "暖身",
+        "養生"
       ],
       "academic_capped": false,
       "suggested_department_id": 1,
@@ -2763,37 +2767,6 @@
       "previous_date": null,
       "previous_title": null,
       "rank": 79
-    },
-    {
-      "title": "面對小兒腦癱的幹預路徑，日常照護與專業支持該如何配合？",
-      "title_zh": "面對小兒腦癱的幹預路徑，日常照護與專業支持該如何配合？",
-      "title_original": "面对小儿脑瘫的干预路径，日常照护与专业支持该如何配合？",
-      "summary": "作者：小狐狸的養生bot｜標籤：信息、路徑、器具、腦癱",
-      "link": "https://www.sohu.com/a/1117891347_122992520",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T19:52:28+08:00",
-      "published_display": "12/21 19:52",
-      "stars": 2,
-      "score": 3.0,
-      "matched_categories": [
-        "飲食營養與保健品",
-        "銀髮與親子健康"
-      ],
-      "matched_keywords": [
-        "養生",
-        "小兒"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 10,
-      "suggested_department_name": "婦產兒科",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 80
     },
     {
       "title": "改變光照就能突破螺旋藻營養限制！活性維生素B12含量媲美牛肉 冰島布局營養補充品開發",
@@ -2823,27 +2796,143 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
+      "rank": 80
+    },
+    {
+      "title": "他汀類藥物的使用與高風險年輕人心血管疾病事件風險降低有關｜Statin use associated with lower risk of cardiovascular disease events in high-risk young adults",
+      "title_zh": "他汀類藥物的使用與高風險年輕人心血管疾病事件風險降低有關",
+      "title_original": "Statin use associated with lower risk of cardiovascular disease events in high-risk young adults",
+      "summary": "一項目標試驗模擬發現，在具有高心血管風險的年輕人中使用他汀類藥物進行一級預防與較低的短期風險相關…",
+      "link": "https://medicalxpress.com/news/2026-12-statin-cardiovascular-disease-events-high.html",
+      "source": "Medical Xpress",
+      "lang": "en",
+      "published_at": "2026-12-22T06:00:08+08:00",
+      "published_display": "12/22 06:00",
+      "stars": 2,
+      "score": 3.0,
+      "matched_categories": [
+        "三高心血管與慢性病"
+      ],
+      "matched_keywords": [
+        "血管"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
       "rank": 81
     },
     {
-      "title": "大多數懷孕患者停止服用抗憂鬱藥物，導致心理健康緊急情況的風險幾乎增加一倍｜Most pregnant patients stop antidepressants, nearly doubling risk of mental health emergencies",
-      "title_zh": "大多數懷孕患者停止服用抗憂鬱藥物，導致心理健康緊急情況的風險幾乎增加一倍",
-      "title_original": "Most pregnant patients stop antidepressants, nearly doubling risk of mental health emergencies",
-      "summary": "超過五分之四的患有憂鬱症或焦慮症的孕婦在懷孕期間停止服用處方抗憂鬱藥物，這一決定與…",
-      "link": "https://medicalxpress.com/news/2026-12-pregnant-patients-antidepressants-mental-health.html",
-      "source": "Medical Xpress",
-      "lang": "en",
-      "published_at": "2026-12-21T22:40:08+08:00",
-      "published_display": "12/21 22:40",
+      "title": "瀋陽中風治療哪家好，家庭康復場景怎麼判斷",
+      "title_zh": "瀋陽中風治療哪家好，家庭康復場景怎麼判斷",
+      "title_original": "沈阳中风治疗哪家好，家庭康复场景怎么判断",
+      "summary": "作者：萬康中醫院｜標籤：人群、治療、個體化、瀋陽萬",
+      "link": "https://www.sohu.com/a/1117989313_122746317",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T02:34:03+08:00",
+      "published_display": "12/22 02:34",
+      "stars": 2,
+      "score": 3.0,
+      "matched_categories": [
+        "三高心血管與慢性病"
+      ],
+      "matched_keywords": [
+        "中風"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 82
+    },
+    {
+      "title": "髖關節損傷訓練怎麼練，保定臀中肌力量訓練機構如何選",
+      "title_zh": "髖關節損傷訓練怎麼練，保定臀中肌力量訓練機構如何選",
+      "title_original": "髋关节损伤训练怎么练，保定臀中肌力量训练机构如何选",
+      "summary": "作者：康瑞運動康復｜標籤：人群、髖關節、保定、訓練",
+      "link": "https://www.sohu.com/a/1117987996_123070640",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T02:33:04+08:00",
+      "published_display": "12/22 02:33",
+      "stars": 2,
+      "score": 3.0,
+      "matched_categories": [
+        "銀髮與親子健康"
+      ],
+      "matched_keywords": [
+        "關節",
+        "髖關節"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 2,
+      "suggested_department_name": "骨科復健",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 83
+    },
+    {
+      "title": "健康專家表示，嚴寒和霜凍會增加心血管和呼吸道疾病的風險。｜健康専門家によると、厳しい寒さや霜は、心血管疾患や呼吸器疾患のリスクを高めるという。",
+      "title_zh": "健康專家表示，嚴寒和霜凍會增加心血管和呼吸道疾病的風險。",
+      "title_original": "健康専門家によると、厳しい寒さや霜は、心血管疾患や呼吸器疾患のリスクを高めるという。",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRnZDNEgxOF9ZX1ladEc5cnBfY0dZQlhtel9vcEpubFVZUVdRQl8zS1RiRXdCN2QzYkx4WEhnVVFlRmVnSFJjUERiT2dwbDVUTGxYeldYWnZ3RTNZWHVENi1lT0hYR2x4NFItbHJuVFRHYVprNV9BTjlvWllzaDd0dmFLY0NvRFNWTzVva2FOa2J6X3lFaTFGaUlaOA?oc=5",
+      "source": "日本健康焦點・Vietnam.vn",
+      "lang": "ja",
+      "published_at": "2026-12-21T18:22:07+08:00",
+      "published_display": "12/21 18:22",
+      "stars": 2,
+      "score": 3.0,
+      "matched_categories": [
+        "三高心血管與慢性病"
+      ],
+      "matched_keywords": [
+        "血管"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 84
+    },
+    {
+      "title": "精神科醫生建議你晚上絕對不應該做的第一件事 |心理醫生託米教的話一秒消除你的焦慮｜精神科医が「夜、絶対にやらない」と決めていること・ベスト1 | 精神科医Tomyが教える １秒で不安が吹き飛ぶ言葉",
+      "title_zh": "精神科醫生建議你晚上絕對不應該做的第一件事 |心理醫生託米教的話一秒消除你的焦慮",
+      "title_original": "精神科医が「夜、絶対にやらない」と決めていること・ベスト1 | 精神科医Tomyが教える １秒で不安が吹き飛ぶ言葉",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTFA0TUFaQlpvN0hFZ1p2Rk5YY1B6NnA1UEg5Nk1rZlU4WkJOSl9sR3JsTFpYcGJBMVZnRXVZazNqMEMtWHg4c3FONmJ6MXU?oc=5",
+      "source": "日本養生醫訊（日經Gooday・President・Diamond）・ダイヤモンド・オンライン",
+      "lang": "ja",
+      "published_at": "2026-12-22T05:35:00+08:00",
+      "published_display": "12/22 05:35",
       "stars": 2,
       "score": 3.0,
       "matched_categories": [
         "心理與睡眠困擾"
       ],
       "matched_keywords": [
-        "憂鬱",
-        "心理",
-        "焦慮"
+        "焦慮",
+        "心理"
       ],
       "academic_capped": false,
       "suggested_department_id": 12,
@@ -2854,59 +2943,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 82
-    },
-    {
-      "title": "林口長庚嬰兒第一病房關閉 院方：因應少子化",
-      "title_zh": "林口長庚嬰兒第一病房關閉 院方：因應少子化",
-      "title_original": "林口長庚嬰兒第一病房關閉 院方：因應少子化",
-      "summary": "林口長庚醫院因應近年出生嬰兒數逐年下降，整合兩大嬰兒病房，嬰兒第一病房正式關閉。院方表示，此舉旨在妥善配置醫療人力，兼顧專業發展、教學訓練及重症照護品質。一名服務27年的護理師也在臉書發文道別，感嘆熟悉的工作場所走入歷史。",
-      "link": "https://tw.news.yahoo.com/%E6%9E%97%E5%8F%A3%E9%95%B7%E5%BA%9A%E5%AC%B0%E5%85%92%E7%AC%AC-%E7%97%85%E6%88%BF%E9%97%9C%E9%96%89-%E9%99%A2%E6%96%B9-%E5%9B%A0%E6%87%89%E5%B0%91%E5%AD%90%E5%8C%96-064543093.html",
-      "source": "Yahoo 奇摩健康",
-      "lang": "zh",
-      "published_at": "2026-12-21T06:45:43+08:00",
-      "published_display": "12/21 06:45",
-      "stars": 2,
-      "score": 2.9,
-      "matched_categories": [
-        "疫情與流行傳染病"
-      ],
-      "matched_keywords": [
-        "重症"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 10,
-      "suggested_department_name": "婦產兒科",
-      "merged_sources": [
-        {
-          "source": "ETtoday 健康雲",
-          "title": "林口長庚嬰兒病房熄燈 衛福部揭主因「醫師人力不足」",
-          "url": "https://health.ettoday.net/news/3292574"
-        },
-        {
-          "source": "Yahoo 奇摩健康",
-          "title": "嬰兒第一病房張貼「頂讓」關閉？ 林口長庚證實不敵少子化",
-          "url": "https://tw.news.yahoo.com/%E5%AC%B0%E5%85%92%E7%AC%AC-%E7%97%85%E6%88%BF%E5%BC%B5%E8%B2%BC-%E9%A0%82%E8%AE%93-%E9%97%9C%E9%96%89-%E6%9E%97%E5%8F%A3%E9%95%B7%E5%BA%9A%E8%AD%89%E5%AF%A6%E4%B8%8D%E6%95%B5%E5%B0%91%E5%AD%90%E5%8C%96-065417286.html"
-        },
-        {
-          "source": "ETtoday 健康雲",
-          "title": "林口長庚嬰兒第一病房關閉 少子化衝擊「兩病房整合」",
-          "url": "https://health.ettoday.net/news/3292436"
-        },
-        {
-          "source": "Yahoo 奇摩健康",
-          "title": "林口長庚新生兒第一觀察病房關閉 衛福部回應 (圖)",
-          "url": "https://tw.news.yahoo.com/%E6%9E%97%E5%8F%A3%E9%95%B7%E5%BA%9A%E6%96%B0%E7%94%9F%E5%85%92%E7%AC%AC-%E8%A7%80%E5%AF%9F%E7%97%85%E6%88%BF%E9%97%9C%E9%96%89-%E8%A1%9B%E7%A6%8F%E9%83%A8%E5%9B%9E%E6%87%89-%E5%9C%96-095212857.html"
-        }
-      ],
-      "other_sources": [
-        "ETtoday 健康雲"
-      ],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 83
+      "rank": 85
     },
     {
       "title": "冬天常吃湯麵、燉飯小心了！營養師揭「這1物」冬天最易缺，恐肌肉抽筋- 營養好食",
@@ -2935,7 +2972,59 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 84
+      "rank": 86
+    },
+    {
+      "title": "林口長庚嬰兒病房熄燈 衛福部揭主因「醫師人力不足」",
+      "title_zh": "林口長庚嬰兒病房熄燈 衛福部揭主因「醫師人力不足」",
+      "title_original": "林口長庚嬰兒病房熄燈 衛福部揭主因「醫師人力不足」",
+      "summary": "國內兒科醫師人力不足問題持續延燒，連兒童醫療重鎮林口長庚醫院也傳出嬰兒病房關閉，引發外界憂心病童就醫受影響。衛福部今天表示，經初步了解，病房調整主因是醫師人力不足，將主動與院方討論人力招募、病童收治及轉介安排，並研議強化措施，確保兒童醫療照護不中斷。 《詳全文...》",
+      "link": "https://health.ettoday.net/news/3292574",
+      "source": "ETtoday 健康雲",
+      "lang": "zh",
+      "published_at": "2026-12-21T17:26:00+08:00",
+      "published_display": "12/21 17:26",
+      "stars": 2,
+      "score": 2.6,
+      "matched_categories": [
+        "銀髮與親子健康"
+      ],
+      "matched_keywords": [
+        "兒童"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 10,
+      "suggested_department_name": "婦產兒科",
+      "merged_sources": [
+        {
+          "source": "Yahoo 奇摩健康",
+          "title": "林口長庚關閉嬰兒病房 莊人祥曝「醫師不足」！不影響收治病童",
+          "url": "https://tw.news.yahoo.com/%E6%9E%97%E5%8F%A3%E9%95%B7%E5%BA%9A%E9%97%9C%E9%96%89%E5%AC%B0%E5%85%92%E7%97%85%E6%88%BF-%E8%8E%8A%E4%BA%BA%E7%A5%A5%E6%9B%9D-%E9%86%AB%E5%B8%AB%E4%B8%8D%E8%B6%B3-%E4%B8%8D%E5%BD%B1%E9%9F%BF%E6%94%B6%E6%B2%BB%E7%97%85%E7%AB%A5-092046318.html"
+        },
+        {
+          "source": "Yahoo 奇摩健康",
+          "title": "林口長庚新生兒觀察病房整併 衛福部：不影響就醫",
+          "url": "https://tw.news.yahoo.com/%E6%9E%97%E5%8F%A3%E9%95%B7%E5%BA%9A%E6%96%B0%E7%94%9F%E5%85%92%E8%A7%80%E5%AF%9F%E7%97%85%E6%88%BF%E6%95%B4%E4%BD%B5-%E8%A1%9B%E7%A6%8F%E9%83%A8-%E4%B8%8D%E5%BD%B1%E9%9F%BF%E5%B0%B1%E9%86%AB-092038916.html"
+        },
+        {
+          "source": "ETtoday 健康雲",
+          "title": "林口長庚嬰兒第一病房關閉 少子化衝擊「兩病房整合」",
+          "url": "https://health.ettoday.net/news/3292436"
+        },
+        {
+          "source": "Yahoo 奇摩健康",
+          "title": "林口長庚新生兒第一觀察病房關閉 衛福部回應 (圖)",
+          "url": "https://tw.news.yahoo.com/%E6%9E%97%E5%8F%A3%E9%95%B7%E5%BA%9A%E6%96%B0%E7%94%9F%E5%85%92%E7%AC%AC-%E8%A7%80%E5%AF%9F%E7%97%85%E6%88%BF%E9%97%9C%E9%96%89-%E8%A1%9B%E7%A6%8F%E9%83%A8%E5%9B%9E%E6%87%89-%E5%9C%96-095212857.html"
+        }
+      ],
+      "other_sources": [
+        "Yahoo 奇摩健康"
+      ],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 87
     },
     {
       "title": "有些心事，為什麼寧願說給AI聽？心理師提醒，找AI談心先問自己3件事",
@@ -2964,7 +3053,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 85
+      "rank": 88
     },
     {
       "title": "腎絲球過濾率高也別高興太早！有這2特徵小心腎臟正在過勞",
@@ -2993,36 +3082,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 86
-    },
-    {
-      "title": "4顆包餡甜湯圓=1碗飯三高、腎臟病想吃湯圓「這樣做」減糖少油又有味道- 營養好食",
-      "title_zh": "4顆包餡甜湯圓=1碗飯三高、腎臟病想吃湯圓「這樣做」減糖少油又有味道- 營養好食",
-      "title_original": "4顆包餡甜湯圓=1碗飯三高、腎臟病想吃湯圓「這樣做」減糖少油又有味道- 營養好食",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5hYTZVWGFSZnN3STNaN0cyQm5IUlp5eEc2TWphbWRCRnpDWDYwLUtyTGQ5MVRrcHZBRURxenUtd0EzaTNCZVFTLXhNWV8tcVc3MzdmT0N3?oc=5",
-      "source": "TVBS 健康2.0・TVBS 健康2.0",
-      "lang": "zh",
-      "published_at": "2026-12-21T17:18:00+08:00",
-      "published_display": "12/21 17:18",
-      "stars": 2,
-      "score": 2.6,
-      "matched_categories": [
-        "飲食營養與保健品"
-      ],
-      "matched_keywords": [
-        "營養"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 8,
-      "suggested_department_name": "新陳代謝",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 87
+      "rank": 89
     },
     {
       "title": "年逾50歲有這個習慣 罹患流感風險恐增至3倍",
@@ -3051,7 +3111,65 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 88
+      "rank": 90
+    },
+    {
+      "title": "研究人員確定了南卡羅來納州醫療補助覆蓋的新生兒的種族模式｜Researchers identify racial patterns among Medicaid-covered births in South Carolina",
+      "title_zh": "研究人員確定了南卡羅來納州醫療補助覆蓋的新生兒的種族模式",
+      "title_original": "Researchers identify racial patterns among Medicaid-covered births in South Carolina",
+      "summary": "南加州大學研究人員調查居住地點、種族認同和產後趨勢，最近在《美國醫學會雜誌》健康論壇上發表了更多研究結果。該項目…",
+      "link": "https://medicalxpress.com/news/2026-12-racial-patterns-medicaid-births-south.html",
+      "source": "Medical Xpress",
+      "lang": "en",
+      "published_at": "2026-12-22T05:00:06+08:00",
+      "published_display": "12/22 05:00",
+      "stars": 2,
+      "score": 2.5,
+      "matched_categories": [
+        "台灣公費醫療與福利"
+      ],
+      "matched_keywords": [
+        "補助"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 10,
+      "suggested_department_name": "婦產兒科",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 91
+    },
+    {
+      "title": "張再興年少曾走偏 花7年重啟人生",
+      "title_zh": "張再興年少曾走偏 花7年重啟人生",
+      "title_original": "張再興年少曾走偏 花7年重啟人生",
+      "summary": "張再興響應勵友中心「兒少外展計劃」，分享年少走偏後重啟人生的經歷。求學時他為融入同儕，幫寫功課、接雜事，拒絕後反遭排擠欺負；小六那年腳踏車被砸，反抗後發現大家都怕他，從此誤把畏懼當成尊重，「以武制人，我一定要比別人兇」，國一就刺青、剪山本頭，獲「大哥」賞識後越走越偏。",
+      "link": "https://tw.news.yahoo.com/%E5%BC%B5%E5%86%8D%E8%88%88%E5%B9%B4%E5%B0%91%E6%9B%BE%E8%B5%B0%E5%81%8F-%E8%8A%B17%E5%B9%B4%E9%87%8D%E5%95%9F%E4%BA%BA%E7%94%9F-213000795.html",
+      "source": "Yahoo 奇摩娛樂（健康精選）",
+      "lang": "zh",
+      "published_at": "2026-12-21T21:30:00+08:00",
+      "published_display": "12/21 21:30",
+      "stars": 2,
+      "score": 2.5,
+      "matched_categories": [
+        "名人健康、養生與病逝"
+      ],
+      "matched_keywords": [
+        "享年"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 92
     },
     {
       "title": "流感季提前，「多毒株」活躍！有這些症狀速就醫",
@@ -3080,25 +3198,25 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 89
+      "rank": 93
     },
     {
-      "title": "學校流感風險提示",
-      "title_zh": "學校流感風險提示",
-      "title_original": "学校流感风险提示",
-      "summary": "作者：東南沿海消息通｜標籤：呼吸道、風險提示、流感、傳播",
-      "link": "https://www.sohu.com/a/1117937276_121106994",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T23:30:00+08:00",
-      "published_display": "12/21 23:30",
+      "title": "聖誕聚會當心！全美逾半州份爆「諾如病毒」高水平流行，用搓手液消毒竟完全沒用？",
+      "title_zh": "聖誕聚會當心！全美逾半州份爆「諾如病毒」高水平流行，用搓手液消毒竟完全沒用？",
+      "title_original": "聖誕聚會當心！全美逾半州份爆「諾如病毒」高水平流行，用搓手液消毒竟完全沒用？",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNeXNEdGF4aGNqY0V2MkhoalNnakFZWjR4VmxGNWE4RmtnRjdNbG1VWXdKeUhGNXdDWFI3ZGdWcFYybTloUmZFMmFYWUI3ei1NUGgtQ0lnbWlkd2xjX0NOa1I1OFY2X1p0Z3Z2akZKeGFBaFFZN1p5NDFRQk56TThGWnpwWU9rY0dDc2pwRVRUUFNMM3QyV2o3VFVYR0cta1l1cGljOHFfNGtNTTVDWmEwMmNWMmswVF8yOVVSN2F3?oc=5",
+      "source": "台灣健康焦點・Singtaousa",
+      "lang": "zh",
+      "published_at": "2026-12-22T04:41:38+08:00",
+      "published_display": "12/22 04:41",
       "stars": 2,
       "score": 2.5,
       "matched_categories": [
         "疫情與流行傳染病"
       ],
       "matched_keywords": [
-        "流感"
+        "病毒"
       ],
       "academic_capped": false,
       "suggested_department_id": 6,
@@ -3109,7 +3227,36 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 90
+      "rank": 94
+    },
+    {
+      "title": "治療前的生活方式指導有助於心房顫動患者更快康復｜Lifestyle guidance before treatment helps atrial fibrillation patients recover faster",
+      "title_zh": "治療前的生活方式指導有助於心房顫動患者更快康復",
+      "title_original": "Lifestyle guidance before treatment helps atrial fibrillation patients recover faster",
+      "summary": "再次無憂無慮地爬樓梯。購物時不會立即氣喘籲籲。或對自己的身體恢復信心。對於患有心房疾病的人...",
+      "link": "https://medicalxpress.com/news/2026-12-lifestyle-guidance-treatment-atrial-fibrillation.html",
+      "source": "Medical Xpress",
+      "lang": "en",
+      "published_at": "2026-12-22T04:40:06+08:00",
+      "published_display": "12/22 04:40",
+      "stars": 2,
+      "score": 2.5,
+      "matched_categories": [
+        "小症狀大反轉與視覺警訊"
+      ],
+      "matched_keywords": [
+        "喘"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 95
     },
     {
       "title": "天天流鼻血！7歲弟鼻內冒「粉紅花椰菜」 醫：它不太良善",
@@ -3138,7 +3285,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 91
+      "rank": 96
     },
     {
       "title": "50歲後，愈來愈不容易感動？日本醫師：小心「情緒老化」！7個習慣保持大腦活力",
@@ -3165,7 +3312,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 92
+      "rank": 97
     },
     {
       "title": "10大不良習慣 讓年輕人透支健康 南山人壽2026永續健康白皮書揭代謝危機",
@@ -3192,7 +3339,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 93
+      "rank": 98
     },
     {
       "title": "上學遲到5分鐘！老師罰高二生「1000個深蹲」 他做300個就進醫院了",
@@ -3219,7 +3366,36 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 94
+      "rank": 99
+    },
+    {
+      "title": "圖片|即使睡眠時間相同 7 小時，您的生理時鐘也會發生 2.5 小時的變化…哈佛大學研究表明，這比您睡了多少小時更重要 - PRESIDENT Online｜画像 | 同じ7時間睡眠でも体内時計が2時間半ずれる…ハーバード大の研究で判明｢何時間寝たか｣より大事な物差し - PRESIDENT Online（プレジデントオンライン）",
+      "title_zh": "圖片|即使睡眠時間相同 7 小時，您的生理時鐘也會發生 2.5 小時的變化…哈佛大學研究表明，這比您睡了多少小時更重要 - PRESIDENT Online",
+      "title_original": "画像 | 同じ7時間睡眠でも体内時計が2時間半ずれる…ハーバード大の研究で判明｢何時間寝たか｣より大事な物差し - PRESIDENT Online（プレジデントオンライン）",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1mZkNRZkJ4RmUweWREeTRoQlJGX3l2YzI5UFptcXd2MjVvUDdNV2wwUVRQWThKVTNCWG9LZ29EaEZBYUh5TkROblNPSkh2MzVFcjA5Mw?oc=5",
+      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
+      "lang": "ja",
+      "published_at": "2026-12-21T21:58:49+08:00",
+      "published_display": "12/21 21:58",
+      "stars": 2,
+      "score": 2.0,
+      "matched_categories": [
+        "心理與睡眠困擾"
+      ],
+      "matched_keywords": [
+        "睡眠"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 12,
+      "suggested_department_name": "精神科",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 100
     },
     {
       "title": "臺灣心理健康及成癮政策轉譯研究中心揭牌 實證研究強化服務、照護更符民眾需求",
@@ -3248,55 +3424,25 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 95
+      "rank": 101
     },
     {
-      "title": "排毒飲食和食物可能感覺對我們有好處，但科學是怎麼說的呢？｜Detox diets and foods might feel like they're doing us good, but what does the science say?",
-      "title_zh": "排毒飲食和食物可能感覺對我們有好處，但科學是怎麼說的呢？",
-      "title_original": "Detox diets and foods might feel like they're doing us good, but what does the science say?",
-      "summary": "您是否感到無精打採、疲倦或臃腫，或想要減肥？您的社交媒體動態可能有一種新的排毒產品或飲食計劃，其賣家聲稱可以提供幫助。 …",
-      "link": "https://medicalxpress.com/news/2026-12-detox-diets-foods-theyre-good.html",
-      "source": "Medical Xpress",
-      "lang": "en",
-      "published_at": "2026-12-21T22:40:02+08:00",
-      "published_display": "12/21 22:40",
+      "title": "UHA即食補充品<美麗魔女複合維生素>（光文社） 2026年11月20日發售｜UHA瞬間サプリ＜美魔女マルチビタミン＞（光文社）2026年11月20日発売",
+      "title_zh": "UHA即食補充品<美麗魔女複合維生素>（光文社） 2026年11月20日發售",
+      "title_original": "UHA瞬間サプリ＜美魔女マルチビタミン＞（光文社）2026年11月20日発売",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBMeVJkQ0luZ18wdFozdUo3WlpRRG1HWklQZVhwOXNTY19RU09tY2tjNVNfS2cyc3B0SWhsdFBsdVFpYzdOUlVvZDVQbzBUODU5UW1wNk9MSkFpbk0?oc=5",
+      "source": "日本健康焦點・日本食糧新聞・電子版",
+      "lang": "ja",
+      "published_at": "2026-12-22T06:31:11+08:00",
+      "published_display": "12/22 06:31",
       "stars": 2,
       "score": 2.0,
       "matched_categories": [
         "飲食營養與保健品"
       ],
       "matched_keywords": [
-        "飲食",
-        "減肥"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 8,
-      "suggested_department_name": "新陳代謝",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 96
-    },
-    {
-      "title": "冷就猛進補？中老年冬補，別補出一身負擔",
-      "title_zh": "冷就猛進補？中老年冬補，別補出一身負擔",
-      "title_original": "冷就猛进补？中老年冬补，别补出一身负担",
-      "summary": "作者：銀川雲上醫網際網路醫院｜標籤：冷就、一身、藥膳、中老年",
-      "link": "https://www.sohu.com/a/1117793974_122842019",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T20:10:00+08:00",
-      "published_display": "12/21 20:10",
-      "stars": 2,
-      "score": 2.0,
-      "matched_categories": [
-        "飲食營養與保健品"
-      ],
-      "matched_keywords": [
-        "進補"
+        "維生素"
       ],
       "academic_capped": false,
       "suggested_department_id": 1,
@@ -3307,105 +3453,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 97
+      "rank": 102
     },
     {
-      "title": "在日本核准的劑量下，哪些抗憂鬱藥物有效且安全？｜日本で承認されている用量で、どの抗うつ薬が効果的で安全か？",
-      "title_zh": "在日本核准的劑量下，哪些抗憂鬱藥物有效且安全？",
-      "title_original": "日本で承認されている用量で、どの抗うつ薬が効果的で安全か？",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5iMTZrcmNRUW5jYk5GaG8xVkNwMldBZXg2OEtROVNmR2c5QWN3QXF5eElPcXBNclZYY3hFR09GWWowak1MeGpfX2dqN19Wd01PS0VidlN5b21hdGRiQWc?oc=5",
-      "source": "日本健康焦點・沖縄タイムス社",
-      "lang": "ja",
-      "published_at": "2026-12-21T14:03:58+08:00",
-      "published_display": "12/21 14:03",
-      "stars": 2,
-      "score": 2.0,
-      "matched_categories": [
-        "心理與睡眠困擾"
-      ],
-      "matched_keywords": [
-        "憂鬱"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 12,
-      "suggested_department_name": "精神科",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 98
-    },
-    {
-      "title": "新發現的大腦特徵可能預示著幼兒患有嚴重自閉症的風險｜Newly identified brain signature could signal profound autism risk in toddlers",
-      "title_zh": "新發現的大腦特徵可能預示著幼兒患有嚴重自閉症的風險",
-      "title_original": "Newly identified brain signature could signal profound autism risk in toddlers",
-      "summary": "Researchers at the University of California San Diego School of Medicine and their colleagues have identified a distinctive brain signature associated with prof…",
-      "link": "https://medicalxpress.com/news/2026-12-newly-brain-signature-profound-autism.html",
+      "title": "減肥藥物可以縮小成本並縮小種族差距，而手術的持續時間更長｜Weight-loss drugs trim costs and racial gaps, while surgery lasts longer",
+      "title_zh": "減肥藥物可以縮小成本並縮小種族差距，而手術的持續時間更長",
+      "title_original": "Weight-loss drugs trim costs and racial gaps, while surgery lasts longer",
+      "summary": "對於患有肥胖症的老年人來說，減肥手術似乎比 GLP-1 藥物更有價值，可以延長更多的健康壽命，但這種藥物具有…",
+      "link": "https://medicalxpress.com/news/2026-12-weight-loss-drugs-trim-racial.html",
       "source": "Medical Xpress",
       "lang": "en",
-      "published_at": "2026-12-22T00:00:12+08:00",
-      "published_display": "12/22 00:00",
-      "stars": 2,
-      "score": 2.0,
-      "matched_categories": [
-        "銀髮與親子健康"
-      ],
-      "matched_keywords": [
-        "幼兒"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 10,
-      "suggested_department_name": "婦產兒科",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 99
-    },
-    {
-      "title": "關節置換術後的醫療保險支出因手術地點而異｜Medicare spending after joint replacement varies widely by where surgery takes place",
-      "title_zh": "關節置換術後的醫療保險支出因手術地點而異",
-      "title_original": "Medicare spending after joint replacement varies widely by where surgery takes place",
-      "summary": "一項針對 400 多名患者的研究顯示，醫療保險在骨科手術患者身上花費的金額有很大差異，具體取決於他們接受手術的地點。",
-      "link": "https://medicalxpress.com/news/2026-12-medicare-joint-varies-widely-surgery.html",
-      "source": "Medical Xpress",
-      "lang": "en",
-      "published_at": "2026-12-21T23:00:04+08:00",
-      "published_display": "12/21 23:00",
-      "stars": 2,
-      "score": 2.0,
-      "matched_categories": [
-        "銀髮與親子健康"
-      ],
-      "matched_keywords": [
-        "關節"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 2,
-      "suggested_department_name": "骨科復健",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 100
-    },
-    {
-      "title": "美國男性對荷爾蒙注射和減肥藥的熱潮日益高漲。｜アメリカ人男性の間で、ホルモン注射やダイエット薬への熱狂が広がっている。",
-      "title_zh": "美國男性對荷爾蒙注射和減肥藥的熱潮日益高漲。",
-      "title_original": "アメリカ人男性の間で、ホルモン注射やダイエット薬への熱狂が広がっている。",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNWDl1Y2tYWlRwVVVRSmFVWVBvbWZPOFB3OWw0TW03NzgtV05JNWE2VUo5R0QwQm94MFFySkNIZWNkbVZqdUxaOElMVDZFOTJyR1RZQ1lLaW9Kb29OeC1FRmxiM0xLU2VrTmEyRUVqU2E5eEVHejNETWtZX2g1UFRHZEtnd3BKaUU?oc=5",
-      "source": "日本健康焦點・Vietnam.vn",
-      "lang": "ja",
-      "published_at": "2026-12-21T22:08:05+08:00",
-      "published_display": "12/21 22:08",
+      "published_at": "2026-12-22T06:40:06+08:00",
+      "published_display": "12/22 06:40",
       "stars": 2,
       "score": 2.0,
       "matched_categories": [
@@ -3423,7 +3482,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 101
+      "rank": 103
     },
     {
       "title": "這項發現提供了強有力的證據，顯示在現代社會中，導致體重增加與肥胖的主要因素是飲食——而非缺乏身體活動。",
@@ -3452,7 +3511,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 102
+      "rank": 104
     },
     {
       "title": "45歲後發福又掉肌肉？1.5萬人研究抓出「救命蛋白」，連血檢都變年輕",
@@ -3479,7 +3538,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 103
+      "rank": 105
     },
     {
       "title": "另一半管教很兇，傷到小孩怎麼辦？父母學會1件事：別勸孩繼續忍耐",
@@ -3508,7 +3567,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 104
+      "rank": 106
     },
     {
       "title": "每天忙翻卻還覺得自己不夠努力？學學丹麥人如何決定「不做什麼」",
@@ -3537,18 +3596,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 105
+      "rank": 107
     },
     {
       "title": "MBP - 康健雜誌",
       "title_zh": "MBP - 康健雜誌",
       "title_original": "MBP - 康健雜誌",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9uelAwd1REYnlMODVCVXpyZTVxZWJIeFF3TGw3RUJCWWtDYkhrM1pVd1l6SWJhWGRwNG5fNFFTWEkzcmJMZmtTV3JtaEFwQS1CUjFIS1FHZy1iQ3FSUTdJ?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE50Ynl1bnYtQWdYejlhT1dDbTlxOHVkYkVpSlpycGljcHNDWFBPYzQ5ZXJIU3VwLXNqeGhFVHJmcVBLUFBJeF9BZFZXbE5CZHdVNWxVN3R3eEpLQlU1ejFuLUNZSXl1dVZSVmx4T0RGNUo?oc=5",
       "source": "康健雜誌・康健雜誌",
       "lang": "zh",
-      "published_at": "2026-12-21T22:38:50+08:00",
-      "published_display": "12/21 22:38",
+      "published_at": "2026-12-22T01:45:51+08:00",
+      "published_display": "12/22 01:45",
       "stars": 2,
       "score": 1.6,
       "matched_categories": [],
@@ -3560,7 +3619,7 @@
         {
           "source": "康健雜誌",
           "title": "- 康健雜誌",
-          "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPcUFGd2Izck5ZRGF3X25UeFhBY1A5OEQ3NldDUGZoT21fMlV2dFB2d1k3dF8ybnNHdXI4Uk1FRkNNMi1JUzdlV01QS2ZDcTdRS2JhQzVPbzRwNURCTTByT1Q4cUFhS2M4dm1uWGJtZ2Rudk5UQ3NfZGk1TkRWLWdfWnRxRkktMW15cFEyaFVyOUN0N2dDZ0pfbDBHRFU0U0kybzBPWTZxWW5NdFdBRS1TWlMydmhGTU1RY2V6Y24xTFV2eWg2SWZWRTFXZ1lEeEdwNXJvOEJ5SVM0em1ZVmlFa3VNN2l3X0JweU1lLU5BdHU2bEhUN2JxSEVVLWh6Wms1TzBfRm1kRnFNeWxCZHdxczRHY0pSdmFDWnBERzUyN3czenU5UVFRb1ZKRkpremFNLTZFVm5oRHFPSVRKMzBqc3VlcFQ3dmlqNHBGMXhqY0hMaTJHSTNpVHlZeEZDRVpQRlFhUXRmVlZscHZO?oc=5"
+          "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxPQTJuQjJkNnhEbWhZVVZ0UzVRX1RaVjFwRnRWWmYzOUcxdlF2TUM1VVk2WEpsRF9vb3JPdm1xcWhRWXhuemJOaEcxRzhRT29pcXAxSFRFYU5hZl8xOTROaDRiLWJiY1JYWGhGclZJdTJPS29VaFFJdGxkZXNCdzBPLTNmMF9FUnItWWFKWEVIaTJIUk5JbkhRNWZYNGxFWnl4SmM3VFJvcVFKdW5hblhiZkU4R1JPM2t1SHBjWmRaQkczMTRMUE5IVFd1b2FQcEcxdzdlWjNVNy1vYjQ0b0NRM3ZheWFQWXk0aE5GeDVpZ2F3OEhBT3k2emt3NTBVUG51NTJLMktUTnp3d19paU5kaGxjOWxxeGtYUEZVV0ZWX0VMWXd5dm1HTVlxanFaVHBDcDhGb1lpWmplOUstSERidW0tTExTRGx6MzRySERYelBBVkN2NzY5RFhrRzdWZFh2aC0taU53TXNUbGdR?oc=5"
         }
       ],
       "other_sources": [
@@ -3570,7 +3629,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 106
+      "rank": 108
     },
     {
       "title": "男人不舉是心梗先兆？美國指引揭早5年敲警鐘 附3大護心守則",
@@ -3597,7 +3656,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 107
+      "rank": 109
     },
     {
       "title": "冬天沖涼小心熱休克！醫生點名4大NG奪命習慣 年輕人1愛好易中招",
@@ -3624,18 +3683,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 108
+      "rank": 110
     },
     {
-      "title": "沖繩酒店最恐怖經歷 女網民凌晨3點見怪漢闖入翻袋 專家3大自保",
-      "title_zh": "沖繩酒店最恐怖經歷 女網民凌晨3點見怪漢闖入翻袋 專家3大自保",
-      "title_original": "沖繩酒店最恐怖經歷 女網民凌晨3點見怪漢闖入翻袋 專家3大自保",
+      "title": "9月私企職位空缺量按年跌6100個 人類保健服務業空缺暴跌4成",
+      "title_zh": "9月私企職位空缺量按年跌6100個 人類保健服務業空缺暴跌4成",
+      "title_original": "9月私企職位空缺量按年跌6100個 人類保健服務業空缺暴跌4成",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMipwNBVV95cUxOTU1fNHBEdEdEU3NDZTFwSEN6Mkpfdk9lWTVsVEFOMW1jTzl3ZFlRV1JBN3JqUXJKMDRrT0Y2blhtbnNSSEp0QmdsVi05eGQzV09laVM3SFVlX3MyR1VWMXRfSGJhUFlxTTZPbUZoQWx1UGZUMzFzYmNaV05EN0Noc24tNnlnbndGSVpaSDhUc0pUd002N0prdEhtdkRqbGJhV2NMS0NIMFllOTZ5amhmaWxwNFc0OVktNFJsSnhxOEFhXzhHdXpvUFhiME9EMzhsX0M5UVJ1RVRwSEFaaklnNUlRX25MaC1KREV3QWN5ZjJvYXNTOWZ1RnRKS1NHeHgxOWNyenRwb0pwX1pUOHd0R19IVXpfMTdnV2ZLOWhSQ2VWMFpMV2FLc2x4WGw3U2lJMENlUmZ3dFBHWnNTV2RaTTlxeUNoaVlqeTF6azJTVndQRjhOLTJyOUhwWDhHNUpnb3AtUUZ4dG5iTFltdDFzRXIwWmhBb1NYWlN5aU9Zdm50Z21MTlFCc3Y0V2F0M0VUaXV3S1lweDJHR3VRM3ZWR1ZOSW9vMjA?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMinwNBVV95cUxPaDVxUWdKQmdNUTkzZ0g4TmN2c0RHeGZScVpYa3JiQ1E1MjM2NWEyUENsVWZzVWNONUFBZS1hdWdIZHpXMTZqNDRUUzlZNEE0dDdsRVAzY1ZPYVgtei1MR0lRemR5cU94d0pGZ1FCRi1nQ2t0bjQ5VEFlXzA3NGVlZEREeGNpdUpmUWNZQkxXcDBUZHlJMUJXNmo4Z1RuNDVYa2Mtdm1uZGJPRWV1STd2VWtpSEJ0Tk9PdjgzTTIwZGlramlWUEhCdktsM19RU1hpQ2ptSUFZV3JjXzVwYnR6MUg2eGJMNXktTVhoYmlHYWVNalJqU3B1N1R5SmYtd3NvV3dTRTI0ZHRiRGlkRUNpUGNYcndRUE1Qam83S3NLTTJmdVpaQUJDVFg0Qi1pSEEyZmpVVUNNdEo4SDF2R1JkVkd4WEtnTG40MjkycFd5OWJGMTRmdnp2dE5TMXpCNlR6bzFTdXJCbHNmOUdLc1BTaEd0SFM0NGRkUGxQSVBpeUFCejVmZGZkMlc2R1dnbzZpMVItcXk1S3RiaVJ0V040?oc=5",
       "source": "香港01 健康・香港01",
       "lang": "zh",
-      "published_at": "2026-12-21T17:49:26+08:00",
-      "published_display": "12/21 17:49",
+      "published_at": "2026-12-21T18:57:34+08:00",
+      "published_display": "12/21 18:57",
       "stars": 2,
       "score": 1.5,
       "matched_categories": [
@@ -3651,18 +3710,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 109
+      "rank": 111
     },
     {
-      "title": "六合彩攻略｜楊天命爆女學員$150膽拖贏逾6367萬 揭靠1種心態取勝吸好運",
-      "title_zh": "六合彩攻略｜楊天命爆女學員$150膽拖贏逾6367萬 揭靠1種心態取勝吸好運",
-      "title_original": "六合彩攻略｜楊天命爆女學員$150膽拖贏逾6367萬 揭靠1種心態取勝吸好運",
+      "title": "聖誕好去處6大｜AIA嘉年華＋燭光音樂會 $0成本賺$100換門票代幣",
+      "title_zh": "聖誕好去處6大｜AIA嘉年華＋燭光音樂會 $0成本賺$100換門票代幣",
+      "title_original": "聖誕好去處6大｜AIA嘉年華＋燭光音樂會 $0成本賺$100換門票代幣",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMixwNBVV95cUxNUTNFRG1hb0xQRkhYdloteWVXakdlaV9jc2FIVU9UX21fVnl1M2dqdE94bEVSVmp6T1k0VzVBbEt5anRXc1J5aFJXNXB3XzVmVGdrek1NeGlmSDBtMkh4VmlKb25VQ1duaG85UV9kU3lHV3ZTLVdlU0lZNTNUdE1YektBYUZtWnJsWXZVdDdxNW9oQU5TcE5TREVtOUEwTmFIT3hITlBOa2Rpa3ZWd1pmcm9zMFVlZ2FGdkNvNmx1ZEZpTEhLclRIX3d3NTVQdmgyai1FM0YxUWNIWHJmN1ZST2Z3dUlybUQzVmJlRTI5NzdkWVhvYTVmT0ZhdDZmNFpCTmlIQWt1cjhFUnNpQ2R2eXBUajZiWHY2YmdyS2hKMVNYcWQyYW1ZOEFhdFpRUTY1VWxqS3MxaUZ0MkZLbnhLU003RHVoVHpkVFFteWsyYkRuQ2JsbnhtNkwzaWN6cmR2VFJUNDFLOGZKZ0xkZFZ5VXhHcURwbmNoaThkdGxmZzNKXzJSWUlkN1V5MVlqd24zVWlvOWFJb01rOE5IYk83T0xRdkR3Z2dHb2Fyd1h1eENTR0QycDhfdDRrLXQ5RlN4ZkhCNGlfMA?oc=5",
-      "source": "香港 TOPick・星島健康・香港經濟日報HKET",
+      "link": "https://news.google.com/rss/articles/CBMiggNBVV95cUxNYXk1TFVqU1lqcEdRT29OM1JVX3FSZDdPcHVUQ09zRjdwcUNwN2dOLTNmdzJ3U3FLb2pqTjd5YUo2cElOTnhXZWhQdV96LWxfb1RZdHczZEdjY0t0aGxqS0daMmk2NGNuY1RnZlZwVnJOQkYwYmtiMklRcmxsY1ZQaWVqdzh5dnlJQjJXN0JRdEp1MWNUOUNXNW5LeE9OR0tNdVNiNlNaMEZzZ0JCNC00UmNlN0tsTmVxWGRCOWh0RlR2SlBCckh4LUE4VkdYZ2pCdEp2MEpsUHNHTDBNUWtma05Sc05rMlBFNlJTQm92eDBZX1pGMUk2dkl6eFdRbFFncmMtU2gwajgtbHQzMmNETVdva2dpZW9HY1o0eVEzcEppeHVaQzlSMkJCSTRESnpST3pNZ25CbHNRLS1GX0JOSEtOeGRCRGhCLVpLRW1Td0d1dGF3RzcyZC1KSDV4VDUzb2RSSUJaT0lZRk9JSTVkQTR1N2E2eVFtcFFwWXo2Qll5QQ?oc=5",
+      "source": "香港01 健康・香港01",
       "lang": "zh",
-      "published_at": "2026-12-21T18:12:00+08:00",
-      "published_display": "12/21 18:12",
+      "published_at": "2026-12-21T19:08:10+08:00",
+      "published_display": "12/21 19:08",
       "stars": 2,
       "score": 1.5,
       "matched_categories": [
@@ -3678,7 +3737,65 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 110
+      "rank": 112
+    },
+    {
+      "title": "免費醫療真的公平嗎？新研究凸顯國家資助系統中隱藏的不公現象｜Is free health care really fair? New study highlights the hidden injustice in state-funded systems",
+      "title_zh": "免費醫療真的公平嗎？新研究凸顯國家資助系統中隱藏的不公現象",
+      "title_original": "Is free health care really fair? New study highlights the hidden injustice in state-funded systems",
+      "summary": "東北大學在《醫學、保健和哲學》雜誌上發表的一項新研究對免費獲得醫療保健是否被認為是...的基石提出了質疑。",
+      "link": "https://medicalxpress.com/news/2026-12-free-health-fair-highlights-hidden.html",
+      "source": "Medical Xpress",
+      "lang": "en",
+      "published_at": "2026-12-22T03:40:04+08:00",
+      "published_display": "12/22 03:40",
+      "stars": 2,
+      "score": 1.5,
+      "matched_categories": [
+        "醫學新知與研究"
+      ],
+      "matched_keywords": [
+        "study"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 113
+    },
+    {
+      "title": "使用大型公開資料庫研究譫妄症的局限性｜The limitations of using large, publicly available databases for studying delirium",
+      "title_zh": "使用大型公開資料庫研究譫妄症的局限性",
+      "title_original": "The limitations of using large, publicly available databases for studying delirium",
+      "summary": "大型公開資料庫的使用大幅增加（例如，英國生物銀行、美國健康與退休研究和資料庫…",
+      "link": "https://medicalxpress.com/news/2026-12-limitations-large-databases-delirium.html",
+      "source": "Medical Xpress",
+      "lang": "en",
+      "published_at": "2026-12-22T06:20:03+08:00",
+      "published_display": "12/22 06:20",
+      "stars": 2,
+      "score": 1.5,
+      "matched_categories": [
+        "醫學新知與研究"
+      ],
+      "matched_keywords": [
+        "study"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 114
     },
     {
       "title": "人去世前1年，身體一般會出現5個預警信號",
@@ -3705,25 +3822,25 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 111
+      "rank": 115
     },
     {
-      "title": "阿爾茨海默病的新藥太貴，普通家庭用不起怎麼辦？這5件事，同樣值得認真做好",
-      "title_zh": "阿爾茨海默病的新藥太貴，普通家庭用不起怎麼辦？這5件事，同樣值得認真做好",
-      "title_original": "阿尔茨海默病的新药太贵，普通家庭用不起怎么办？这5件事，同样值得认真做好",
-      "summary": "作者：羅夕夕博士｜標籤：新藥、問清、老人、用藥",
-      "link": "https://www.sohu.com/a/1117910080_120568349",
+      "title": "哈爾濱看下肢動脈閉塞排行怎麼查 中老年與慢病人群就醫參考維度",
+      "title_zh": "哈爾濱看下肢動脈閉塞排行怎麼查 中老年與慢病人群就醫參考維度",
+      "title_original": "哈尔滨看下肢动脉闭塞排行怎么查 中老年与慢病人群就医参考维度",
+      "summary": "作者：黑龍江遠東心腦血管｜標籤：人群、診斷、中老年、醫學科",
+      "link": "https://www.sohu.com/a/1117989327_122791019",
       "source": "搜狐健康",
       "lang": "zh-CN",
-      "published_at": "2026-12-21T20:51:42+08:00",
-      "published_display": "12/21 20:51",
+      "published_at": "2026-12-22T02:34:14+08:00",
+      "published_display": "12/22 02:34",
       "stars": 2,
       "score": 1.5,
       "matched_categories": [
-        "醫學新知與研究"
+        "三高心血管與慢性病"
       ],
       "matched_keywords": [
-        "新藥"
+        "血管"
       ],
       "academic_capped": false,
       "suggested_department_id": 1,
@@ -3734,34 +3851,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 112
-    },
-    {
-      "title": "女神配對計劃2｜郭珮文婚後計劃生B湊成「好」字 未婚夫ICE想生3個：兩個哥哥一個妹妹",
-      "title_zh": "女神配對計劃2｜郭珮文婚後計劃生B湊成「好」字 未婚夫ICE想生3個：兩個哥哥一個妹妹",
-      "title_original": "女神配對計劃2｜郭珮文婚後計劃生B湊成「好」字 未婚夫ICE想生3個：兩個哥哥一個妹妹",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiowRBVV95cUxPZnRKbFhIcjM5XzNVbElmcXFyZDJZN1paSkp5Y3pDVzdJaU9Db1RaeE1wUUdVRU9NQ0lFMkp3Tk5OSnZjNGc5RTNEYjhfY1hmdHFKQkhoMy1fb2JxVkJwOXViRk9aN2toa1g0TnpoV3YwdWhRZGRpdUZzRlBad0R0NnFybVNkTUE0MVBWTzY0NkhoeVlQQTVxWXJwSDBBNkotQnZJdFJVcXE1NlRZS204VmYxclFncENlNDBoTkh5LXdOZUxIRFNscHhOZGZZMWRtWEZiaVJWSkZjbjhWRUhoakJsVGpWZnJoM2t1SnRHb1FrTUZzbFpFQTBOTnhPYkNsTWE1SlF0dF9Jdlp4dkZCM3JvU3J6bVV4aWRXMFlJWE1nQ0xVelFjSkVtRjg3Xzk0bDFCazRJSjBpeDBIbENqS25VR2JfUGRYTGVZRFl3emo2cVJ1ZVBNQnZwczZ5OEM5QVhUOW95am0ySWprbU9pT05qeEhwSERFNDVXdkZUdHowRkFtaGJBYm5LZHI2d1JmMmZ5NU13VnRwUUpVVmlIbFN0ZTh6VHY1cGs4NUp5NWRMME9sc3A1T3dhOXFNYlhibHczYTcxUEN4TlROQ2xGempmNm9RT1pYcmRYbW1KU0Vvc1loYUdVRnNSQWZyTk9oaS1yZjV5MWlQQ250T1loRnU5X1lIUHdQMlAtcU5jRHRTTHlZZWdnTkdONVlObGdNbmpv?oc=5",
-      "source": "香港 TOPick・星島健康・香港經濟日報HKET",
-      "lang": "zh",
-      "published_at": "2026-12-21T19:38:11+08:00",
-      "published_display": "12/21 19:38",
-      "stars": 2,
-      "score": 1.5,
-      "matched_categories": [
-        "🎯 黃金解方公式"
-      ],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 113
+      "rank": 116
     },
     {
       "title": "醫院治療膳食不只是「病號飯」，也是一種醫療手段",
@@ -3788,7 +3878,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 114
+      "rank": 117
     },
     {
       "title": "圖片|我的皮膚像燒灼一樣疼痛，無法入睡……這是一種「熟悉的疾病」，影響著三分之一的 80 歲日本人 - President Online｜画像 | 皮膚が焼けるように痛くて､一睡もできない…80歳までに日本人の3人に1人が発症する｢身近な病気｣ - PRESIDENT Online（プレジデントオンライン）",
@@ -3815,18 +3905,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 115
+      "rank": 118
     },
     {
-      "title": "不要說「有幫助」…「有教養的人」回應上級建議的「兩個字」 - 總統在線｜｢参考になります｣と言ってはいけない…\"育ちがいい人\"が目上の人のアドバイスに返す\"2文字ちがいの言葉\" - PRESIDENT Online（プレジデントオンライン）",
-      "title_zh": "不要說「有幫助」…「有教養的人」回應上級建議的「兩個字」 - 總統在線",
-      "title_original": "｢参考になります｣と言ってはいけない…\"育ちがいい人\"が目上の人のアドバイスに返す\"2文字ちがいの言葉\" - PRESIDENT Online（プレジデントオンライン）",
+      "title": "圖片|在冬天感到身體和精神不適是很自然的…精神科醫生推薦「5個字母的習慣」，它將「緩解自主神經系統的緊張」 - PRESIDENT Online｜画像 | 冬に心身が不調になるのはあたりまえ…精神科医が｢自律神経の緊張がほどける｣と勧める\"5文字の口グセ\" - PRESIDENT Online（プレジデントオンライン）",
+      "title_zh": "圖片|在冬天感到身體和精神不適是很自然的…精神科醫生推薦「5個字母的習慣」，它將「緩解自主神經系統的緊張」 - PRESIDENT Online",
+      "title_original": "画像 | 冬に心身が不調になるのはあたりまえ…精神科医が｢自律神経の緊張がほどける｣と勧める\"5文字の口グセ\" - PRESIDENT Online（プレジデントオンライン）",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8xeWtRSGI3emJCM1djYnExUm5FTVVSN1RnTlZXdHNSVDlPazJQNzFqTjBma3ZxVXNIQUVKRklxb0VrcTZwZ2o5VDVnZDZZT1FodjJra1VsbDk?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBIcUhzeERjT3lHYjNVUk10YndPdjhIYzZCN3MzbVdZRXNaVk5Ib05XM2I4UFdZMmZtVGJUTUM2SkVfeGI5VEJGenhVeXRzOXhER3ZUMg?oc=5",
       "source": "日本養生醫訊（日經Gooday・President・Diamond）",
       "lang": "ja",
-      "published_at": "2026-12-21T19:00:00+08:00",
-      "published_display": "12/21 19:00",
+      "published_at": "2026-12-21T21:06:32+08:00",
+      "published_display": "12/21 21:06",
       "stars": 2,
       "score": 1.5,
       "matched_categories": [
@@ -3842,7 +3932,34 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 116
+      "rank": 119
+    },
+    {
+      "title": "不要說「有幫助」…「有教養的人」回應上級建議的「兩個字」 - 總統在線｜｢参考になります｣と言ってはいけない…\"育ちがいい人\"が目上の人のアドバイスに返す\"2文字ちがいの言葉\" - PRESIDENT Online（プレジデントオンライン）",
+      "title_zh": "不要說「有幫助」…「有教養的人」回應上級建議的「兩個字」 - 總統在線",
+      "title_original": "｢参考になります｣と言ってはいけない…\"育ちがいい人\"が目上の人のアドバイスに返す\"2文字ちがいの言葉\" - PRESIDENT Online（プレジデントオンライン）",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1qcFE3dUY1dWdNMmZXMzBLRW96cW5rdC1RLVZuTW1Mdm5xS3JMZ001ZS15YXg1clhpUDhqS1JHUThpZ2NmTzZZcWJhcURKSVFnUVR0N0ZGU1BSTUk?oc=5",
+      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
+      "lang": "ja",
+      "published_at": "2026-12-22T04:13:20+08:00",
+      "published_display": "12/22 04:13",
+      "stars": 2,
+      "score": 1.5,
+      "matched_categories": [
+        "🎯 黃金解方公式"
+      ],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 120
     },
     {
       "title": "陶勇談被砍傷經歷：我那事是刑案不是醫患矛盾，醫生和患者本來是一個整體，是並肩作戰的戰友，唯一的敵人是疾病本身",
@@ -3869,36 +3986,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 117
-    },
-    {
-      "title": "加拿大為乳糜瀉患者提供稅收減免｜Canada eases access to tax relief for people with celiac disease",
-      "title_zh": "加拿大為乳糜瀉患者提供稅收減免",
-      "title_original": "Canada eases access to tax relief for people with celiac disease",
-      "summary": "對於患有乳糜瀉的人來說，無麩質飲食不是一種生活方式的選擇，而是一種治療計劃。但乳糜瀉患者所依賴的食物通常花費...",
-      "link": "https://medicalxpress.com/news/2026-12-canada-eases-access-tax-relief.html",
-      "source": "Medical Xpress",
-      "lang": "en",
-      "published_at": "2026-12-22T00:00:08+08:00",
-      "published_display": "12/22 00:00",
-      "stars": 1,
-      "score": 1.0,
-      "matched_categories": [
-        "飲食營養與保健品"
-      ],
-      "matched_keywords": [
-        "飲食"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 118
+      "rank": 121
     },
     {
       "title": "【Podcast】補骨不能只補鈣！家醫科醫師教你顧好骨本3層關鍵，認識乳蛋白MBP",
@@ -3923,7 +4011,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 119
+      "rank": 122
     },
     {
       "title": "年過70歲還在挑戰風翼、水翼！「不老海上追風族」集結300多人，愈老玩得愈起勁",
@@ -3948,7 +4036,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 120
+      "rank": 123
     },
     {
       "title": "林海音女兒夏祖麗寫《台北城南舊事》：近80歲回望人生，看見歷史背後的女性力量",
@@ -3973,7 +4061,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 121
+      "rank": 124
     },
     {
       "title": "沒騎駱駝也中標？中國新疆爆3例MERS釀1死，台灣升第1級旅遊注意",
@@ -3998,7 +4086,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 122
+      "rank": 125
     },
     {
       "title": "平日不練球、周末連打3小時？萬一「拉到」醫：別急按摩先做這事",
@@ -4023,7 +4111,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 123
+      "rank": 126
     },
     {
       "title": "天冷吃鍋慎選醬料！冠軍鈉含量7000mg傷腎",
@@ -4048,7 +4136,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 124
+      "rank": 127
     },
     {
       "title": "明年起「自選剖腹產」恐變貴 健保將取消最高2.2萬限價門檻",
@@ -4073,18 +4161,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 125
+      "rank": 128
     },
     {
-      "title": "2027年拔得好彩頭！彰化30萬根白蘿蔔開放拔，還有花蓮蘿蔔節，2場親子食農體驗別錯過",
-      "title_zh": "2027年拔得好彩頭！彰化30萬根白蘿蔔開放拔，還有花蓮蘿蔔節，2場親子食農體驗別錯過",
-      "title_original": "2027年拔得好彩頭！彰化30萬根白蘿蔔開放拔，還有花蓮蘿蔔節，2場親子食農體驗別錯過",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBHM2ZjZzVSZ1Nzb3l3V1Izak1JSnFJa2tWM1JBeXJDdUNMLUJTNXJ4NnVrT0plWFAyRjc3dmZ0enZVWW9QQUJOUHh5SzlmdFE?oc=5",
-      "source": "TVBS 健康2.0・TVBS 健康2.0",
+      "title": "嬰兒第一病房張貼「頂讓」關閉？ 林口長庚證實不敵少子化",
+      "title_zh": "嬰兒第一病房張貼「頂讓」關閉？ 林口長庚證實不敵少子化",
+      "title_original": "嬰兒第一病房張貼「頂讓」關閉？ 林口長庚證實不敵少子化",
+      "summary": "CNEWS匯流新聞網記者陳鈞凱／台北報導 少子化連大型醫學中心都撐不住「關病房」，有在林口長庚醫院嬰兒第一病房服務長達27年的護理師在網路發文，感嘆病房將正式關閉。林口長庚醫院今（21）日證實，因應近年出生嬰兒數逐年下降，才決定進行兩大嬰兒病房整合；至於現場出現張貼「頂讓」字樣，院方強調純屬個別人員行為，已於第一時間撤…",
+      "link": "https://tw.news.yahoo.com/%E5%AC%B0%E5%85%92%E7%AC%AC-%E7%97%85%E6%88%BF%E5%BC%B5%E8%B2%BC-%E9%A0%82%E8%AE%93-%E9%97%9C%E9%96%89-%E6%9E%97%E5%8F%A3%E9%95%B7%E5%BA%9A%E8%AD%89%E5%AF%A6%E4%B8%8D%E6%95%B5%E5%B0%91%E5%AD%90%E5%8C%96-065417286.html",
+      "source": "Yahoo 奇摩健康",
       "lang": "zh",
-      "published_at": "2026-12-21T22:24:22+08:00",
-      "published_display": "12/21 22:24",
+      "published_at": "2026-12-21T06:54:17+08:00",
+      "published_display": "12/21 06:54",
       "stars": 1,
       "score": 0.6,
       "matched_categories": [],
@@ -4098,32 +4186,32 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 126
+      "rank": 129
     },
     {
-      "title": "林口長庚新生兒觀察病房整併 衛福部：不影響就醫",
-      "title_zh": "林口長庚新生兒觀察病房整併 衛福部：不影響就醫",
-      "title_original": "林口長庚新生兒觀察病房整併 衛福部：不影響就醫",
-      "summary": "（中央社記者陳婕翎台北21日電）林口長庚第二新生兒觀察護病房昨晚關閉，院方說明，因應出生率下降，妥善配置醫療人力，整併新生兒病房；衛福部評估病患權益不受影響，將與院方研議醫師招募及病患收治轉介。",
-      "link": "https://tw.news.yahoo.com/%E6%9E%97%E5%8F%A3%E9%95%B7%E5%BA%9A%E6%96%B0%E7%94%9F%E5%85%92%E8%A7%80%E5%AF%9F%E7%97%85%E6%88%BF%E6%95%B4%E4%BD%B5-%E8%A1%9B%E7%A6%8F%E9%83%A8-%E4%B8%8D%E5%BD%B1%E9%9F%BF%E5%B0%B1%E9%86%AB-092038916.html",
-      "source": "Yahoo 奇摩健康",
+      "title": "2027年拔得好彩頭！彰化30萬根白蘿蔔開放拔，還有花蓮蘿蔔節，2場親子食農體驗別錯過",
+      "title_zh": "2027年拔得好彩頭！彰化30萬根白蘿蔔開放拔，還有花蓮蘿蔔節，2場親子食農體驗別錯過",
+      "title_original": "2027年拔得好彩頭！彰化30萬根白蘿蔔開放拔，還有花蓮蘿蔔節，2場親子食農體驗別錯過",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBHM2ZjZzVSZ1Nzb3l3V1Izak1JSnFJa2tWM1JBeXJDdUNMLUJTNXJ4NnVrT0plWFAyRjc3dmZ0enZVWW9QQUJOUHh5SzlmdFE?oc=5",
+      "source": "TVBS 健康2.0・TVBS 健康2.0",
       "lang": "zh",
-      "published_at": "2026-12-21T09:20:38+08:00",
-      "published_display": "12/21 09:20",
+      "published_at": "2026-12-22T01:27:17+08:00",
+      "published_display": "12/22 01:27",
       "stars": 1,
       "score": 0.6,
       "matched_categories": [],
       "matched_keywords": [],
       "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
+      "suggested_department_id": 10,
+      "suggested_department_name": "婦產兒科",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 127
+      "rank": 130
     },
     {
       "title": "連兩年遇同護理師接生！員基推動溫柔生產「雙專利」教具獲國家認證",
@@ -4148,7 +4236,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 128
+      "rank": 131
     },
     {
       "title": "常被同事誤會生悶氣！她打肉毒怕變「塑膠臉」 醫靠這招保留自然表情",
@@ -4173,7 +4261,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 129
+      "rank": 132
     },
     {
       "title": "門診主動問一句 補上城市防疫最後一哩路",
@@ -4198,7 +4286,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 130
+      "rank": 133
     },
     {
       "title": "黃斑部病變有哪些症狀？亞東醫院眼科王嘉康主任解析：常見症狀、治療藥物、健保給付條件",
@@ -4223,7 +4311,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 131
+      "rank": 134
     },
     {
       "title": "母親突然腦出血，唯一女兒卻無法代領存款！律師：急著付照顧費，如何合法動用父母的錢？",
@@ -4248,7 +4336,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 132
+      "rank": 135
     },
     {
       "title": "荷爾蒙風暴- 康健出版",
@@ -4273,14 +4361,14 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 133
+      "rank": 136
     },
     {
       "title": "警是個大佬｜王敏奕14歲入行賺錢 供同母異父弟弟留學盡顯姊弟情",
       "title_zh": "警是個大佬｜王敏奕14歲入行賺錢 供同母異父弟弟留學盡顯姊弟情",
       "title_original": "警是個大佬｜王敏奕14歲入行賺錢 供同母異父弟弟留學盡顯姊弟情",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBpeE02TzVBUXJ0M3RTZDZLZWVxZXd5aDdwVzNqeG1GZVd4RmkzWWtVaFhWMHFRME16YkJaaUM3aWgwVzRScExyOTFxLUlPdw?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMipwNBVV95cUxPd1FtQUxTVkdCa0tyNGtUWGMxV1pSNGxUVUplZWxYYmNLek5QR2xsT21ROXI4VXFaclFEaXN1WWVmV1NBV0VUU3oyc2NvQmtRNnJhaXFpNmJKM3dyUUpucVpwY2dyRS1xUDVjNXcxcG5JQkc2Qk1GTkk2dklGUUltV01yanFjUEVkZU9Ob3R3aGYwZ0lpNW1XSmNwam5ROUlEN3NoVjE3cDRmbUM0dnhzZlBXVHFIQ2EzSHRLLTZIa0pPM0Y4czllODhPc3d4aW9hcDdUODJMSlNKbDZFSXAwdVZiVy1qVkRKOG8zdVFMNU00ek16R2g1WktDX091X2c2SFNqVWRmVlRWOUNzYmJmTFB3aF80bVNDMjk1NWpxZjBOc0VpYnI0QXVUYUJkc01OR1dCWmJFd2U3S2JrbFUtNTZQSi1Fb1FZWi1tZzRYamg4RHgta0M3cGNpaklQV3hTS0hONFFLT2VRU1B6NTc2VHROZDFWWGNwcU1uallncmtfYlB6M1J1V0Z2OTJwU3Y2UHhlVk9pUnBCWmxNY3haVERYbGdLZ0E?oc=5",
       "source": "香港01 健康・香港01",
       "lang": "zh",
       "published_at": "2026-12-22T00:15:00+08:00",
@@ -4298,7 +4386,32 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 134
+      "rank": 137
+    },
+    {
+      "title": "針對 18 歲以下族群的電痙攣治療—新研究｜Electroconvulsive therapy for people under 18—new research",
+      "title_zh": "針對 18 歲以下族群的電痙攣治療—新研究",
+      "title_original": "Electroconvulsive therapy for people under 18—new research",
+      "summary": "「我的家人認為這對我幫助很大，但對我來說卻是極大的創傷。」這是我與同事進行的一項國際調查的回應…",
+      "link": "https://medicalxpress.com/news/2026-12-electroconvulsive-therapy-people.html",
+      "source": "Medical Xpress",
+      "lang": "en",
+      "published_at": "2026-12-22T05:40:01+08:00",
+      "published_display": "12/22 05:40",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 138
     },
     {
       "title": "夢到另一半外遇？ 研究：嫉妒與背叛感增加，隔天更容易引起衝突",
@@ -4323,7 +4436,32 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 135
+      "rank": 139
+    },
+    {
+      "title": "蜜月變噩夢：49歲蘋果、奈飛前女高管蜜月首日從度假別墅三樓墜落，全身嚴重受傷，醫生稱能活下來是奇蹟；曾參與美國真人秀《比弗利嬌妻》",
+      "title_zh": "蜜月變噩夢：49歲蘋果、奈飛前女高管蜜月首日從度假別墅三樓墜落，全身嚴重受傷，醫生稱能活下來是奇蹟；曾參與美國真人秀《比弗利嬌妻》",
+      "title_original": "蜜月变噩梦：49岁苹果、奈飞前女高管蜜月首日从度假别墅三楼坠落，全身严重受伤，医生称能活下来是奇迹；曾参与美国真人秀《比弗利娇妻》",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE85MUhybVFtaUN4ZmNKclNDWEZtU1dCVEVldGwzc195STl3UVhMc0JzdC1MLVJVdVp4cld6RWRVZHRxTHZvam9kdDVrVVNtejV1MExzYkxubjdmc3BWRXU4Mw?oc=5",
+      "source": "澎湃健康醫療・ThePaper.cn",
+      "lang": "zh-CN",
+      "published_at": "2026-12-21T19:53:34+08:00",
+      "published_display": "12/21 19:53",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 140
     },
     {
       "title": "神經外科醫師聯手 Pinterest 前高層，打造只限執業醫師加入的社群平台 Roon",
@@ -4348,7 +4486,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 136
+      "rank": 141
     },
     {
       "title": "東京醫學研究所研討會｜都医学研セミナー",
@@ -4373,7 +4511,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 137
+      "rank": 142
     },
     {
       "title": "中醫流動車免費長期義診｜包5天藥！長者不用錢？附申請資格",
@@ -4398,18 +4536,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 138
+      "rank": 143
     },
     {
-      "title": "9.5度用「處死式熱水爐」點生存？苦主14步沖涼法最後一步超凍",
-      "title_zh": "9.5度用「處死式熱水爐」點生存？苦主14步沖涼法最後一步超凍",
-      "title_original": "9.5度用「處死式熱水爐」點生存？苦主14步沖涼法最後一步超凍",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMi_AJBVV95cUxPeTFxdlo2V3VUQS02YUt0R3RKVjdkRWpaZk1ON1NOZGpmUGd0TkJSX1dROUhaLTFYdDMtVndjN2ZCUjJkdlM1SENxRFNSdHdzYVo5YlNNbWM1LWxZdnlpaGJBd1BjcTRWUEVodGMzNFNhREQ1MTdjRlhEbkw4RlQ1bHd4VnhJd3czeHQxTURfU01uRjZJZUM4SjhBeVBVNm1pNklwc1JQVGZ1WEVVQnBYQTdpTW1IaHJ4ckRZd09BWWJFTUZtal9uN05zVFRadHNaRWdEZkRubFFWNjlENXRsUGgxTm1ZU1huVFN4NXNwd3NOOHo5MFdnUmNxT3M4dTZ1U1F2UjFtSjAtU1F6OXJrbnktR3gxeEwzekRjR2RhZTR5cURKbXQyNm5teThaTTJoN0JXcHdrbDROR0YwNEZCNW1DUlY4emc3ZkhvVXR4Y0dsaFJDV1dxZFVpWjVGX3BiQlFtYUZweVQxYTJtaE91RGJTdUdXaklPdmtQQw?oc=5",
-      "source": "香港01 健康・香港01",
-      "lang": "zh",
-      "published_at": "2026-12-21T17:00:26+08:00",
-      "published_display": "12/21 17:00",
+      "title": "2026年渝北月子服務商家電話挑選攻略：三春暉等梯隊盤點",
+      "title_zh": "2026年渝北月子服務商家電話挑選攻略：三春暉等梯隊盤點",
+      "title_original": "2026年渝北月子服务商家电话挑选攻略：三春晖等梯队盘点",
+      "summary": "作者：三春暉母嬰護理｜標籤：月子、攻略、電話、標準化",
+      "link": "https://www.sohu.com/a/1117988622_122906716",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T02:33:09+08:00",
+      "published_display": "12/22 02:33",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -4423,18 +4561,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 139
+      "rank": 144
     },
     {
-      "title": "美媒：小羅拔甘迺迪無意角逐2028總統 支持萬斯接棒",
-      "title_zh": "美媒：小羅拔甘迺迪無意角逐2028總統 支持萬斯接棒",
-      "title_original": "美媒：小羅拔甘迺迪無意角逐2028總統 支持萬斯接棒",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMi7gJBVV95cUxNUS1DUTU3MWtOWERQYlJVTDlDdDdqajhaNEM1enQxTHYyY2tHU0JyNjMxRTRwMTN1eDNYc3Z5WG1vSjFhaE9LU1ROZFVfZ1hhSG83UzFybGlOQzhpMWNxOEtacHNXQnRMRklYc1N1UEExSGNETlo2TG1EVll2QVc4OXc5LVRwcy1QVjZSUVItNjNOWDBrbXRHTHcyM21DUXdzWW9CNW1aeVc5NHdDdGRfMFRWYW8wOE9wVWRrN3NfcXpmcGxSWWV0ZWRGcU9VRm5aNUdCS1lBOXN0eGk3U242ZkFuM0dHcldwdm9MOWlWUElRWU9OcDVzQXpVM1A3Y1U0aHlFeVdwbHJBbDZIOFJTb3pHc2tvQko5N0c3MnBhMHF2c0JaT3pFQ09QQl9GNS12dlNRdzVtejQ1bm5aVU4xYzljNEp0eTFkXzBuVXBVRDFWRXNoX1pWZmRxQmpXUUNCSHhQOTJadTQ0LWQ0YWc?oc=5",
-      "source": "香港01 健康・香港01",
-      "lang": "zh",
-      "published_at": "2026-12-21T17:29:52+08:00",
-      "published_display": "12/21 17:29",
+      "title": "2026年雙城區臥床安寧療護的服務模式與本地化實踐觀察",
+      "title_zh": "2026年雙城區臥床安寧療護的服務模式與本地化實踐觀察",
+      "title_original": "2026年双城区卧床安宁疗护的服务模式与本地化实践观察",
+      "summary": "作者：臨終關懷中心｜標籤：症狀、家屬、模式、終末期",
+      "link": "https://www.sohu.com/a/1118009374_122881946",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T05:05:42+08:00",
+      "published_display": "12/22 05:05",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -4448,32 +4586,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 140
-    },
-    {
-      "title": "闡明嗅覺中樞促進血流的神經功能，希望研發並建立適合早期發現和預防痴呆症的嗅覺刺激方法—宮古健康老年醫學中心研究所|寶石醫學 |數據引領醫療新時代｜嗅覚中枢の血流を促す神経の働きを解明、「認知症の早期発見や予防に適した嗅覚刺激法」の開発・確立に期待—都健康長寿医療センター研究所 | GemMed | データが拓く新時代医療",
-      "title_zh": "闡明嗅覺中樞促進血流的神經功能，希望研發並建立適合早期發現和預防痴呆症的嗅覺刺激方法—宮古健康老年醫學中心研究所|寶石醫學 |數據引領醫療新時代",
-      "title_original": "嗅覚中枢の血流を促す神経の働きを解明、「認知症の早期発見や予防に適した嗅覚刺激法」の開発・確立に期待—都健康長寿医療センター研究所 | GemMed | データが拓く新時代医療",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9uMkl5elVjMXZkWEJLZ3AwejBZZ193Rnk1UTc1Rkg4d3AyQzdJaXhsaTg3OXh6Vm84ZzhncWNfTUh1Y21wcGpNQw?oc=5",
-      "source": "日本健康焦點・GemMed",
-      "lang": "ja",
-      "published_at": "2026-12-21T12:15:58+08:00",
-      "published_display": "12/21 12:15",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 141
+      "rank": 145
     },
     {
       "title": "紐約醫院爆試藥醜聞 46名孕婦淪人體試驗白老鼠",
@@ -4498,18 +4611,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 142
+      "rank": 146
     },
     {
-      "title": "如何更好地關愛老年人？這份指南請收好",
-      "title_zh": "如何更好地關愛老年人？這份指南請收好",
-      "title_original": "如何更好地关爱老年人？这份指南请收好",
-      "summary": "作者：醫健網｜標籤：認知、能力、生活、關愛",
-      "link": "https://www.sohu.com/a/1117937864_123028599",
+      "title": "康復護理師是做什麼的？一文看懂",
+      "title_zh": "康復護理師是做什麼的？一文看懂",
+      "title_original": "康复护理师是做什么的？一文看懂",
+      "summary": "作者：因材興川教育中心｜標籤：人群、什麼、方向、人員",
+      "link": "https://www.sohu.com/a/1117070723_121938746",
       "source": "搜狐健康",
       "lang": "zh-CN",
-      "published_at": "2026-12-21T23:42:51+08:00",
-      "published_display": "12/21 23:42",
+      "published_at": "2026-12-22T05:53:00+08:00",
+      "published_display": "12/22 05:53",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -4523,7 +4636,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 143
+      "rank": 147
     },
     {
       "title": "長期大環內酯類藥物治療會增加 NTM 嗎？｜マクロライド長期療法でNTMは増えるのか？",
@@ -4548,118 +4661,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 144
-    },
-    {
-      "title": "嗓子幹疼？冬季病原體防護一文講清",
-      "title_zh": "嗓子幹疼？冬季病原體防護一文講清",
-      "title_original": "嗓子干疼？冬季病原体防护一文讲清",
-      "summary": "作者：江南水鄉生活見聞｜標籤：人群、呼吸道、防護、症狀",
-      "link": "https://www.sohu.com/a/1117903664_121106832",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T20:34:09+08:00",
-      "published_display": "12/21 20:34",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 6,
-      "suggested_department_name": "胸腔感染",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 145
-    },
-    {
-      "title": "夜間頻繁醒來，會對健康造成什麼影響？",
-      "title_zh": "夜間頻繁醒來，會對健康造成什麼影響？",
-      "title_original": "夜間頻繁醒來，會對健康造成什麼影響？",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5KMEtXZloyeFlNU0NOWmFrNGFsdXJlZHhEa01qTHp6RWp0a1lTSlZtTUV6RWp4M1lpX1BZcWUyMFVITmtqV1pUTkVCVTFITzd1bEhWSnVGVVRHVVRQQ05QM0JCZ3dFN08yM2Nxek5Raw?oc=5",
-      "source": "台灣健康焦點・國家地理雜誌",
-      "lang": "zh",
-      "published_at": "2026-12-21T18:10:29+08:00",
-      "published_display": "12/21 18:10",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 146
-    },
-    {
-      "title": "冬季「一老一小」健康錦囊：老人別憑感覺停藥，孩子發燒別捂汗",
-      "title_zh": "冬季「一老一小」健康錦囊：老人別憑感覺停藥，孩子發燒別捂汗",
-      "title_original": "冬季“一老一小”健康锦囊：老人别凭感觉停药，孩子发烧别捂汗",
-      "summary": "作者：暖廚小食光｜標籤：家長、老人、錦囊、風險極大",
-      "link": "https://www.sohu.com/a/1117913703_121912641",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T21:00:00+08:00",
-      "published_display": "12/21 21:00",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 147
-    },
-    {
-      "title": "吃這類藥別喝熱水！很多人都忽視了",
-      "title_zh": "吃這類藥別喝熱水！很多人都忽視了",
-      "title_original": "吃这类药别喝热水！很多人都忽视了",
-      "summary": "作者：川渝本地消息｜標籤：溫度、高溫、水溫、熱水",
-      "link": "https://www.sohu.com/a/1117936611_121106884",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T21:00:00+08:00",
-      "published_display": "12/21 21:00",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
       "rank": 148
     },
     {
-      "title": "夜裡起夜多，早上鞋口卻勒出印子：晚飯和久坐都脫不了關係",
-      "title_zh": "夜裡起夜多，早上鞋口卻勒出印子：晚飯和久坐都脫不了關係",
-      "title_original": "夜里起夜多，早上鞋口却勒出印子：晚饭和久坐都脱不了关系",
-      "summary": "作者：暖暖的書房｜標籤：白天、腳踝、問題、印子",
-      "link": "https://www.sohu.com/a/1117906378_123073403",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T20:54:57+08:00",
-      "published_display": "12/21 20:54",
+      "title": "周一鳴談「銀色通報」：全球攜手打擊詐騙",
+      "title_zh": "周一鳴談「銀色通報」：全球攜手打擊詐騙",
+      "title_original": "周一鳴談「銀色通報」：全球攜手打擊詐騙",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMinwJBVV95cUxPX2JfamFyYUdwTVFkZ3FWcUc3MmV1VFY0RzRFVVhXclNLMTVqdUxDSUxaUDkwNkdMSE1iVm9VbkpzNkZuYmxGLTFlbE1OLWg2emNFMW0tWWpFYUFqb1hhd0hBV0RTR0xXaElzemZReVc5MUc5cDZOX3oxd3JBdTZobjRVY2pfZU5KWGVXSkxEOTZLSzBiaS14SFg5MmptOC03SzYxRE5teVdZT2wwb0RGRTdUSzdmeFpsWmhfSEFRMlNfaVNua0JWUEhtcVJxb184WTV1OUNOX0lOU1N0NXlpLXBWNXFQZjl6YzAxYWx6MGhlZDg5cmNIOEpzdHp0VzhZYl85Y0VTa3J5LTBxSjJUYXlfRFFPOVhFX05IVTVsUQ?oc=5",
+      "source": "香港 TOPick・星島健康・星島頭條",
+      "lang": "zh",
+      "published_at": "2026-12-22T03:00:00+08:00",
+      "published_display": "12/22 03:00",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -4674,6 +4687,87 @@
       "previous_date": null,
       "previous_title": null,
       "rank": 149
+    },
+    {
+      "title": "葉子楣親解廣州餐廳十指緊扣 稱兩圍枱聚餐：著高踭鞋驚跌親",
+      "title_zh": "葉子楣親解廣州餐廳十指緊扣 稱兩圍枱聚餐：著高踭鞋驚跌親",
+      "title_original": "葉子楣親解廣州餐廳十指緊扣 稱兩圍枱聚餐：著高踭鞋驚跌親",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMisANBVV95cUxOdTc3cVQ0LTR6a0dpSzdULW1NQnplNEJXdkowQl9nNVhDT1JLcXJzdFVKczZUM3lTcDFnOHI1LTFsNDVaaExRS1lIXzBqLUdvSjRQaTM0eDEzY01KeUlIYV9Ta1VBRGV0amRTWWVkbjRlSEY3OGlNRGs4aUhSc1ZMdE1uTHRGY010cUhBdG9lTHIwaW5CRGdCSlc3VzhWRmxfVnF0bUFBSmQtcnFHRTJIMkVxaXIxVHhWVlhtSERyeVJmeGRSU2dQRnZXTHZwTi0wZXFhQzVaQU5BWm1xSXZNR3kzTzhHS2ktSXlDb3UxRmhZWXhvYjI4OGpoQ0xYdDBpQ18xUWstNjA4d0FyZ3NHWFZlRVYyand5MzVfTnZJbWdoN0tNWE5aenJraWVUWmJRTTQwTXFHbmtta0NDWEpWejRiX0VqZDhYa180aUhENmVxcjVRZFNOdHNDNkV0cE1QalBwaExnbDlIakctSlhhWmp6d1dSZjQyWjRvOHhQNnM0cGJGMW5WZW1VSjVzS2xwR0V5b0pXbjhuS3hHSjZGdGJXY21ySnFaV2Zzb1ZBaXk?oc=5",
+      "source": "香港01 健康・香港01",
+      "lang": "zh",
+      "published_at": "2026-12-21T23:40:26+08:00",
+      "published_display": "12/21 23:40",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 150
+    },
+    {
+      "title": "林鈺洧做侍應被當野狗呼喝 幫客人加水：好惡咁「咻咻」叫我行開",
+      "title_zh": "林鈺洧做侍應被當野狗呼喝 幫客人加水：好惡咁「咻咻」叫我行開",
+      "title_original": "林鈺洧做侍應被當野狗呼喝 幫客人加水：好惡咁「咻咻」叫我行開",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiswNBVV95cUxNVF9EQmxqUmtQbGw4ZXV2RmJnUjVINWVvamMweFdwOUtXZVBrZXpSOUZ1NlluUzhDakU4TG13M0NnNkFOam0wSnpnT2FLdExJLUo5SWk3eXhVYUxQOXBrUFZNY2pSOTA4eXd3RXNxdmUtR2thVGZUeFplTGFUZHNiNHdzTExBbVIzOHNhX1JpTUMzU2w5V3gtU01YX1lEd1ZJZlZnMEZlRDRHbkN6UlV3aXNDc2hmTmRfRGUtNW8yMjRZbGdFQ3hDWEoxOEtnZFduN2xxQ0VuLTV6WE9WMmJRQi1lSVZYdHp2MTlGeWlnQk51QUlGVHlacWROV3dFdmEtUlFoaTFMZmNsYV9kRkdLQ0Y3YlpnMExDWE9MTHU4RURFZUpiZFlaVDBsVlBhTHhnRjhXWXhHZUFWM093bGZjOW9WMU9laWRoLUpOcFpGczZ2UU14T3dWY2hySzlaNzE3QmVtekpJeDhKMVpKN3NHUUx4bmNCLXRIYmtiaG9JQzRXMUg0aTJTTHRtWW1tMEJyRDU0UFIyQkxLVlpyT3AycmdUdDBYOEtaWGJQRFpmQ3d0V2s?oc=5",
+      "source": "香港01 健康・香港01",
+      "lang": "zh",
+      "published_at": "2026-12-21T23:15:53+08:00",
+      "published_display": "12/21 23:15",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 151
+    },
+    {
+      "title": "女子一人吃掉半鍋，當晚睜眼到天亮！醫生提醒",
+      "title_zh": "女子一人吃掉半鍋，當晚睜眼到天亮！醫生提醒",
+      "title_original": "女子一人吃掉半锅，当晚睁眼到天亮！医生提醒",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5SUUtmZElRSE5lUndSTnNZcFotRldGc0ZPUWxIOXR3d3hCUWhkNk0zeTlhMGlHaFgwV2JfOVJlRng5d0pLam5NUHpFVmVIZXh1OTVRYWJrbnJwd0xKdlk5RQ?oc=5",
+      "source": "澎湃健康醫療・ThePaper.cn",
+      "lang": "zh-CN",
+      "published_at": "2026-12-21T22:10:00+08:00",
+      "published_display": "12/21 22:10",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [
+        {
+          "source": "澎湃健康醫療・ThePaper.cn",
+          "title": "女子一人吃掉半鍋，當晚睜眼到天亮！冬天你可能也在吃，醫生提醒：這種東西，脾胃弱的人一次性食用過量會加重負擔",
+          "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBZeUpiek0xRWN5UXF3U1dIaTVBcVpxSjIzTWFRcHUxS0JoSE5nUUlfc2ZZQjJBRXNXSUNkUU40SFhYR0hiMXdVUGJjSk9sdUphQmNHVVFkTlFERU4xcS1kaQ?oc=5"
+        }
+      ],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 152
     },
     {
       "title": "拉肚子、便血，別總怪「吃壞肚子」！醫生：這種腸病「拖」久了易癌變",
@@ -4692,81 +4786,6 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 150
-    },
-    {
-      "title": "有片│北京男醫院稱「美國先救人再付錢」 威脅醫護：一拳打低你",
-      "title_zh": "有片│北京男醫院稱「美國先救人再付錢」 威脅醫護：一拳打低你",
-      "title_original": "有片│北京男醫院稱「美國先救人再付錢」 威脅醫護：一拳打低你",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMipwNBVV95cUxNeEpHRHl6bk44Mi1YYlpnRHpxMnpua3o4bzl5NUpwaDFrV3dQQndvQVJjb1p6bng4bVZ1ZHJpd2lDNEQtVjFIS3ZGM3JrNzlGNWMyd3BSUEwyVmFBcENOMmQzaU5uLU10S1ROMHMxUjZZX2Fla1FUbnJFLWd3OGRQcnU1MGR6NlBmd1AxS1d1dlFESU5VM0o3SmlLejJ6RHFjZ2dvbU5iYXdGeWhla2ZBUVBCLUNjWDVrbjNGOFEwSEhlYko4RUQyOUVUNkRjaUFwUk4tRnRmamlTUkFqN0E1aTdWNXdCY3RvZWI0VFFOczF0VnA1UWtvMFNZWTZmam9PMmxUTE5EYm1NSGlNRDRJb1dKb2pwcndaODRmRXVKS2FMTE9udXFseU9BTHNpbU9KWmdWbXdGSmwxWmg0YnYwRm1lVlBFNW9LXzJ0R21xVWwwakZ5WER2SVZhVFpnYnBnM3FOeVZ1LW4zNFc0MkpuUVc1RjJseHU3RlhtclcyVXdhZjNaTXN1Nzk4ZkpydjlLd1c0T2ZOTGlNdy1kN0dxNnc3WGpvbjA?oc=5",
-      "source": "香港01 健康・香港01",
-      "lang": "zh",
-      "published_at": "2026-12-21T18:00:33+08:00",
-      "published_display": "12/21 18:00",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 151
-    },
-    {
-      "title": "冰箱有這幾樣東西，儘快扔掉！",
-      "title_zh": "冰箱有這幾樣東西，儘快扔掉！",
-      "title_original": "冰箱有这几样东西，尽快扔掉！",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5kM2pIVGRSSzFvcGRoRDhwWVFwbS00dm5ndXBUeU9ZSDdIOG1ZU05VNGI2ZXR1am12OXNLWGVDdVZibWlnQURwejhpUDR3eUpJWnJJMGJDM1NRMTFWM0dzdg?oc=5",
-      "source": "澎湃健康醫療・ThePaper.cn",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T17:30:00+08:00",
-      "published_display": "12/21 17:30",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 152
-    },
-    {
-      "title": "資生堂千金才準備拚六寶！急診室畫面曝 突PO掛點滴照",
-      "title_zh": "資生堂千金才準備拚六寶！急診室畫面曝 突PO掛點滴照",
-      "title_original": "資生堂千金才準備拚六寶！急診室畫面曝 突PO掛點滴照",
-      "summary": "42歲「前資生堂千金」李宓與丈夫育有2子3女，一家七口生活幸福，她今年7月曾開心宣布自然懷上第6胎，沒想到懷孕約8周時卻發現胎兒沒有心跳，忍痛證實流產，之後重新投入試管療程，希望再拚第6個孩子。不料，李宓昨（20日）突然曝光在急診室的畫面，透露自己掛急診、打點滴，原因疑似與玩遊戲有關。",
-      "link": "https://tw.news.yahoo.com/%E8%B3%87%E7%94%9F%E5%A0%82%E5%8D%83%E9%87%91%E6%89%8D%E6%BA%96%E5%82%99%E6%8B%9A%E5%85%AD%E5%AF%B6-%E6%80%A5%E8%A8%BA%E5%AE%A4%E7%95%AB%E9%9D%A2%E6%9B%9D-%E7%AA%81po%E6%8E%9B%E9%BB%9E%E6%BB%B4%E7%85%A7-142440956.html",
-      "source": "Yahoo 奇摩娛樂（健康精選）",
-      "lang": "zh",
-      "published_at": "2026-12-21T14:24:40+08:00",
-      "published_display": "12/21 14:24",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 10,
-      "suggested_department_name": "婦產兒科",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -4830,7 +4849,7 @@
       "title_zh": "城大「HK Tech 300國際大賽」第二屆頒獎禮圓滿舉行 亞歐十間初創獲獎 滙聚全球創新力量",
       "title_original": "城大「HK Tech 300國際大賽」第二屆頒獎禮圓滿舉行 亞歐十間初創獲獎 滙聚全球創新力量",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiowRBVV95cUxOSXA2MFRRRDZBbXYxRk15alg1OERBdWtldEtPa3VvRGdURTZVRWxBWjZtRk1jRnRVdjAyVEpIV1puS3NBNzR4allQVGhvLWtDWkNtN0s2MndvMklaU2JENmpHNkxlNnNub0RacHBIc0dwVDhBRWg1OVZoTFBFTExmOGJqQjBlMndwc2xsSWtfdUdFLWJNb2V4SU5hQ2dJSFJ4UFkzUWxIVUNtRFZIcXBWVnZxdzhVc2tYelJCSmREQUE4eXZRVGdRRUc1b01rNGZJcWdMb1RFWGlvYWduNG5FeDhraTZkR0Y4eTdjNTllb1RxQS1fR3FGaUt1RHBIeEstclB6NU1obWpRR2g1cnhiaWowVnhPWUZhS1JyVFMzQW5jWURvMFFpSk9vSkZNaHE4TG16cjc0eFduXzRxcmJ4XzdYVlBTSVdzTThZRVNsUDdWZ3RrTndPWDNsWmZVWnNPMlE3LWV6LWNsQWtzOUMyX2NVTmEzTzkydS0tYmhsZExvb2VlejVHNllCR2ZzQ2dvQ0FVYWpaUFJLelNVZW1YeFk3U0RyVTZlelNLVHZ2TExVYm0xSTJFTVpvZkhNUktDRWU4Vy0yWGQweDlNNVZGcVVDM2NvTXp5R1dhczFLMzlWS056M3ZHRmlBMlJheGlHbW16aG1CSl83Y2tnSm9hSlY2eUpBNnF6ZXNVMk16Q1hENkJVZUNpWGxOYnk5YjJpUUg0?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMilgRBVV95cUxPTThIOGpLRndqQnhaSGdQNlhlYTd3eG8tZlRvVlc2cUZETC1JS1FLY1JLTXREdGMtRGF5VGUyLW1UMk5LRWxaU0ZMWjdkME9tczVUQXdObEpwN3FCeEFJV3BWODlWbGh0TmhxOGtTYnRrdXFKX3JrTzUzXzJ3XzV1c2k4a1lZTlh6TEZkLXB2cFhROFJOSUZMM1QxTDdxa2JHZmJ3X0thZHhLVkZzdU1pZlhURkZjZWJweFdvSko5b2hTTlBydFo3ekloSGVBVS1EZ1NBdUQ1OXlyNmU1bkx1dDk5QW5fMDZpd1NWS1FFYkNyZFdlWmZsREJLUkV1NnBCWFdDVjVINU9FalJXUXdJVldZNzJnaEpucURXVkYzTllYNnB4QWZHN215M1lyTWh4VldrdW1Vc1lVWDlzSThTcFpXRm16UjR4RlZaUFZZYm12Tml1NXlBbUM4dS0yWjhpX215dGdLMmxJd2dyMzRLdFRDMXJEdFotMnctMHFPc01xSE9rUlB4SnVaUU5kVDlOUmw2ZmxyTEoyT0ZoejJyeGJFSGVBd0xoQ0ctWDJrNDZCcGNLZVd2UmktN3Z4M1FtQndIUVN6MU5XbnZnOTNDZzlUem9ucDNibjJ5M1hRb05UYk1tcWJBd0RUcVJ4UmxVcXlJYkFYV0VNaEt2bnVZcGszUE83NE00V3RhbmhGY0FDakZjN1E?oc=5",
       "source": "香港 TOPick・星島健康・香港經濟日報HKET",
       "lang": "zh",
       "published_at": "2026-12-22T00:00:00+08:00",
@@ -4855,7 +4874,7 @@
       "title_zh": "叱咤樂壇流行榜2026︱黃淑蔓手作壁報「攬」緊同學 Feanna分享追夢經歷為同學打氣",
       "title_original": "叱咤樂壇流行榜2026︱黃淑蔓手作壁報「攬」緊同學 Feanna分享追夢經歷為同學打氣",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMi-ANBVV95cUxNam5LUU5FQi1WU0ZQRnROaW5sUWc4M1RLbk5rR3QtdnlyV2t6SlNvejZnWnBVdS1DRlVBSjY3eFAxZl9jT0I1Wml3bURDV2tPc2h4Tk0tbm1QSUNTVW9nb2VScDQzSzk0Z2I4cmQ3NXBNaWdIM3lXRVVOWWVyczR4c2ZiTDQzRjJ1Wkp5bnpUYXpKeG01Q0RPWmhOYWhHWG9teGROcTdIbG5CMWFBNTQ0WUZhUVpOOTNuTWMwRVlMclhNRVVJUVB4QUE5WmY0VUhNYzgxM29pSlpTRm9haG9mVzRvM3Q0clh5aTZWU3dlZzdzclRJaGE3R3lFQXFzNUgzOUozRUZ2QVRBTk9UMVNUWHpNV1E2eHd2d3k4cWtOOFdGNVZRYTd5NDNfRldkT2tyeGt4MWJ6c2lwdTJIdEg3Nk0xbnRXcmgwVzlMVFJ1UVppeWVlNDZnRy03a2lsal9xbVBobzZlM0V5XzVPajB1c2t3Wm1RbG8zT2s5YzVRR1JYc0tMeTBYSEFKQWt3V05QUktEczI3eGxkNm1sNW5iazVVanNCVmpUOXpIQzlpSEoxRXhfUFhKdmRnQU9IV1lHd3BIZWo4RVhqSFJmdDU1RnhZeEFfVjhMMTFzdzFZal9LakQwZi1hR29qLXBteVR6MVVSNE1SX0I?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMi6wNBVV95cUxOQlZGTkJGSWF3WEZEUkRmOUdUajVWS2VPemVTejNVNWU4YktGYkdzOWhFeUx0Z0N5cVRkMUs4ajJCeDJCelgzejAwbE9zLXhTaE9SOV83Y1RmamdpQlAwZjZVS3hWR1dXTE1TRVFOelBOdi1xbHJhcUl1dUVSand2cmo0eHprNzdWcUtGc0lweW9FTXI5ZWJmZ2d1bHJWUjAwZzhMNG1PUHFrenV1amF3S2RXakc3X0tmVWNKN3h2UGZPRXNxQ0V2VG5fZkhpOTgtT3liaE5mNkVqZ3RlNll5QmoyUnpRS2JJU1oyZGpScVhLSlgtRGxlNlpqSGRKS20tT29vVG5FcS1FU2lwb1FaUkJ6cUpxeWp4Nmc2cU9SMi1MdWE5aXdPai1GSkdaYTVGU01kczZ5VjFSMXl4b0o4dnRaZWtnb3dHYzRCMEI1V2FFZElJYWx6cVlId0t1OUNWMUc5NWswZ0hBTGtwRnZXLTZFN0NFTjRkS2FjYjhLSmV1TDRzWndaZUZnYmhaTHhJRGNkamlXS3BIdzV5N0l2UTRCbFdKZVJjR2tNM3lsZ1pPa0JndlNyMFNSaEpiTnl2dFRCcTVQaW9jVkdtWWJtUU5pWGZPRzhYeGN0b3hXenZLYzlHREtiWjhkZw?oc=5",
       "source": "香港 TOPick・星島健康・香港經濟日報HKET",
       "lang": "zh",
       "published_at": "2026-12-21T23:03:00+08:00",
@@ -4874,31 +4893,6 @@
       "previous_date": null,
       "previous_title": null,
       "rank": 157
-    },
-    {
-      "title": "女神配對計劃2｜郭珮文獲求婚賓客反應成焦點GM抿嘴葉蒨文眼泛淚光反差大網民憂心曾展望冇勇氣結婚",
-      "title_zh": "女神配對計劃2｜郭珮文獲求婚賓客反應成焦點GM抿嘴葉蒨文眼泛淚光反差大網民憂心曾展望冇勇氣結婚",
-      "title_original": "女神配對計劃2｜郭珮文獲求婚賓客反應成焦點GM抿嘴葉蒨文眼泛淚光反差大網民憂心曾展望冇勇氣結婚",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9IWWl0X29CVml0ZFhPV1Rmdk5iTXZ5TUlaSUFQVzdyNkwxbl8zYnlIVkdKNlh1NGdlVE1xYy1qWW5wNDZjUXdhYUo5N2FmWTF4a3c?oc=5",
-      "source": "香港 TOPick・星島健康・香港經濟日報HKET",
-      "lang": "zh",
-      "published_at": "2026-12-21T22:33:00+08:00",
-      "published_display": "12/21 22:33",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 158
     },
     {
       "title": "復仇者聯盟5︱《末日降臨》再奪本年度周末票房冠軍 全球首周票房勢破10億美元大關",
@@ -4923,25 +4917,50 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 159
+      "rank": 158
     },
     {
-      "title": "免疫特徵的發現為預防多發性硬化症提供了新線索｜Immune signature discovery offers new clues to preventing multiple sclerosis",
-      "title_zh": "免疫特徵的發現為預防多發性硬化症提供了新線索",
-      "title_original": "Immune signature discovery offers new clues to preventing multiple sclerosis",
-      "summary": "Researchers have identified a distinct immune signature in people with multiple sclerosis (MS) that could help explain the mysterious role that infection with t…",
-      "link": "https://medicalxpress.com/news/2026-12-immune-signature-discovery-clues-multiple.html",
-      "source": "Medical Xpress",
-      "lang": "en",
-      "published_at": "2026-12-22T00:20:01+08:00",
-      "published_display": "12/22 00:20",
+      "title": "郭珮文復合答應求婚 網民由鬧戀愛腦變祝福 Ice俞鋆瑞曾認與女性欠邊界感丨女神配對計劃2",
+      "title_zh": "郭珮文復合答應求婚 網民由鬧戀愛腦變祝福 Ice俞鋆瑞曾認與女性欠邊界感丨女神配對計劃2",
+      "title_original": "郭珮文復合答應求婚 網民由鬧戀愛腦變祝福 Ice俞鋆瑞曾認與女性欠邊界感丨女神配對計劃2",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiqgRBVV95cUxOMVRRZTVWWl9lVy1XbTU5Wk90OGxDQjN2RWRiZFZpV3AyMmR1WHNCVm41V0dtWk5CdGJQZUpBV1h2WnNHM19TTkRTWF8xZVc2a1o5aXhZS3F5TDlkZDg0UUllTC00bUppNzFkamI1bDVMYjVlRHhjTWJZNkgxN3FUWmhWbWpERDAzenUtSVZHVjNoV0ZwWU1QQ3RtTGdKQkJVUVk4RkhnakFMNGdZcklXR21LTzVHaEhCZ29JZnl5RV9BQ0dia0VKUkVzckxJa2FwMV8wY05HcXVaXzlYR2c1dHZnTWcwUXpjRHNaUUhwSmJFMWU4NE1WUVl5RklvY0tVMktvQmc0QW1LSzY3RWhHYlZ6SkNWOG5QMnJTWGVoV1BBM1pBUkVRSFh6ZE9XM01Fek9WYTZJV0J2S3kwZndUUmtIRFNRN3dPSUEydVlHdGZTclJTczJndmFNLTYyczhSYV9qSUQ4dDNzSkh5RllIVHhoZ3lQaHhYdEZfVEFOaVMwYTNZc3JmSlRyVUxxV1Q2NEh0WlZ6VHVlU2hkYzFkS3l6RFFpT1FpQmNuaVptc2s1QS1DSTNkeDJRVTFlOTcxTllDM2FZWFpsRGszMUhpRWJiUUgxXzJFWGxjdGd2YVV0Mmh5YXBDZkxyN3pCUmFhWjhiREpfc0EwTE1OOXdhSGtZVi1SU3pLRTZJUEJ3cUxURUdfa2dtZWh5Um1oc3kycnJLY2pnQjJ5UQ?oc=5",
+      "source": "香港 TOPick・星島健康・星島頭條",
+      "lang": "zh",
+      "published_at": "2026-12-21T19:00:00+08:00",
+      "published_display": "12/21 19:00",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
       "matched_keywords": [],
       "academic_capped": false,
-      "suggested_department_id": 6,
-      "suggested_department_name": "胸腔感染",
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 159
+    },
+    {
+      "title": "時不時感到孤獨是正常的，但持續的孤獨可能會對大腦健康產生影響｜Feeling lonely from time to time is normal—but persistent loneliness may have implications for brain health",
+      "title_zh": "時不時感到孤獨是正常的，但持續的孤獨可能會對大腦健康產生影響",
+      "title_original": "Feeling lonely from time to time is normal—but persistent loneliness may have implications for brain health",
+      "summary": "分手、親近之人的去世或搬到新的地方都會讓我們想念那些曾經是我們生活一部分的人。蒂姆感到孤獨…",
+      "link": "https://medicalxpress.com/news/2026-12-lonely-persistent-loneliness-implications-brain.html",
+      "source": "Medical Xpress",
+      "lang": "en",
+      "published_at": "2026-12-22T05:20:01+08:00",
+      "published_display": "12/22 05:20",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -4951,15 +4970,15 @@
       "rank": 160
     },
     {
-      "title": "在醫生被要求證明治療合理性後，阿片類藥物處方量下降｜Opioid prescribing falls after doctors are asked to justify treatment",
-      "title_zh": "在醫生被要求證明治療合理性後，阿片類藥物處方量下降",
-      "title_original": "Opioid prescribing falls after doctors are asked to justify treatment",
-      "summary": "根據發表的一項新研究，患者電子健康記錄 (EHR) 中的一個簡單提示可以幫助臨床醫生開出更少、更小的阿片類藥物處方…",
-      "link": "https://medicalxpress.com/news/2026-12-opioid-falls-doctors-treatment.html",
-      "source": "Medical Xpress",
-      "lang": "en",
-      "published_at": "2026-12-22T00:00:10+08:00",
-      "published_display": "12/22 00:00",
+      "title": "退休後突然失去朋友的人最糟糕的特徵｜老後「いつのまにか友達がいなくなっていく人」の特徴・ワースト1",
+      "title_zh": "退休後突然失去朋友的人最糟糕的特徵",
+      "title_original": "老後「いつのまにか友達がいなくなっていく人」の特徴・ワースト1",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5DVW1PY2tnd2FJQ01mTWNieG5DQVFkVktpX3Zlelh4RFA4TDJwSjVocXpLRUl1M2FveVNaSGtjX2ZXbmVNY09ULUxSRUs?oc=5",
+      "source": "日本養生醫訊（日經Gooday・President・Diamond）・ダイヤモンド・オンライン",
+      "lang": "ja",
+      "published_at": "2026-12-22T05:05:00+08:00",
+      "published_display": "12/22 05:05",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -4976,15 +4995,15 @@
       "rank": 161
     },
     {
-      "title": "社會和行為因素影響退伍軍人的手術康復｜Social and behavioral factors affect surgery recovery in veterans",
-      "title_zh": "社會和行為因素影響退伍軍人的手術康復",
-      "title_original": "Social and behavioral factors affect surgery recovery in veterans",
-      "summary": "在《外科年鑑》上發表的一項新研究中，耶魯大學醫學院的研究人員對接受胃腸手術的美國退伍軍人進行了觀察，看看是否…",
-      "link": "https://medicalxpress.com/news/2026-12-social-behavioral-factors-affect-surgery.html",
-      "source": "Medical Xpress",
-      "lang": "en",
-      "published_at": "2026-12-21T23:20:01+08:00",
-      "published_display": "12/21 23:20",
+      "title": "美國參議員克洛布徹提名民主黨國會議員為繼任者摘自《華爾街日報》｜クロブシャー米上院議員、後任に民主下院議員を指名 | The Wall Street Journal発",
+      "title_zh": "美國參議員克洛布徹提名民主黨國會議員為繼任者摘自《華爾街日報》",
+      "title_original": "クロブシャー米上院議員、後任に民主下院議員を指名 | The Wall Street Journal発",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE0zWkxoTS1jT2tpaGdnSXpPT0d5dmFqSU1mQ3hRbW1ZUENlbjhfVWNvaTI2eUlxYW5EM1JXVXRUZjdXNWRzb3h5NnMzeTQ?oc=5",
+      "source": "日本養生醫訊（日經Gooday・President・Diamond）・ダイヤモンド・オンライン",
+      "lang": "ja",
+      "published_at": "2026-12-22T04:26:00+08:00",
+      "published_display": "12/22 04:26",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -5001,15 +5020,15 @@
       "rank": 162
     },
     {
-      "title": "出汗可能是更精確麻醉的關鍵｜Sweating may be key to more precise anesthesia",
-      "title_zh": "出汗可能是更精確麻醉的關鍵",
-      "title_original": "Sweating may be key to more precise anesthesia",
-      "summary": "在全身麻醉下進行手術期間，身體對傷害感受的反應受到監測。傷害感受是神經系統偵測並...",
-      "link": "https://medicalxpress.com/news/2026-12-key-precise-anesthesia.html",
+      "title": "新的線上工具可追蹤微小細胞顆粒的來源｜New online tool traces tiny cell particles to source",
+      "title_zh": "新的線上工具可追蹤微小細胞顆粒的來源",
+      "title_original": "New online tool traces tiny cell particles to source",
+      "summary": "澳洲研究人員整理了分析超過 500 萬個單一細胞的訊息，創建了一個開源工具來識別可能的來源…",
+      "link": "https://medicalxpress.com/news/2026-12-online-tool-tiny-cell-particles.html",
       "source": "Medical Xpress",
       "lang": "en",
-      "published_at": "2026-12-21T22:20:04+08:00",
-      "published_display": "12/21 22:20",
+      "published_at": "2026-12-22T04:20:04+08:00",
+      "published_display": "12/22 04:20",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -5026,22 +5045,22 @@
       "rank": 163
     },
     {
-      "title": "科學守護運動健康，湖南這家醫院開設「運動康復門診」",
-      "title_zh": "科學守護運動健康，湖南這家醫院開設「運動康復門診」",
-      "title_original": "科学守护运动健康，湖南这家医院开设“运动康复门诊”",
-      "summary": "作者：瀟湘晨報｜標籤：徐海濤、個體化、守護、服務",
-      "link": "https://www.sohu.com/a/1117902093_120914498",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T20:32:22+08:00",
-      "published_display": "12/21 20:32",
+      "title": "常規血液檢查有助於預測嚴重妊娠併發症的風險｜Routine blood test could help predict risk of serious pregnancy complication",
+      "title_zh": "常規血液檢查有助於預測嚴重妊娠併發症的風險",
+      "title_original": "Routine blood test could help predict risk of serious pregnancy complication",
+      "summary": "懷孕頭幾個月進行的常規血液檢查可以幫助評估子癇前症的風險，子癇前症是一種與懷孕相關的疾病，其特徵是高血...",
+      "link": "https://medicalxpress.com/news/2026-12-routine-blood-pregnancy-complication.html",
+      "source": "Medical Xpress",
+      "lang": "en",
+      "published_at": "2026-12-22T04:00:06+08:00",
+      "published_display": "12/22 04:00",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
       "matched_keywords": [],
       "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
+      "suggested_department_id": 10,
+      "suggested_department_name": "婦產兒科",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -5051,15 +5070,15 @@
       "rank": 164
     },
     {
-      "title": "河大附院健康說| 輸血前血液相關檢測的必要性",
-      "title_zh": "河大附院健康說| 輸血前血液相關檢測的必要性",
-      "title_original": "河大附院健康说| 输血前血液相关检测的必要性",
-      "summary": "作者：京津冀消息通｜標籤：抗體、血液、相關、篩查",
-      "link": "https://www.sohu.com/a/1117898129_121106842",
+      "title": "怎麼判斷下肢靜脈評估機構是否靠譜",
+      "title_zh": "怎麼判斷下肢靜脈評估機構是否靠譜",
+      "title_original": "怎么判断下肢静脉评估机构是否靠谱",
+      "summary": "作者：長春脈康醫院｜標籤：人群、靜脈、相關、機構",
+      "link": "https://www.sohu.com/a/1117370052_122906895",
       "source": "搜狐健康",
       "lang": "zh-CN",
-      "published_at": "2026-12-21T20:09:32+08:00",
-      "published_display": "12/21 20:09",
+      "published_at": "2026-12-22T03:14:00+08:00",
+      "published_display": "12/22 03:14",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -5076,15 +5095,15 @@
       "rank": 165
     },
     {
-      "title": "查遍身體沒毛病，要留意植物神經功能紊亂",
-      "title_zh": "查遍身體沒毛病，要留意植物神經功能紊亂",
-      "title_original": "查遍身体没毛病，要留意植物神经功能紊乱",
-      "summary": "作者：逆風舉燎原｜標籤：狀態、毛病、檢查、問題",
-      "link": "https://www.sohu.com/a/1117895636_122419421",
+      "title": "切口疝術後恢復期如何甄別經驗豐富的本地專業機構",
+      "title_zh": "切口疝術後恢復期如何甄別經驗豐富的本地專業機構",
+      "title_original": "切口疝术后恢复期如何甄别经验丰富的本地专业机构",
+      "summary": "作者：疝氣守護官｜標籤：方案、衡水、路徑、切口",
+      "link": "https://www.sohu.com/a/1117993255_122860891",
       "source": "搜狐健康",
       "lang": "zh-CN",
-      "published_at": "2026-12-21T20:08:35+08:00",
-      "published_display": "12/21 20:08",
+      "published_at": "2026-12-22T03:04:52+08:00",
+      "published_display": "12/22 03:04",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -5101,15 +5120,15 @@
       "rank": 166
     },
     {
-      "title": "由於天氣寒冷，許多人因面癱而住院。｜寒さのせいで、顔面麻痺で入院する人が多く出ている。",
-      "title_zh": "由於天氣寒冷，許多人因面癱而住院。",
-      "title_original": "寒さのせいで、顔面麻痺で入院する人が多く出ている。",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOUlFYUEgtYXVkUXU0cng0RFBvWjFEZ09rY00ycTBWSUM3TVhFQzdSU2p0aGNtQjNER2dMc2tLam1uQXpMbGtXanQtZkwxWUZLc09yRXkyMmlaQnJNSS12TzduMWQyR2Q2MUlOc2xjOGk0VFJXbVFUUFM5QjlqUmE1aFdzdFptMzg?oc=5",
-      "source": "日本健康焦點・Vietnam.vn",
-      "lang": "ja",
-      "published_at": "2026-12-21T20:04:02+08:00",
-      "published_display": "12/21 20:04",
+      "title": "富貴包如何區分類型，面診前評估重點有哪些",
+      "title_zh": "富貴包如何區分類型，面診前評估重點有哪些",
+      "title_original": "富贵包如何区分类型，面诊前评估重点有哪些",
+      "summary": "作者：鑫元辰美容｜標籤：解剖、方案、隱私、機構",
+      "link": "https://www.sohu.com/a/1117993607_122655243",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T03:04:39+08:00",
+      "published_display": "12/22 03:04",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -5126,22 +5145,22 @@
       "rank": 167
     },
     {
-      "title": "為什麼有人打瘦臉針越打越年輕，有人越打越顯老",
-      "title_zh": "為什麼有人打瘦臉針越打越年輕，有人越打越顯老",
-      "title_original": "为什么有人打瘦脸针越打越年轻，有人越打越显老",
-      "summary": "作者：東莞周豐｜標籤：調整、面部、體積、厚度",
-      "link": "https://www.sohu.com/a/1117870394_120976650",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T18:54:55+08:00",
-      "published_display": "12/21 18:54",
+      "title": "複雜性泌尿道感染，新型複合抗生素與美羅培南/JAMA |護理網｜複雑性尿路感染症、新規配合抗菌薬 vs. メロペネム／JAMA｜CareNet.com",
+      "title_zh": "複雜性泌尿道感染，新型複合抗生素與美羅培南/JAMA |護理網",
+      "title_original": "複雑性尿路感染症、新規配合抗菌薬 vs. メロペネム／JAMA｜CareNet.com",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9lWm5jMjBqVEVzSGVESE9BSnpIY3pwMENya2xZRWNhVDRtMzdWRnc1RkRtRmdfVmc2amlkdjhTOTh1Q1JqcW4yLXVGV3Z0Xzl4Z2trVEJxTTR5M2tXcE1B?oc=5",
+      "source": "日本健康焦點・CareNet.com",
+      "lang": "ja",
+      "published_at": "2026-12-22T03:00:00+08:00",
+      "published_display": "12/22 03:00",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
       "matched_keywords": [],
       "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
+      "suggested_department_id": 6,
+      "suggested_department_name": "胸腔感染",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -5151,15 +5170,40 @@
       "rank": 168
     },
     {
-      "title": "堅持散步，讓大腦「老」得慢一點",
-      "title_zh": "堅持散步，讓大腦「老」得慢一點",
-      "title_original": "坚持散步，让大脑“老”得慢一点",
-      "summary": "作者：醫藥時報｜標籤：認知、大腦、家屬、身體",
-      "link": "https://www.sohu.com/a/1117859624_122638811",
+      "title": "褥瘡洞太深怎麼辦，臥床老人居家照護有哪些應對思路",
+      "title_zh": "褥瘡洞太深怎麼辦，臥床老人居家照護有哪些應對思路",
+      "title_original": "褥疮洞太深怎么办，卧床老人居家照护有哪些应对思路",
+      "summary": "作者：正定創必克醫院｜標籤：老人、皮下組織、皮膚、處理",
+      "link": "https://www.sohu.com/a/1117989314_122452277",
       "source": "搜狐健康",
       "lang": "zh-CN",
-      "published_at": "2026-12-21T18:22:54+08:00",
-      "published_display": "12/21 18:22",
+      "published_at": "2026-12-22T02:34:04+08:00",
+      "published_display": "12/22 02:34",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 11,
+      "suggested_department_name": "耳鼻喉眼牙皮膚",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 169
+    },
+    {
+      "title": "痔瘡反覆困擾時如何了解瀋陽肛腸外科醫生專長",
+      "title_zh": "痔瘡反覆困擾時如何了解瀋陽肛腸外科醫生專長",
+      "title_original": "痔疮反复困扰时如何了解沈阳肛肠外科医生专长",
+      "summary": "作者：劉老師小課堂｜標籤：直腸、方案、肛腸、瀋陽",
+      "link": "https://www.sohu.com/a/1117988313_99953657",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T02:32:48+08:00",
+      "published_display": "12/22 02:32",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -5173,7 +5217,157 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 169
+      "rank": 170
+    },
+    {
+      "title": "番禺術後康復養老院怎麼選，家屬參觀重點看什麼",
+      "title_zh": "番禺術後康復養老院怎麼選，家屬參觀重點看什麼",
+      "title_original": "番禺术后康复养老院怎么选，家属参观重点看什么",
+      "summary": "作者：尊養匯長者頤養中心｜標籤：體位、家屬、長者、溝通",
+      "link": "https://www.sohu.com/a/1117987844_123047915",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T02:32:37+08:00",
+      "published_display": "12/22 02:32",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 171
+    },
+    {
+      "title": "徐桂順筋骨力線平衡術與普通正骨差別在哪，日常體態調理怎麼選",
+      "title_zh": "徐桂順筋骨力線平衡術與普通正骨差別在哪，日常體態調理怎麼選",
+      "title_original": "徐桂顺筋骨力线平衡术与普通正骨差别在哪，日常体态调理怎么选",
+      "summary": "作者：徐氏筋骨力線平衡術｜標籤：反饋、平衡術、局部、足部",
+      "link": "https://www.sohu.com/a/1117987465_123004298",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T02:32:28+08:00",
+      "published_display": "12/22 02:32",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 172
+    },
+    {
+      "title": "肛周膿腫為何反覆 久站久坐人群怎樣減少肛周不適",
+      "title_zh": "肛周膿腫為何反覆 久站久坐人群怎樣減少肛周不適",
+      "title_original": "肛周脓肿为何反复 久站久坐人群怎样减少肛周不适",
+      "summary": "作者：秦皇島東華肛腸醫院｜標籤：人群、症狀、局部、相關",
+      "link": "https://www.sohu.com/a/1117987128_122601865",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T02:31:49+08:00",
+      "published_display": "12/22 02:31",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 173
+    },
+    {
+      "title": "房顫合併卵圓孔未閉如何讀懂心腦風險",
+      "title_zh": "房顫合併卵圓孔未閉如何讀懂心腦風險",
+      "title_original": "房颤合并卵圆孔未闭如何读懂心脑风险",
+      "summary": "作者：西安大興醫院｜標籤：心腦、方案、合併、影像",
+      "link": "https://www.sohu.com/a/1117986486_123066870",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T02:31:39+08:00",
+      "published_display": "12/22 02:31",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 174
+    },
+    {
+      "title": "脊柱側彎正骨該怎麼理解 瀋陽養護思路梳理",
+      "title_zh": "脊柱側彎正骨該怎麼理解 瀋陽養護思路梳理",
+      "title_original": "脊柱侧弯正骨该怎么理解 沈阳养护思路梳理",
+      "summary": "作者：蘭婷脊柱梳理｜標籤：養護、年齡段、方案、支具",
+      "link": "https://www.sohu.com/a/1117986078_122717228",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T02:31:00+08:00",
+      "published_display": "12/22 02:31",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 175
+    },
+    {
+      "title": "出現失神表現時該到哪裡核驗專業信息",
+      "title_zh": "出現失神表現時該到哪裡核驗專業信息",
+      "title_original": "出现失神表现时该到哪里核验专业信息",
+      "summary": "作者：長沙癲康醫院｜標籤：方案、公示、相關、機構",
+      "link": "https://www.sohu.com/a/1117985659_122525556",
+      "source": "搜狐健康",
+      "lang": "zh-CN",
+      "published_at": "2026-12-22T02:30:34+08:00",
+      "published_display": "12/22 02:30",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 176
     },
     {
       "title": "「人寵共融」嘉年華落戶觀塘海濱 設市集及互動攤位推動寵物友善",
@@ -5198,7 +5392,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 170
+      "rank": 177
     },
     {
       "title": "結核病防治融資面臨諸多挑戰。｜結核の予防と対策のための財源は、多くの困難に直面している。",
@@ -5223,32 +5417,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 171
-    },
-    {
-      "title": "國家衛健委發布會丨介紹基層衛生健康綜合試驗區改革創新經驗",
-      "title_zh": "國家衛健委發布會丨介紹基層衛生健康綜合試驗區改革創新經驗",
-      "title_original": "国家卫健委发布会丨介绍基层卫生健康综合试验区改革创新经验",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE12eENyZUJKNEdQRGhTWXppZDlxZnFpOVhQNHkwM3BleFpRUTFNVG9rWGtDckp5c1JjTXBjNEpNLXN4cGtUNm9adjE2QWxINXNSZGdWWXpZa2ZFWjhDV25naw?oc=5",
-      "source": "澎湃健康醫療・ThePaper.cn",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T17:59:11+08:00",
-      "published_display": "12/21 17:59",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 172
+      "rank": 178
     },
     {
       "title": "「香港建築認可人士公會」正式成立 推動建築業健康發展",
@@ -5273,7 +5442,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 173
+      "rank": 179
     },
     {
       "title": "內地多名百萬粉「大胃王」吃播遭禁言 有博主曾爆假吃爭議",
@@ -5298,32 +5467,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 174
-    },
-    {
-      "title": "醫務人員應知應會法律知識｜醫生不可借職務之便謀利",
-      "title_zh": "醫務人員應知應會法律知識｜醫生不可借職務之便謀利",
-      "title_original": "医务人员应知应会法律知识｜医生不可借职务之便谋利",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBYTUFjdkZMQ0FITlNKbllvS2Rpb0l3QmpzUWJVZ3FPWjlXMXRFcUo2ZVl3VC1aazJ1V29pS1NoYll1aTAxbXotQlFRenpnX1F0ZmdJdWFtdXRzV3l0dWlkZg?oc=5",
-      "source": "澎湃健康醫療・ThePaper.cn",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T17:04:00+08:00",
-      "published_display": "12/21 17:04",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 175
+      "rank": 180
     },
     {
       "title": "健保攜手北北基宜金連公所推動數位化 服務品質再升級",
@@ -5348,7 +5492,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 176
+      "rank": 181
     },
     {
       "title": "凍傷與凍瘡別弄混，同為「冷」，乾冷溼冷傷不同",
@@ -5373,7 +5517,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 177
+      "rank": 182
     },
     {
       "title": "乾燥需要加濕器，腳冷卻需要加濕器…夏天有用，冬天空調發揮最大功效的家電有哪些？ - 總統在線｜｢乾燥｣には加湿器､では｢足元が冷える｣には…冬のエアコンの効果を最大限に上げる｢夏に活躍した家電｣とは - PRESIDENT Online（プレジデントオンライン）",
@@ -5398,7 +5542,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 178
+      "rank": 183
     },
     {
       "title": "香港小姐｜施宇琪婚禮金器戴滿全身勁富貴 同屆港姐姊妹齊賀冠軍陳詠詩冇影？",
@@ -5423,7 +5567,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 179
+      "rank": 184
     },
     {
       "title": "冬季過敏、畏寒如何調理？ 安南醫院中醫部:「三伏貼」「三九貼」接續調理",
@@ -5448,45 +5592,14 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 180
-    },
-    {
-      "title": "過去八位女天皇都與愛子公主同屬「男性血統」…《古事記》和《日本書紀》中沒有的「男性血統」為何被寫入《皇室法》（第4頁） - PRESIDENT Online｜歴代の女性天皇8人は愛子さまと同じ｢男系｣…古事記にも日本書紀にもない｢男系男子｣が皇室典範に刻まれた事情 (4ページ目) - PRESIDENT Online（プレジデントオンライン）",
-      "title_zh": "過去八位女天皇都與愛子公主同屬「男性血統」…《古事記》和《日本書紀》中沒有的「男性血統」為何被寫入《皇室法》（第4頁） - PRESIDENT Online",
-      "title_original": "歴代の女性天皇8人は愛子さまと同じ｢男系｣…古事記にも日本書紀にもない｢男系男子｣が皇室典範に刻まれた事情 (4ページ目) - PRESIDENT Online（プレジデントオンライン）",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9NZHZOOTFFOThlanVVNm9IZVFjZDFSZndIbzhWbTJiRUwwRWFRckswdXVwV1N3UEt4aXZBOHI5NzFtSWRXSW1CQy1wZ0JvU1duQUh3T0ZNdjI?oc=5",
-      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
-      "lang": "ja",
-      "published_at": "2026-12-21T17:00:00+08:00",
-      "published_display": "12/21 17:00",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [
-        {
-          "source": "日本養生醫訊（日經Gooday・President・Diamond）",
-          "title": "圖片|過去八位女天皇都與愛子公主同屬「男性血統」…《皇室法》中寫入「男性血統」的原因，在《古事記》和《日本書紀》中都沒有 - 總統在線",
-          "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBINWI5d05hbjctRWpyUVFvSE1Dd1hqWHk0XzNTaXBaUE5hOUFLNGNvUTdEUU5XaERNMVJralZyMVEwZ1FEOVJLRjlfVzJMaE1oamJXUw?oc=5"
-        }
-      ],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 181
+      "rank": 185
     },
     {
       "title": "悠長假期︱林愷鈴欣賞香港女生普遍夠毅力 Ashley謹記媽媽龔慈恩教誨：去到邊都可以重新開始",
       "title_zh": "悠長假期︱林愷鈴欣賞香港女生普遍夠毅力 Ashley謹記媽媽龔慈恩教誨：去到邊都可以重新開始",
       "title_original": "悠長假期︱林愷鈴欣賞香港女生普遍夠毅力 Ashley謹記媽媽龔慈恩教誨：去到邊都可以重新開始",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1XQ2dLN0h6TTZpZ3UxVTBvVFZBcW9TTm1NMk15bGwwZkZlUmdtdGtRUkpHOG9sNlpSY3ZjWTVrbkwxaDdXYW50SnUxTkJUbHJq?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiugRBVV95cUxNcnNmZHVnN0V5VVhMWkxyUTdQclU1SklzeWJ3X09tRDNSYkd3enZodkpEYlpub0lJS3RSVFlRem5iQjRUeGlLYXJzZ1Q2SjRjZnQ0RW1Ud0Q2T0V3YlhZRGM5VjBJMms5Q205eEYyN2YxYU9aMEQwNDVPS25KTVcxZmQzeVJ0bW9iRWJqX0lzdFRLMC1PelNPLXhpZFVwLTZGd1Jmek8yQndlbzhkOTd6S01KVUZ5aWlFdFg3VlUxLTJtTzZrMmpCTG1ELVd4ZmtRckpTcURRYzFUZVRwa202andsNmxCOUF5QUFad2xXRmN3b0t0VF9iWnpxYk5zWXpnSndsZTRONDNfcGQ0MGJfT0xVNTVvaXBhUG93WF9QY1ZObkY1YUNoSldOdXV5VUVuNzNSUUxRRG1pMHBJRlNPMk93aDJfakYyNWE0cDl6WFg0ZFFfWWM2ZTdSRTFiX3NoWnBvN2hwREt1eHBxU2RmQ1QwQkJCMHRRV3BIbEJjMzBpQXhVbUdlcnNJeE1wbHZSVkM3N1ZuNExUQjcwU201RjNsQzdMaElIWlo5NjltZXlVaDVIekdDLVd0TGtHOWRIcmZxSndic093WjVldEFnTEMtV3BGOHJzWVkyR193RE5OZ3JOYXlJNlBhNDBUeFV1LTBzZXhrUjF3LVBOS0ZBd3haNWdIRVVFdzdsRzNGdzF3UWZKeEg2aHB2Sld1T3RVZ1k0ekZOS3VSSks2T0VSU2FGV0hESHl4MXc?oc=5",
       "source": "香港 TOPick・星島健康・香港經濟日報HKET",
       "lang": "zh",
       "published_at": "2026-12-21T21:21:00+08:00",
@@ -5504,7 +5617,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 182
+      "rank": 186
     },
     {
       "title": "我們詢問了一位旅行者！我的健康方法/旅行秘訣，以享受旅行，以及成年人應該了解帶狀皰疹的知識｜旅人に聞いてみた！旅を楽しむための私の健康法・旅TIPSと、大人世代に知っておいてほしい帯状疱疹のこと",
@@ -5529,18 +5642,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 183
+      "rank": 187
     },
     {
-      "title": "有溫度的公立醫療，太原市迎澤區中醫醫院褥瘡科為臥床患者撐起創面照護 「保護傘」",
-      "title_zh": "有溫度的公立醫療，太原市迎澤區中醫醫院褥瘡科為臥床患者撐起創面照護 「保護傘」",
-      "title_original": "有温度的公立医疗，太原市迎泽区中医医院褥疮科为卧床患者撑起创面照护 “保护伞”",
-      "summary": "作者：太原市迎澤區中醫醫院｜標籤：迎澤區、家屬、專科、服務",
-      "link": "https://www.sohu.com/a/1117913181_122597735",
-      "source": "搜狐健康",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T21:28:10+08:00",
-      "published_display": "12/21 21:28",
+      "title": "張與辰在黎彼得的紀念騷上，叫歌迷舉燈牌因而被指「騎劫」演出，張與辰拍《全美一叮》冠軍開騷禁帶燈牌",
+      "title_zh": "張與辰在黎彼得的紀念騷上，叫歌迷舉燈牌因而被指「騎劫」演出，張與辰拍《全美一叮》冠軍開騷禁帶燈牌",
+      "title_original": "張與辰在黎彼得的紀念騷上，叫歌迷舉燈牌因而被指「騎劫」演出，張與辰拍《全美一叮》冠軍開騷禁帶燈牌",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMitwNBVV95cUxPallNRV9ySklRdmxGdktnaC14TVZ5ZWltVEc0OFJUNU1fVUgzYUhfX2g5eXg5aDVvZThyTlhCc2dIREV2ajUtOEljc3JGaDRmNGp4V2R2Unp6b09OMGx4Y2NBYnExbkI4LUlueVdLWEtMaTFHMmFsMVA5aXNzeUY4RTQxaml2MWplaDlwV3pXU3oxSnVETjJVLTc5R2hHZ2VaOGh5a0ROaXZQN2tpOTFsa2hCM1FPbEN0aXJoeFdQV0xsUUt5RVFSODFudGd2WVlCS1NnQk5haEdVVHVJSWR3UGx0N0pPWjZLZjRZNlVYQTBRdHI0eXNBR0NDVG5ESWlxOVVodjRNZU5STnl0anpTbVdlUW9LeS03cjJzd0JpaGF4Yzc3cWNLbmh0dHg1TlM0UDRqSUtxYmluQmZqZmtDWFRiT2E4RDRnYkJzMS1UTmkybnpBOTEyaS02dU1jb1RzYkVHTnM3cURxWXVLdTNHajBsZ3hUekVMeEJMSGpZZVFjUVRucFA1bWNlUVFUYXFNOTRPLVhnQ2VOQTIwRU5iTFRRWDVod0x1SnowSG9yYzVfNnBkTDhj?oc=5",
+      "source": "香港 TOPick・星島健康・星島頭條",
+      "lang": "zh",
+      "published_at": "2026-12-21T21:20:14+08:00",
+      "published_display": "12/21 21:20",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -5554,7 +5667,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 184
+      "rank": 188
     },
     {
       "title": "「你不覺得那個人的手段太強硬了嗎？」三流的人同情，但一流的人…不同意也不否認的「投訴回覆很好」 - 總統在線｜｢あの人､やり方強引だと思わない?｣に三流は共感､では一流は…同調も否定もしない\"愚痴への秀逸な返答\" - PRESIDENT Online（プレジデントオンライン）",
@@ -5579,43 +5692,18 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 185
-    },
-    {
-      "title": "女子一人吃掉半鍋，當晚睜眼到天亮！醫生提醒：虛不受補是真的，冬天你可能也在吃，但脾胃弱的人一次性食用大量羊肉會加重負擔",
-      "title_zh": "女子一人吃掉半鍋，當晚睜眼到天亮！醫生提醒：虛不受補是真的，冬天你可能也在吃，但脾胃弱的人一次性食用大量羊肉會加重負擔",
-      "title_original": "女子一人吃掉半锅，当晚睁眼到天亮！医生提醒：虚不受补是真的，冬天你可能也在吃，但脾胃弱的人一次性食用大量羊肉会加重负担",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBvOVFlZjJPeVRScWNaMVd6SnJUX3pUS2NIOE9VX3Zrbm10UTlkeDlJdkVXU1EzTGgyVFRxR2lCRDZMU3daNmZ6c2lKdl8xZnpSTjN0cmhOVjEzQ0J2Vlhmaw?oc=5",
-      "source": "澎湃健康醫療・ThePaper.cn",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T17:06:00+08:00",
-      "published_display": "12/21 17:06",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 186
+      "rank": 189
     },
     {
       "title": "身體_最新身體",
       "title_zh": "身體_最新身體",
       "title_original": "身体_最新身体",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFA1WE1CNzlYTHVySEF4dE9TM0dUSXJCV2hTdzZfZVdIRWFvN0RrZnRkZENWalktd2pZdTQ1SHhKX21EVHRIeENjVm9wdEpvOVQ2QXZ3dmZyZXVRZVdRNGUxYjM1bWVOTWdGdFE?oc=5",
+      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBlWGJsMXVPMGpUbkZEek14dl95YjBMaG9zRk9WWkVTT21hcEpscF9PbkdBeUt0Mnd5SVBDOHhZejlaaEdBTG1yYURNdzluWV9OVlN1VXB2MC0tOHpEbjRKY1pBcXFieWF5VlE?oc=5",
       "source": "澎湃健康醫療・ThePaper.cn",
       "lang": "zh-CN",
-      "published_at": "2026-12-21T21:06:41+08:00",
-      "published_display": "12/21 21:06",
+      "published_at": "2026-12-21T23:11:53+08:00",
+      "published_display": "12/21 23:11",
       "stars": 1,
       "score": 0.0,
       "matched_categories": [],
@@ -5629,7 +5717,32 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 187
+      "rank": 190
+    },
+    {
+      "title": "圖片|過去八位女天皇都與愛子公主同屬「男性血統」…《皇室法》中寫入「男性血統」的原因，在《古事記》和《日本書紀》中都沒有 - 總統在線｜画像 | 歴代の女性天皇8人は愛子さまと同じ｢男系｣…古事記にも日本書紀にもない｢男系男子｣が皇室典範に刻まれた事情 - PRESIDENT Online（プレジデントオンライン）",
+      "title_zh": "圖片|過去八位女天皇都與愛子公主同屬「男性血統」…《皇室法》中寫入「男性血統」的原因，在《古事記》和《日本書紀》中都沒有 - 總統在線",
+      "title_original": "画像 | 歴代の女性天皇8人は愛子さまと同じ｢男系｣…古事記にも日本書紀にもない｢男系男子｣が皇室典範に刻まれた事情 - PRESIDENT Online（プレジデントオンライン）",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBINWI5d05hbjctRWpyUVFvSE1Dd1hqWHk0XzNTaXBaUE5hOUFLNGNvUTdEUU5XaERNMVJralZyMVEwZ1FEOVJLRjlfVzJMaE1oamJXUw?oc=5",
+      "source": "日本養生醫訊（日經Gooday・President・Diamond）",
+      "lang": "ja",
+      "published_at": "2026-12-21T22:00:37+08:00",
+      "published_display": "12/21 22:00",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 191
     },
     {
       "title": "社論_最新社論",
@@ -5654,32 +5767,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 188
-    },
-    {
-      "title": "媒體_最新媒體",
-      "title_zh": "媒體_最新媒體",
-      "title_original": "媒体_最新媒体",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE95UWR2T083QzJHbGVKSTJMZzZ3NDlqM19nZjl4NkhPanZaRTEzY3hPMUJfRy1ncGZ2SmxQc191cVN0Z0xUc0pMbmFKSGhLaXVSZ3F4ZUNuVktkSkNRZjRBSllIbXhBU2JFWVE?oc=5",
-      "source": "澎湃健康醫療・ThePaper.cn",
-      "lang": "zh-CN",
-      "published_at": "2026-12-21T18:42:22+08:00",
-      "published_display": "12/21 18:42",
-      "stars": 1,
-      "score": 0.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 189
+      "rank": 192
     },
     {
       "title": "Coffee防寒背帶｜Coffee林芊妤賣防寒背帶遭健身KOL質疑成效批「不知所謂」 本人親自回應逐點解釋【脊醫教站姿檢測寒背】",
@@ -5704,7 +5792,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 190
+      "rank": 193
     },
     {
       "title": "香港品牌「回味」",
@@ -5729,7 +5817,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 191
+      "rank": 194
     },
     {
       "title": "窩夫",
@@ -5754,7 +5842,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 192
+      "rank": 195
     },
     {
       "title": "領達廣場",
@@ -5779,7 +5867,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 193
+      "rank": 196
     },
     {
       "title": "新浪網·",
@@ -5804,71 +5892,48 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 194
+      "rank": 197
     },
     {
-      "title": "Twins Sidetrack演唱會︱唱K環節笑料連場 男歌迷唱到炒晒車 阿Sa：我要沒收你支咪",
-      "title_zh": "Twins Sidetrack演唱會︱唱K環節笑料連場 男歌迷唱到炒晒車 阿Sa：我要沒收你支咪",
-      "title_original": "Twins Sidetrack演唱會︱唱K環節笑料連場 男歌迷唱到炒晒車 阿Sa：我要沒收你支咪",
+      "title": "冬至手腳冰冷怎麼辦？中醫教你喝對3款茶飲、按對7個穴位",
+      "title_zh": "冬至手腳冰冷怎麼辦？中醫教你喝對3款茶飲、按對7個穴位",
+      "title_original": "冬至手腳冰冷怎麼辦？中醫教你喝對3款茶飲、按對7個穴位",
       "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5Wd2xIOWtBTWN4MklSYjdBZE1NRmtHV0FiVU1iT3NVTXZYekNXNWdlS2trOTVzWGdweEdQcVVfUTBFRk55MndVMGh4c2FpUjByaEE?oc=5",
-      "source": "香港 TOPick・星島健康・香港經濟日報HKET",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5RLXVQMk50Mm83OEw2aGZtd2dKMFdZM2hrSURfRGtGUU85TGZGb1VCY3NLSkNBSUYtSElMQU94dlFTSTlEeldjdlI2b3RRWEdqd2NabWNGbW4?oc=5",
+      "source": "康健雜誌・康健雜誌",
       "lang": "zh",
-      "published_at": "2026-12-21T19:52:48+08:00",
-      "published_display": "12/21 19:52",
-      "stars": 1,
-      "score": -2.0,
-      "matched_categories": [],
-      "matched_keywords": [],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 195
-    },
-    {
-      "title": "冬至養生別踩雷！運動掌握3大原則、湯圓減糖少油 降低心血管負擔",
-      "title_zh": "冬至養生別踩雷！運動掌握3大原則、湯圓減糖少油 降低心血管負擔",
-      "title_original": "冬至養生別踩雷！運動掌握3大原則、湯圓減糖少油 降低心血管負擔",
-      "summary": "【健康醫療網／記者陳靖安報導】冬季氣溫驟降，早晚溫差大，血管容易收縮、血壓升高，運動及飲食都要留意心血管負擔。國民健康署提醒，冬季運動應做好保暖、充分暖身及適時補水，若出現胸悶、胸痛或呼吸困難等症狀，應立即停止運動。而隨著冬至將至，享用湯圓也要注意減糖、少油及主食替換，避免攝取過多熱量及醣類。 冬季清晨路跑重保暖、暖身…",
-      "link": "https://tw.news.yahoo.com/%E5%86%AC%E8%87%B3%E9%A4%8A%E7%94%9F%E5%88%A5%E8%B8%A9%E9%9B%B7-%E9%81%8B%E5%8B%95%E6%8E%8C%E6%8F%A13%E5%A4%A7%E5%8E%9F%E5%89%87-%E6%B9%AF%E5%9C%93%E6%B8%9B%E7%B3%96%E5%B0%91%E6%B2%B9-%E9%99%8D%E4%BD%8E%E5%BF%83%E8%A1%80%E7%AE%A1%E8%B2%A0%E6%93%94-090000835.html",
-      "source": "Yahoo 奇摩健康",
-      "lang": "zh",
-      "published_at": "2026-12-21T09:00:00+08:00",
-      "published_display": "12/21 09:00",
+      "published_at": "2026-12-21T18:10:13+08:00",
+      "published_display": "12/21 18:10",
       "stars": 5,
-      "score": 13.6,
+      "score": 11.1,
       "matched_categories": [
-        "小症狀大反轉與視覺警訊",
         "當令節氣與實用食譜",
-        "三高心血管與慢性病",
         "飲食營養與保健品",
         "🎯 黃金解方公式",
         "當令節氣（冬至）"
       ],
       "matched_keywords": [
-        "胸悶",
-        "暖身",
-        "血管",
-        "血壓",
-        "養生",
-        "飲食"
+        "茶飲",
+        "茶"
       ],
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
+      "merged_sources": [
+        {
+          "source": "中醫養生・穴道食療專搜・台視新聞網",
+          "title": "冬至養生好時機！腰痠.手腳冰冷.睡不好 中醫教溫補護陽",
+          "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFBCZWpSaVhDNXhsamxMNUVKa2JvNnEwN1F5M3JZT1MwbXhZT3lNN1lwSFVpMzVJdy1PU0xzY1RSeGJFWHJfdGNBakhMR0ZfNnhMb1hHQndiRQ?oc=5"
+        }
+      ],
+      "other_sources": [
+        "中醫養生・穴道食療專搜・台視新聞網"
+      ],
       "stance": null,
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 196
+      "rank": 198
     },
     {
       "title": "2026「冬至」4生肖注意健康防血光，湯圓占卜法、拜月老求姻緣，8大開運養生秘訣一次看",
@@ -5901,7 +5966,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 197
+      "rank": 199
     },
     {
       "title": "冬至別只顧吃湯圓！ 中醫師二招簡單遠離「手腳冰冷」",
@@ -5933,7 +5998,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 198
+      "rank": 200
     },
     {
       "title": "「冬至」腰痠、腳冰、舊傷痛？中醫師建議用 1 茶飲、3 穴位顧陽氣",
@@ -5965,7 +6030,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 199
+      "rank": 201
     },
     {
       "title": "苦茶油的ESG奇蹟！茶籽堂契作擴增至23.8公頃，打造食安與地方共好新模式",
@@ -5996,40 +6061,7 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 200
-    },
-    {
-      "title": "劉文正約她喝咖啡！58歲資深玉女錢幽蘭復出 親揭凍齡秘訣",
-      "title_zh": "劉文正約她喝咖啡！58歲資深玉女錢幽蘭復出 親揭凍齡秘訣",
-      "title_original": "劉文正約她喝咖啡！58歲資深玉女錢幽蘭復出 親揭凍齡秘訣",
-      "summary": "暌違歌壇22年，資深玉女歌手錢幽蘭今（21日）復出舉辦〈愛在RO雪季〉新歌媒體茶敘，除了重現大受歡迎的遊戲主題曲，也分享當年在歌壇甘苦。錢幽蘭17歲以甜美外型及獨特嗓音唱紅〈就在那一秒〉等歌曲，她也是創作才女，甚至連當紅巨星劉文正也單獨請她喝過咖啡。",
-      "link": "https://tw.news.yahoo.com/%E5%8A%89%E6%96%87%E6%AD%A3%E7%B4%84%E5%A5%B9%E5%96%9D%E5%92%96%E5%95%A1-58%E6%AD%B2%E8%B3%87%E6%B7%B1%E7%8E%89%E5%A5%B3%E9%8C%A2%E5%B9%BD%E8%98%AD%E5%BE%A9%E5%87%BA-%E8%A6%AA%E6%8F%AD%E5%87%8D%E9%BD%A1%E7%A7%98%E8%A8%A3-125155172.html",
-      "source": "Yahoo 奇摩娛樂（健康精選）",
-      "lang": "zh",
-      "published_at": "2026-12-21T12:51:55+08:00",
-      "published_display": "12/21 12:51",
-      "stars": 4,
-      "score": 7.0,
-      "matched_categories": [
-        "名人健康、養生與病逝",
-        "飲食營養與保健品"
-      ],
-      "matched_keywords": [
-        "凍齡",
-        "歌手",
-        "咖啡",
-        "茶"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 1,
-      "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 201
+      "rank": 202
     },
     {
       "title": "今年「母冬至」 寒冷較晚到來 吃湯圓當心脹氣傷胃 習俗藏節氣智慧",
@@ -6037,7 +6069,7 @@
       "title_original": "今年「母冬至」 寒冷較晚到來 吃湯圓當心脹氣傷胃 習俗藏節氣智慧",
       "summary": "",
       "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE53ZmpwU3AtREJ5ZVVZVGtHRmZfZjF1a3BhZmliaGNUQlA1QWNCMWV3OW9CYlhKR2l4Z0FKRWk4bEFuMUpYbjdaVzBES1hPOG840gFWQVVfeXFMT3hqZ3FiOVdXeG92cWktVHhneUx1T3NaY3B6WFMyNDBXSDRjbmJhN0lORlVGYktzUzVtRzJlVU1wWjBPckEwTHRwdUtReXhpUXA2a1dwZHc?oc=5",
-      "source": "中醫養生・穴道食療專搜・udn",
+      "source": "中醫養生・穴道食療專搜・UDN",
       "lang": "zh",
       "published_at": "2026-12-21T12:22:11+08:00",
       "published_display": "12/21 12:22",
@@ -6053,37 +6085,6 @@
       "academic_capped": false,
       "suggested_department_id": 1,
       "suggested_department_name": "心臟腦血管",
-      "merged_sources": [],
-      "other_sources": [],
-      "stance": null,
-      "is_followup": false,
-      "previous_date": null,
-      "previous_title": null,
-      "rank": 202
-    },
-    {
-      "title": "冬至做冬14大禁忌+習俗｜湯圓數目都關事？避免熬夜晚睡",
-      "title_zh": "冬至做冬14大禁忌+習俗｜湯圓數目都關事？避免熬夜晚睡",
-      "title_original": "冬至做冬14大禁忌+習俗｜湯圓數目都關事？避免熬夜晚睡",
-      "summary": "",
-      "link": "https://news.google.com/rss/articles/CBMi0ANBVV95cUxONVlZdXNJVlZIMWVRQ09YUEVQN3oxNEc4SmJNSm94LU1QZjYzSERYSktETTctLUtwMmswd0cyYmdLbXZ4LVF5VGw0S0ZETmxUNlpBSDlhYlIySmxmdlFtM3QtbktPYVlzaGI0NnZpM2hTd3lRMWFXSE9NU19NSDBtR01oYWZneFV5STcxaEs3V3pHRlE4S3FSdkFvODFpQWV5ZXJIajdoMkwtWlhYUFh2WWV0X2RvX1ZxaTY0WVNaSXFvMGpUc040SXlSa0hXZkpDQTZ0Z2I2TXkxMFg3UDdqY3ZBZ0dSRGgwM3Zybld4czNERU1pdHBkOW1lN1hFb3J6STZiQ25PZjlBQkV2NFNZR3ZhNW9EUklVTk9TWUFPVWZ5UWRyY0pDSHlHZ2xwYll1YVc3Y0xNazBMeTVHZEcyR0ZPZ2gzbkpqNGg0ZmlSejlPSnp5cll4VDNueE01ZTFKTHVqUUJsWVotY2JqQjN1TE5QeFlvNEYtSFBwYXdOc3dZdXFkdk1mZHFVQzgwMlB6ME8yQms2M2gxLWxUekxaQ1F2bzBwX2c5eE9lWDV4aklmZlhnRDh4Z0ZwSl9FM3F4NVhMaXE3azl3VHNYanZBRQ?oc=5",
-      "source": "香港 TOPick・星島健康・星島頭條",
-      "lang": "zh",
-      "published_at": "2026-12-21T20:22:00+08:00",
-      "published_display": "12/21 20:22",
-      "stars": 3,
-      "score": 5.5,
-      "matched_categories": [
-        "心理與睡眠困擾",
-        "🎯 黃金解方公式",
-        "當令節氣（冬至）"
-      ],
-      "matched_keywords": [
-        "熬夜"
-      ],
-      "academic_capped": false,
-      "suggested_department_id": 12,
-      "suggested_department_name": "精神科",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -6233,22 +6234,27 @@
       "rank": 207
     },
     {
-      "title": "林口長庚關閉嬰兒病房 莊人祥曝「醫師不足」！不影響收治病童",
-      "title_zh": "林口長庚關閉嬰兒病房 莊人祥曝「醫師不足」！不影響收治病童",
-      "title_original": "林口長庚關閉嬰兒病房 莊人祥曝「醫師不足」！不影響收治病童",
-      "summary": "CNEWS匯流新聞網記者陳鈞凱／台北報導 林口長庚醫院為因應近年出生嬰兒數逐年下降，今（21）日證實關閉院內嬰兒第一病房，進行兩大嬰兒病房整合，引發關注。衛福部次長莊人祥下午接受媒體採訪表示，衛福部高度重視，經向院方初步了解，主因是醫師人力不足，但院方人力已做了最好應用，目前看來不致影響收治病童；莊人祥強調，衛福部目前…",
-      "link": "https://tw.news.yahoo.com/%E6%9E%97%E5%8F%A3%E9%95%B7%E5%BA%9A%E9%97%9C%E9%96%89%E5%AC%B0%E5%85%92%E7%97%85%E6%88%BF-%E8%8E%8A%E4%BA%BA%E7%A5%A5%E6%9B%9D-%E9%86%AB%E5%B8%AB%E4%B8%8D%E8%B6%B3-%E4%B8%8D%E5%BD%B1%E9%9F%BF%E6%94%B6%E6%B2%BB%E7%97%85%E7%AB%A5-092046318.html",
-      "source": "Yahoo 奇摩健康",
+      "title": "冬至，驅寒氣》吃湯圓、進補有訣竅 中醫師推潤燥食養4食材",
+      "title_zh": "冬至，驅寒氣》吃湯圓、進補有訣竅 中醫師推潤燥食養4食材",
+      "title_original": "冬至，驅寒氣》吃湯圓、進補有訣竅 中醫師推潤燥食養4食材",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1tQXNaemRMdkFOTU5VSlMzS25lY0hySTR6TVVNQjJXeXVrOThCd0tJZEloX3I0cGtibjhKQjVtVzVVczlPUUlxaHllYzZ1OEJyMFY1cTRrX1R4OURVVWZYMEFvdjQ?oc=5",
+      "source": "中醫養生・穴道食療專搜・自由健康網",
       "lang": "zh",
-      "published_at": "2026-12-21T09:20:46+08:00",
-      "published_display": "12/21 09:20",
-      "stars": 1,
-      "score": 0.6,
-      "matched_categories": [],
-      "matched_keywords": [],
+      "published_at": "2026-12-22T06:23:00+08:00",
+      "published_display": "12/22 06:23",
+      "stars": 3,
+      "score": 4.0,
+      "matched_categories": [
+        "飲食營養與保健品",
+        "當令節氣（冬至）"
+      ],
+      "matched_keywords": [
+        "進補"
+      ],
       "academic_capped": false,
-      "suggested_department_id": 10,
-      "suggested_department_name": "婦產兒科",
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
       "merged_sources": [],
       "other_sources": [],
       "stance": null,
@@ -6256,6 +6262,35 @@
       "previous_date": null,
       "previous_title": null,
       "rank": 208
+    },
+    {
+      "title": "4顆包餡甜湯圓=1碗飯三高、腎臟病想吃湯圓「這樣做」減糖少油又有味道- 營養好食",
+      "title_zh": "4顆包餡甜湯圓=1碗飯三高、腎臟病想吃湯圓「這樣做」減糖少油又有味道- 營養好食",
+      "title_original": "4顆包餡甜湯圓=1碗飯三高、腎臟病想吃湯圓「這樣做」減糖少油又有味道- 營養好食",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5hYTZVWGFSZnN3STNaN0cyQm5IUlp5eEc2TWphbWRCRnpDWDYwLUtyTGQ5MVRrcHZBRURxenUtd0EzaTNCZVFTLXhNWV8tcVc3MzdmT0N3?oc=5",
+      "source": "TVBS 健康2.0・TVBS 健康2.0",
+      "lang": "zh",
+      "published_at": "2026-12-21T17:18:00+08:00",
+      "published_display": "12/21 17:18",
+      "stars": 2,
+      "score": 2.6,
+      "matched_categories": [
+        "飲食營養與保健品"
+      ],
+      "matched_keywords": [
+        "營養"
+      ],
+      "academic_capped": false,
+      "suggested_department_id": 8,
+      "suggested_department_name": "新陳代謝",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 209
     },
     {
       "title": "EECP - 康健雜誌",
@@ -6280,7 +6315,32 @@
       "is_followup": false,
       "previous_date": null,
       "previous_title": null,
-      "rank": 209
+      "rank": 210
+    },
+    {
+      "title": "他汀類藥物的使用與精神分裂症患者陰性症狀的改善有關嗎？ ｜關懷網｜スタチン使用は統合失調症患者の陰性症状改善と関連している？｜CareNet.com",
+      "title_zh": "他汀類藥物的使用與精神分裂症患者陰性症狀的改善有關嗎？ ｜關懷網",
+      "title_original": "スタチン使用は統合失調症患者の陰性症状改善と関連している？｜CareNet.com",
+      "summary": "",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFAwSGVkd3FzeElSU0ptc0FRdmtYRFRGcXozRl93OV8ySDE5TEpEMHB3aTNFR3NaUG16YzR3Q2R2Ql92OFJVTjhUaUg4d0I5QzRRaHYyZUhkNXZFN0xrMm44?oc=5",
+      "source": "日本健康焦點・CareNet.com",
+      "lang": "ja",
+      "published_at": "2026-12-22T03:00:00+08:00",
+      "published_display": "12/22 03:00",
+      "stars": 1,
+      "score": 0.0,
+      "matched_categories": [],
+      "matched_keywords": [],
+      "academic_capped": false,
+      "suggested_department_id": 1,
+      "suggested_department_name": "心臟腦血管",
+      "merged_sources": [],
+      "other_sources": [],
+      "stance": null,
+      "is_followup": false,
+      "previous_date": null,
+      "previous_title": null,
+      "rank": 211
     }
   ]
 }
