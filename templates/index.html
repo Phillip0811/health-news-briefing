@@ -363,6 +363,27 @@
       border-radius: 8px;
     }
 
+    .pill.stance-badge {
+      background-color: #7c3aed;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .merged-source-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .pro-con-box {
+      margin: 0 0 12px;
+      padding: 8px 12px;
+      border-left: 3px solid #8b5cf6;
+      background: var(--surface-soft);
+      border-radius: 8px;
+      font-size: 15px;
+    }
+
     .news-title {
       display: block;
       font-size: 21px;
@@ -702,8 +723,11 @@
             <span class="rank-badge">#{{ item.rank }}</span>
           </div>
 
-          {% if item.is_followup or item.matched_categories %}
+          {% if item.stance == "pro_con" or item.is_followup or item.matched_categories %}
           <div class="pills">
+            {% if item.stance == "pro_con" %}
+            <span class="pill stance-badge">⚖️ 正反兩說</span>
+            {% endif %}
             {% if item.is_followup %}
             <span class="pill" style="background-color:#7c2d12;color:#fed7aa;font-weight:700;">🔄 後續最新進展</span>
             {% endif %}
@@ -733,10 +757,24 @@
           <p class="news-summary">{{ item.summary }}</p>
           {% endif %}
 
+          {% if item.stance == "pro_con" and item.merged_sources %}
+          <div class="pro-con-box">
+            <strong>⚖️ 正反觀點對照：</strong>
+            {% for ms in item.merged_sources %}
+            <div style="margin-top:4px;">
+              <a class="merged-source-link" href="{{ ms.url }}" target="_blank" rel="noopener noreferrer">{{ ms.title or ms.source }}</a>
+              <span style="color:var(--text-muted);font-size:13px;">（{{ ms.source }}）</span>
+            </div>
+            {% endfor %}
+          </div>
+          {% endif %}
+
           <div class="card-footer">
             <span class="source-name">
               {{ item.source }}
-              {% if item.other_sources %}
+              {% if item.merged_sources %}
+              <span style="font-weight:400;color:var(--text-muted);">（另有 {% for ms in item.merged_sources %}<a class="merged-source-link" href="{{ ms.url }}" target="_blank" rel="noopener noreferrer" title="{{ ms.title }}">{{ ms.source }}</a>{% if not loop.last %}、{% endif %}{% endfor %} 報導）</span>
+              {% elif item.other_sources %}
               <span style="font-weight:400;color:var(--text-muted);">（另有 {{ item.other_sources | join('、') }} 報導）</span>
               {% endif %}
             </span>

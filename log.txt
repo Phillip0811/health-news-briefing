@@ -284,3 +284,10 @@
 [2026-12-20 06:44:47] INFO | 語音簡報產生成功：briefing.mp3（3000096 bytes，語速 +8%）
 [2026-12-21 06:56:06] INFO | 抓取完成：共保留過去 24 小時內 216 則不重複新聞。
 [2026-12-21 06:57:26] INFO | 語音簡報產生成功：briefing.mp3（3013056 bytes，語速 +8%）
+[2026-12-22 00:19:17] ERROR | 來源「食藥署本署新聞」抓取失敗 (https://www.fda.gov.tw/TC/rssNews.ashx): TimeoutError: The read operation timed out
+[2026-12-22 00:19:32] ERROR | 來源「食藥署・食品消費紅綠燈」抓取失敗 (https://www.fda.gov.tw/TC/rssLight_Food.ashx): TimeoutError: The read operation timed out
+[2026-12-22 00:19:48] ERROR | 來源「食藥署・藥品消費紅綠燈」抓取失敗 (https://www.fda.gov.tw/TC/rssLight_Drug.ashx): TimeoutError: The read operation timed out
+[2026-12-22 00:20:25] INFO | 抓取完成：共保留過去 24 小時內 243 則不重複新聞。
+[2026-12-22 00:20:30] INFO | 去重與存檔完成：正反兩說合併 0 則、同事件合併 20 則、同主題降排 14 則、清理舊存檔 0 份
+[2026-12-22 00:21:12] INFO | 語音簡報產生成功：briefing.mp3（3246192 bytes，語速 +8%）
+[2026-12-22 00:21:18] INFO | 去重與存檔完成：正反兩說合併 0 則、同事件合併 20 則、同主題降排 14 則、清理舊存檔 0 份

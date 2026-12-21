@@ -12,6 +12,7 @@
 7. 輸出含打鉤選題與 12 大科別分類管理功能的網頁 docs/index.html 與 docs/today.json。
 """
 
+import difflib
 import json
 import math
 import re
@@ -36,6 +37,9 @@ TW_TZ = timezone(timedelta(hours=8))
 
 # 每日清單新聞總數上限（超過則僅保留評分與發布時間排在最前方的 300 則）
 MAX_DAILY_ARTICLES = 300
+
+# 歷史 JSON 存檔保留天數（超過自動刪除最舊的）
+ARCHIVE_RETENTION_DAYS = 90
 
 # 中文星期對照表（Monday=0 ~ Sunday=6）
 WEEKDAYS_ZH = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
@@ -72,6 +76,100 @@ WMO_WEATHER_MAP = {
 
 # 標題詞彙比對時的常見中文停用字
 TITLE_STOP_CHARS = set("的了是在有和與及或也都就很要會可把被讓從對為這那嗎呢吧啊！")
+
+# 健康新聞常見泛用雙字詞（去重比對時排除，避免因「醫師提醒」等套語誤併）
+GENERIC_HEALTH_BIGRAMS = {
+    "醫師", "醫生", "營養", "養師", "專家", "研究", "發現", "最新", "提醒", "警告",
+    "小心", "注意", "健康", "養生", "身體", "症狀", "食物", "飲食", "每天", "台灣",
+    "中國", "日本", "香港", "醫院", "門診", "臨床", "患者", "病患", "民眾", "教授",
+    "揭秘", "關鍵", "方法", "習慣", "風險", "問題", "影響", "導致", "可能", "其實",
+    "竟然", "原來", "千萬", "不要", "這些", "這個", "這樣", "如何", "怎麼", "什麼",
+    "一次", "曝光", "熱議", "網傳", "中醫", "西醫", "這幾", "醫揭", "名醫", "教你",
+    "告訴", "恐致", "竟是", "醫學", "醫療", "保健", "預防", "改善", "治療", "診斷",
+    "檢查", "護理", "衛教", "醫曝", "醫授", "醫指", "報導", "新聞", "焦點",
+}
+
+GENERIC_ENTITY_STOPWORDS = {
+    "tvbs", "ettoday", "yahoo", "news", "hket", "topick", "hk01", "cna",
+    "com", "tw", "hk", "cn", "jp", "www", "http", "https", "rss", "amp",
+}
+
+GENERIC_BRACKET_LABELS = {
+    "快訊", "獨家", "懶人包", "圖", "影", "名醫觀點", "健康2.0", "附食譜", "有食譜",
+    "完整版", "一次看", "影音", "專訪", "觀點", "解析", "總整理", "懶人包",
+}
+
+# 主題別名正規化（統一簡稱與異體寫法）
+TOPIC_ALIASES: Tuple[Tuple[str, str], ...] = (
+    ("維他命d", "維生素d"),
+    ("維他命b", "維生素b"),
+    ("維他命c", "維生素c"),
+    ("含糖飲", "含糖飲料"),
+    ("短視頻", "短影音"),
+    ("阿滋海默", "阿茲海默"),
+    ("帶狀皰疹", "皮蛇"),
+    ("帶狀疱疹", "皮蛇"),
+    ("打邊爐", "火鍋"),
+)
+
+# 過度寬泛的單一疾病詞（兩篇僅共同出現單一此類詞時，不直接視為同主題誤併／降排）
+BROAD_DISEASE_TERMS = {
+    "糖尿病", "高血壓", "高血脂", "膽固醇", "失智", "中風", "癌症", "流感", "新冠",
+    "大腸癌", "肺癌", "乳癌", "肝癌", "胃癌", "胰臟癌", "心臟病", "腎臟病", "心肌梗塞",
+}
+
+# 具體健康主題詞庫（供 Tier 1 正反兩說與 Tier 3 同主題降排比對）
+NARROW_TOPIC_TERMS: Tuple[str, ...] = (
+    "液態熱量", "手搖飲", "含糖飲料", "無糖飲料", "生酮", "間歇性斷食", "168斷食", "斷食",
+    "超慢跑", "瘦瘦針", "猛健樂", "魚油", "褪黑激素", "膠原蛋白", "益生菌", "葉黃素",
+    "維生素d", "維生素b", "維生素c", "補鎂", "補鐵", "補鈣", "咖啡", "綠茶", "抹茶", "紅茶",
+    "隔夜菜", "氣炸鍋", "微波爐", "不沾鍋", "微塑膠", "塑化劑", "蘇丹紅", "黃麴毒素",
+    "脂肪肝", "痛風", "尿酸", "肌少症", "骨質疏鬆", "皮蛇", "睡眠呼吸中止", "打呼",
+    "ai短劇", "短影音", "短劇", "手機藍光", "冬至", "湯圓", "盆菜", "火鍋",
+    "薑母鴨", "麻油雞", "泡湯", "除濕機", "pm2.5", "空污", "諾羅", "腸病毒", "流感",
+    "新冠", "登革熱", "麻疹", "黴漿菌", "乾眼症", "白內障", "青光眼", "飛蚊症", "牙周病",
+    "幽門桿菌", "胃食道逆流", "大腸鏡", "胃鏡", "白飯", "雞蛋", "優格", "香蕉", "番茄",
+    "藍莓", "苦茶油", "橄欖油", "堅果", "燕麥", "豆漿", "牛奶", "地瓜", "黑芝麻", "紅酒",
+    "喝酒", "抽菸", "電子煙", "檳榔", "熬夜", "午睡", "深蹲", "走路", "日行萬步", "步速",
+    "拉筋", "泡腳", "拔罐", "刮痧", "推拿", "玻尿酸", "醫美", "染髮", "洗頭", "刷牙",
+    "漱口水", "枕頭", "耳垂", "月牙", "乾癬", "蕁麻疹", "異位性皮膚炎", "香港腳", "灰指甲",
+    "甲狀腺", "多囊性卵巢", "更年期", "攝護腺", "腎結石", "膽結石", "痔瘡", "靜脈曲張",
+    "足底筋膜炎", "五十肩", "坐骨神經痛", "椎間盤突出", "自律神經", "恐慌症", "憂鬱症",
+    "失智", "阿茲海默", "帕金森", "心肌梗塞", "心房顫動", "中風", "動脈瘤", "血栓",
+    "大腸癌", "胰臟癌", "肺癌", "肺腺癌", "乳癌", "肝癌", "胃癌", "食道癌", "口腔癌",
+    "攝護腺癌", "淋巴癌", "皮膚癌", "子宮頸癌", "糖尿病", "高血壓", "高血脂", "膽固醇",
+    "洗腎", "腎臟病", "氣喘", "肺炎", "肺栓塞", "氣胸", "皮肌炎", "紅斑性狼瘡", "類風濕",
+    "花粉症", "過敏性鼻炎", "心臟病", "癌症",
+)
+
+# 正反立場偵測詞彙（駁斥／澄清優先判定為 refute_con）
+REFUTE_PATTERNS: Tuple[str, ...] = (
+    "駁斥", "闢謠", "辟謠", "打臉", "反駁", "澄清", "推翻", "破除", "翻案", "平反",
+    "洗白", "別再信", "別被騙", "假的", "無根據", "沒有根據", "沒根據", "無科學根據",
+    "並非", "不是真的", "其實不會", "不會導致", "不會引發", "不會造成", "不會提高",
+    "並不會", "無關", "沒關聯", "無直接關聯", "不一定", "未必", "錯了", "搞錯", "別誤會",
+    "遭疑", "質疑", "爭議", "兩派", "正反", "反對", "醫打臉", "醫澄清", "醫駁", "醫闢謠",
+    "沒這回事", "過度誇大", "免驚", "不必恐慌", "不用怕", "無須恐慌", "其實可以吃",
+    "其實能吃", "反而有助", "反而能降", "其實無害",
+)
+
+CLAIM_RISK_PATTERNS: Tuple[re.Pattern, ...] = tuple(
+    re.compile(p) for p in (
+        r"提高.{0,6}風險", r"增加.{0,6}風險", r"風險增", r"風險高", r"風險飆",
+        r"恐致", r"恐釀", r"恐害", r"恐增", r"易致", r"會導致", r"會引發", r"會造成",
+        r"誘發", r"加速", r"惡化", r"傷腦", r"傷腎", r"傷肝", r"傷心", r"致癌", r"致命",
+        r"害你", r"毀掉", r"毒害", r"元凶", r"禍首", r"殺手", r"千萬別", r"不要吃",
+        r"少吃", r"避開", r"地雷", r"陷阱", r"警訊", r"危機", r"研究證實", r"研究指",
+        r"研究發現", r"竟會", r"竟然會",
+    )
+)
+
+# 具體突發事件動詞（搭配實體命中時強化 Tier 2 同事件判斷）
+EVENT_CUE_TERMS: Tuple[str, ...] = (
+    "病逝", "逝世", "辭世", "離世", "猝逝", "驟逝", "過世", "享壽", "享年",
+    "送醫", "住院", "急救", "開刀", "動手術", "回收", "下架", "召回",
+    "檢出", "超標", "邊境", "不合格", "抽驗", "停售", "食藥署",
+)
 
 
 def append_log(log_path: Path, message: str) -> None:
@@ -160,6 +258,490 @@ def fetch_taipei_weather(log_path: Path) -> str:
     except Exception as exc:
         append_log(log_path, f"WARN | 抓取台北天氣預報失敗（略過）：{type(exc).__name__}: {exc}")
         return ""
+
+
+def normalize_taipei_iso(raw_dt: Any) -> str:
+    """將輸入時間字串正規化為台北時區（+08:00）ISO-8601 格式；缺少或無效時回傳空字串。"""
+    if not isinstance(raw_dt, str) or not raw_dt.strip():
+        return ""
+    try:
+        iso_str = raw_dt.strip().replace("Z", "+00:00")
+        dt = datetime.fromisoformat(iso_str)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=TW_TZ)
+        return dt.astimezone(TW_TZ).isoformat(timespec="seconds")
+    except ValueError:
+        return ""
+
+
+def build_latest_payload(
+    date_display: str,
+    generated_at_iso: str,
+    scored_articles: List[Dict[str, Any]],
+) -> Dict[str, Any]:
+    """組裝機器可讀的 docs/latest.json 資料結構（缺值給空字串/null，絕不編造）。"""
+    items: List[Dict[str, Any]] = []
+    for item in scored_articles:
+        merged_sources = [
+            {
+                "source": str(ms.get("source") or ""),
+                "title": str(ms.get("title") or ""),
+                "url": str(ms.get("url") or ""),
+            }
+            for ms in (item.get("merged_sources") or [])
+            if isinstance(ms, dict) and (ms.get("source") or ms.get("url"))
+        ]
+        items.append(
+            {
+                "rank": int(item["rank"]),
+                "stars": int(item["stars"]),
+                "score": round(float(item["score"]), 1),
+                "tags": list(item.get("matched_categories") or []),
+                "title": str(item.get("title_zh") or item.get("title") or ""),
+                "url": str(item.get("link") or ""),
+                "source": str(item.get("source") or ""),
+                "publishedAt": normalize_taipei_iso(item.get("published_at") or ""),
+                "summary": str(item.get("summary") or ""),
+                "mergedSources": merged_sources,
+                "stance": "pro_con" if item.get("stance") == "pro_con" else None,
+            }
+        )
+    return {
+        "date": date_display,
+        "generatedAt": generated_at_iso,
+        "items": items,
+    }
+
+
+def write_latest_and_archive(
+    docs_dir: Path,
+    latest_payload: Dict[str, Any],
+    retention_days: int = ARCHIVE_RETENTION_DAYS,
+) -> Dict[str, Any]:
+    """
+    覆蓋 docs/latest.json 前，保留前一日 JSON 進 docs/archive/YYYY-MM-DD.json；
+    同時存下當日 archive JSON，並自動刪除超過 retention_days 天的最舊存檔。
+    僅保存 JSON，不存檔 HTML 網頁。
+    """
+    latest_path = docs_dir / "latest.json"
+    archive_dir = docs_dir / "archive"
+    archive_dir.mkdir(parents=True, exist_ok=True)
+
+    date_pattern = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+    curr_date_str = str(latest_payload.get("date") or "")
+    curr_date = datetime.strptime(curr_date_str, "%Y-%m-%d").date()
+
+    # 覆蓋前，先將既有的前一日 latest.json 備份進 archive/（若尚未存檔）
+    if latest_path.exists():
+        try:
+            prev_payload = json.loads(latest_path.read_text(encoding="utf-8"))
+            prev_date_str = str(prev_payload.get("date") or "")
+            if date_pattern.match(prev_date_str) and prev_date_str != curr_date_str:
+                prev_archive_path = archive_dir / f"{prev_date_str}.json"
+                if not prev_archive_path.exists():
+                    prev_archive_path.write_text(
+                        json.dumps(prev_payload, ensure_ascii=False, indent=2),
+                        encoding="utf-8",
+                    )
+        except Exception:
+            pass
+
+    serialized = json.dumps(latest_payload, ensure_ascii=False, indent=2)
+    latest_path.write_text(serialized, encoding="utf-8")
+
+    # 當日 JSON 另存 docs/archive/YYYY-MM-DD.json（同日重跑具冪等性）
+    today_archive_path = archive_dir / f"{curr_date_str}.json"
+    today_archive_path.write_text(serialized, encoding="utf-8")
+
+    # 自動清理超過 retention_days 天的最舊 JSON 存檔
+    file_date_pattern = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json$")
+    valid_archives: List[Tuple[Any, Path]] = []
+    pruned_files: List[str] = []
+
+    for candidate in archive_dir.glob("*.json"):
+        m = file_date_pattern.match(candidate.name)
+        if not m:
+            continue
+        try:
+            file_dt = datetime.strptime(m.group(1), "%Y-%m-%d").date()
+        except ValueError:
+            continue
+        if (curr_date - file_dt).days >= retention_days:
+            candidate.unlink(missing_ok=True)
+            pruned_files.append(candidate.name)
+        else:
+            valid_archives.append((file_dt, candidate))
+
+    # 雙重保險：若有效存檔數仍超過 retention_days，刪除日期最舊者
+    if len(valid_archives) > retention_days:
+        valid_archives.sort(key=lambda pair: pair[0])
+        overflow = len(valid_archives) - retention_days
+        for _, old_path in valid_archives[:overflow]:
+            old_path.unlink(missing_ok=True)
+            pruned_files.append(old_path.name)
+
+    return {
+        "latest_path": str(latest_path),
+        "archive_path": str(today_archive_path),
+        "pruned_count": len(pruned_files),
+        "pruned_files": pruned_files,
+    }
+
+
+def _extract_dedup_features(article: Dict[str, Any]) -> Dict[str, Any]:
+    """抽取三層去重所需的標題特徵（核心雙字詞、三字詞、具名實體、主題詞與正反立場）。"""
+    title_zh = str(article.get("title_zh") or article.get("title") or "")
+    lower_t = title_zh.lower()
+    norm_title = re.sub(r"[\s\W_]+", "", lower_t)
+
+    # 正規化主題別名供詞彙比對
+    alias_text = lower_t
+    for src_alias, dst_alias in TOPIC_ALIASES:
+        if src_alias in alias_text:
+            alias_text = alias_text.replace(src_alias, dst_alias)
+
+    all_tokens = extract_title_tokens(alias_text)
+    core_tokens = all_tokens - GENERIC_HEALTH_BIGRAMS
+
+    # 中文連續片段 3-grams（對人名、產品名、特定事件具高精確度）
+    char_trigrams: Set[str] = set()
+    for seg in re.findall(r"[\u4e00-\u9fff]+", alias_text):
+        filtered = "".join(ch for ch in seg if ch not in TITLE_STOP_CHARS)
+        if len(filtered) >= 3:
+            for i in range(len(filtered) - 2):
+                char_trigrams.add(filtered[i : i + 3])
+
+    # 具名實體：英數專有名詞、引號內名詞、年齡+身分標籤
+    specific_entities: Set[str] = set()
+    for tok in re.findall(r"[a-z][a-z0-9\-\.]{1,12}|[0-9]+\.[0-9]+", alias_text):
+        clean_tok = tok.strip(".-")
+        if len(clean_tok) >= 2 and clean_tok not in GENERIC_ENTITY_STOPWORDS:
+            specific_entities.add(clean_tok)
+    for quoted in re.findall(r"[「『《]([^」』》]{2,10})[」』》]", title_zh):
+        q_clean = quoted.strip()
+        if q_clean and q_clean not in GENERIC_BRACKET_LABELS:
+            specific_entities.add(q_clean.lower())
+    for age_tag in re.findall(r"(?:\d+多?歲|[一二三四五六七八九\d]+旬)", title_zh):
+        specific_entities.add(age_tag)
+
+    # 主題詞分類（區分具體窄主題 vs. 過度寬泛疾病詞）
+    all_topics: Set[str] = set()
+    narrow_topics: Set[str] = set()
+    for term in NARROW_TOPIC_TERMS:
+        if term in alias_text:
+            all_topics.add(term)
+            if term not in BROAD_DISEASE_TERMS:
+                narrow_topics.add(term)
+
+    # 立場偵測：反駁／澄清優先於風險宣稱
+    stance_polarity = "neutral"
+    if any(pat in lower_t for pat in REFUTE_PATTERNS):
+        stance_polarity = "refute_con"
+    elif any(rx.search(lower_t) for rx in CLAIM_RISK_PATTERNS):
+        stance_polarity = "claim_risk"
+
+    has_event_cue = any(cue in title_zh for cue in EVENT_CUE_TERMS)
+
+    return {
+        "norm_title": norm_title,
+        "all_tokens": all_tokens,
+        "core_tokens": core_tokens,
+        "char_trigrams": char_trigrams,
+        "specific_entities": specific_entities,
+        "all_topics": all_topics,
+        "narrow_topics": narrow_topics,
+        "stance_polarity": stance_polarity,
+        "has_event_cue": has_event_cue,
+    }
+
+
+def is_pro_con_pair(fa: Dict[str, Any], fb: Dict[str, Any]) -> bool:
+    """Tier 1：判斷兩則是否為「同主題正反兩說」（一側風險/宣稱、另一側駁斥/澄清）。"""
+    if {fa["stance_polarity"], fb["stance_polarity"]} != {"claim_risk", "refute_con"}:
+        return False
+
+    shared_narrow = fa["narrow_topics"] & fb["narrow_topics"]
+    shared_all_topics = fa["all_topics"] & fb["all_topics"]
+    shared_core = fa["core_tokens"] & fb["core_tokens"]
+    shared_entities = fa["specific_entities"] & fb["specific_entities"]
+    min_core = max(1, min(len(fa["core_tokens"]), len(fb["core_tokens"])))
+
+    if len(shared_all_topics) >= 2:
+        return True
+    if len(shared_narrow) >= 1 and len(shared_core) >= 2:
+        return True
+    if len(shared_entities) >= 1 and len(shared_core) >= 2:
+        return True
+    if len(shared_core) >= 3 and (len(shared_core) / min_core) >= 0.30:
+        return True
+    return False
+
+
+def is_same_event_pair(fa: Dict[str, Any], fb: Dict[str, Any]) -> bool:
+    """Tier 2：保守判斷兩則是否為「同一人物/事件、不同媒體重複報導」。"""
+    # 正反兩說由 Tier 1 獨立處理，絕不在 Tier 2 當成單純重複報導併掉
+    if {fa["stance_polarity"], fb["stance_polarity"]} == {"claim_risk", "refute_con"}:
+        return False
+
+    shared_core = len(fa["core_tokens"] & fb["core_tokens"])
+    if shared_core < 3:
+        return False
+
+    min_core = min(len(fa["core_tokens"]), len(fb["core_tokens"]))
+    ratio_core = (shared_core / min_core) if min_core >= 3 else 0.0
+    shared_trigrams = len(fa["char_trigrams"] & fb["char_trigrams"])
+    shared_entities = len(fa["specific_entities"] & fb["specific_entities"])
+    seq_ratio = difflib.SequenceMatcher(None, fa["norm_title"], fb["norm_title"]).ratio()
+
+    if seq_ratio >= 0.68:
+        return True
+    if shared_core >= 4 and ratio_core >= 0.45:
+        return True
+    if shared_trigrams >= 3 and ratio_core >= 0.32:
+        return True
+    if (
+        shared_entities >= 1
+        and (ratio_core >= 0.35 or shared_trigrams >= 2)
+        and fa["has_event_cue"]
+        and fb["has_event_cue"]
+    ):
+        return True
+    return False
+
+
+def is_same_topic_pair(
+    fa: Dict[str, Any],
+    fb: Dict[str, Any],
+    dept_a: int,
+    dept_b: int,
+) -> bool:
+    """Tier 3：判斷兩則是否為「同主題不同事件」，避免在高排名相鄰洗版。"""
+    if fa["narrow_topics"] & fb["narrow_topics"]:
+        return True
+    if len(fa["all_topics"] & fb["all_topics"]) >= 2:
+        return True
+    shared_core = len(fa["core_tokens"] & fb["core_tokens"])
+    min_core = min(len(fa["core_tokens"]), len(fb["core_tokens"]))
+    ratio_core = (shared_core / min_core) if min_core >= 3 else 0.0
+    if dept_a == dept_b and shared_core >= 3 and ratio_core >= 0.30:
+        return True
+    return False
+
+
+def angle_data_strength(article: Dict[str, Any], clickbait_kws: List[str]) -> float:
+    """評估文章的角度與數據強度，用於 Tier 3 同主題不同事件時決定誰留高排名。"""
+    title_zh = str(article.get("title_zh") or article.get("title") or "")
+    strength = float(article.get("score", 0.0))
+    if re.search(r"\d+(?:\.\d+)?(?:%|％|倍|成|萬人|千人|大|招|種|項|步驟|歲)", title_zh):
+        strength += 1.0
+    if has_real_case_pattern(title_zh) or re.search(r"醫師|營養師|研究|期刊|實測|排行榜", title_zh):
+        strength += 0.8
+    strength += 0.2 * headline_appeal_score(title_zh, clickbait_kws)
+    return round(strength, 3)
+
+
+def _recompute_stars_with_cap(
+    final_score: float,
+    article: Dict[str, Any],
+    kw_config: Dict[str, Any],
+) -> Tuple[int, bool]:
+    """依總分與純學術 3 星封頂規則重新計算星等。"""
+    thresholds = kw_config.get("star_thresholds", {})
+    if final_score >= float(thresholds.get("five_stars", 7.5)):
+        stars = 5
+    elif final_score >= float(thresholds.get("four_stars", 5.5)):
+        stars = 4
+    elif final_score >= float(thresholds.get("three_stars", 3.0)):
+        stars = 3
+    elif final_score >= float(thresholds.get("two_stars", 1.5)):
+        stars = 2
+    else:
+        stars = 1
+
+    academic_capped = False
+    cap_cfg = kw_config.get("academic_cap", {})
+    if cap_cfg:
+        title_zh = article.get("title_zh") or article.get("title") or ""
+        title_orig = article.get("title_original") or ""
+        title_text = f"{title_zh} {title_orig}".lower()
+        summary_text = (article.get("summary") or "").lower()
+        combined_text = f"{title_text} {summary_text}"
+        source_name = article.get("source") or ""
+
+        max_stars = int(cap_cfg.get("max_stars", 3))
+        academic_sources = {str(s) for s in cap_cfg.get("academic_sources", [])}
+        academic_kws = [str(k).strip().lower() for k in cap_cfg.get("academic_keywords", []) if str(k).strip()]
+        relatable_kws = [
+            str(k).strip().lower() for k in cap_cfg.get("everyday_relatable_keywords", []) if str(k).strip()
+        ]
+
+        is_academic = any(s in source_name for s in academic_sources) or any(k in title_text for k in academic_kws)
+        is_everyday_relatable = any(k in combined_text for k in relatable_kws)
+
+        if is_academic and not is_everyday_relatable and stars > max_stars:
+            stars = max_stars
+            academic_capped = True
+
+    return stars, academic_capped
+
+
+def cluster_articles_tier1_tier2(
+    scored_articles: List[Dict[str, Any]],
+    kw_config: Dict[str, Any],
+) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+    """
+    先依評分由高到低排序後，針對每個群組的最高分代表（anchor）進行比對（避免鏈式傳遞誤併）：
+    - Tier 1（同主題正反兩說）：合併並標記 stance = "pro_con"，保留雙方來源與連結。
+    - Tier 2（同事件不同媒體）：僅保留分數最高一則，其他來源放入 merged_sources / other_sources。
+    """
+    clickbait_kws = kw_config.get("clickbait_keywords", [])
+    ordered = sorted(
+        scored_articles,
+        key=lambda a: (
+            float(a.get("score", 0.0)),
+            int(a.get("stars", 1)),
+            headline_appeal_score(a.get("title_zh") or a.get("title") or "", clickbait_kws),
+            len(a.get("summary") or ""),
+            a.get("published_at", ""),
+        ),
+        reverse=True,
+    )
+
+    clusters: List[Dict[str, Any]] = []
+    same_event_merged = 0
+    pro_con_merged = 0
+
+    for art in ordered:
+        feat = _extract_dedup_features(art)
+        art["_tokens"] = feat["all_tokens"]
+        art["_dedup_feat"] = feat
+
+        # 優先檢查 Tier 1：同主題正反兩說
+        matched_pro_con_idx: Optional[int] = None
+        for idx, cl in enumerate(clusters):
+            if is_pro_con_pair(feat, cl["anchor_feat"]):
+                matched_pro_con_idx = idx
+                break
+
+        if matched_pro_con_idx is not None:
+            clusters[matched_pro_con_idx]["members"].append(art)
+            clusters[matched_pro_con_idx]["is_pro_con"] = True
+            pro_con_merged += 1
+            continue
+
+        # 其次檢查 Tier 2：保守同事件重複報導
+        matched_event_idx: Optional[int] = None
+        for idx, cl in enumerate(clusters):
+            if is_same_event_pair(feat, cl["anchor_feat"]):
+                matched_event_idx = idx
+                break
+
+        if matched_event_idx is not None:
+            clusters[matched_event_idx]["members"].append(art)
+            same_event_merged += 1
+            continue
+
+        clusters.append({"anchor_feat": feat, "members": [art], "is_pro_con": False})
+
+    clustered_articles: List[Dict[str, Any]] = []
+    for cl in clusters:
+        members = cl["members"]
+        winner = dict(members[0])
+        winner_url = str(winner.get("link") or "")
+        winner_src = str(winner.get("source") or "")
+
+        merged_sources: List[Dict[str, str]] = []
+        seen_urls: Set[str] = {winner_url} if winner_url else set()
+        other_srcs: List[str] = []
+        seen_srcs: Set[str] = {winner_src} if winner_src else set()
+
+        for member in members[1:]:
+            m_url = str(member.get("link") or "")
+            m_src = str(member.get("source") or "")
+            m_title = str(member.get("title_zh") or member.get("title") or "")
+            if m_url and m_url in seen_urls:
+                continue
+            if m_url:
+                seen_urls.add(m_url)
+            if m_src or m_url:
+                merged_sources.append({"source": m_src, "title": m_title, "url": m_url})
+            if m_src and m_src not in seen_srcs:
+                seen_srcs.add(m_src)
+                other_srcs.append(m_src)
+
+        winner["merged_sources"] = merged_sources
+        winner["other_sources"] = other_srcs
+        winner["stance"] = "pro_con" if (cl["is_pro_con"] and merged_sources) else None
+
+        # 多家媒體同時報導同一事件（非僅同來源重複），代表話題熱度高，+1.0 分並重算星等
+        if other_srcs:
+            winner["score"] = round(float(winner.get("score", 0.0)) + 1.0, 1)
+            new_stars, new_capped = _recompute_stars_with_cap(winner["score"], winner, kw_config)
+            winner["stars"] = new_stars
+            winner["academic_capped"] = new_capped
+
+        clustered_articles.append(winner)
+
+    return clustered_articles, {
+        "same_event_merged": same_event_merged,
+        "pro_con_merged": pro_con_merged,
+    }
+
+
+def demote_same_topic_tier3(
+    articles: List[Dict[str, Any]],
+    kw_config: Dict[str, Any],
+) -> Tuple[List[Dict[str, Any]], int]:
+    """
+    Tier 3（同主題不同事件降排）：
+    保留角度或數據較強的一則在高排名，其餘同主題新聞移至排名後段（保留不刪除），
+    避免兩則同主題新聞相鄰佔據前段版面。
+    """
+    clickbait_kws = kw_config.get("clickbait_keywords", [])
+    ordered = sorted(
+        articles,
+        key=lambda a: (
+            int(a.get("stars", 1)),
+            float(a.get("score", 0.0)),
+            angle_data_strength(a, clickbait_kws),
+            a.get("published_at", ""),
+        ),
+        reverse=True,
+    )
+
+    kept_primary: List[Dict[str, Any]] = []
+    demoted_tail: List[Dict[str, Any]] = []
+
+    for art in ordered:
+        feat = art.get("_dedup_feat") or _extract_dedup_features(art)
+        dept = int(art.get("suggested_department_id", 0))
+        strength = angle_data_strength(art, clickbait_kws)
+
+        match_idx: Optional[int] = None
+        for idx, prev in enumerate(kept_primary):
+            prev_feat = prev.get("_dedup_feat") or _extract_dedup_features(prev)
+            prev_dept = int(prev.get("suggested_department_id", 0))
+            if is_same_topic_pair(feat, prev_feat, dept, prev_dept):
+                match_idx = idx
+                break
+
+        if match_idx is None:
+            kept_primary.append(art)
+            continue
+
+        prev = kept_primary[match_idx]
+        prev_strength = angle_data_strength(prev, clickbait_kws)
+        if (
+            int(art.get("stars", 1)) == int(prev.get("stars", 1))
+            and (float(prev.get("score", 0.0)) - float(art.get("score", 0.0))) <= 1.0
+            and strength > prev_strength + 0.5
+        ):
+            kept_primary[match_idx] = art
+            demoted_tail.append(prev)
+        else:
+            demoted_tail.append(art)
+
+    return kept_primary + demoted_tail, len(demoted_tail)
 
 
 def extract_title_tokens(title: str) -> Set[str]:
@@ -655,37 +1237,7 @@ def score_article(
         total_score -= 4.0
 
     final_score = round(total_score, 1)
-
-    # 依門檻轉換為 1-5 星
-    thresholds = kw_config.get("star_thresholds", {})
-    if final_score >= float(thresholds.get("five_stars", 7.5)):
-        stars = 5
-    elif final_score >= float(thresholds.get("four_stars", 5.5)):
-        stars = 4
-    elif final_score >= float(thresholds.get("three_stars", 3.0)):
-        stars = 3
-    elif final_score >= float(thresholds.get("two_stars", 1.5)):
-        stars = 2
-    else:
-        stars = 1
-
-    # 純學術研究封頂檢查：若屬於學術研究且與普羅大眾日常生活無直接關聯，最高 3 星
-    academic_capped = False
-    cap_cfg = kw_config.get("academic_cap", {})
-    if cap_cfg:
-        max_stars = int(cap_cfg.get("max_stars", 3))
-        academic_sources = {str(s) for s in cap_cfg.get("academic_sources", [])}
-        academic_kws = [str(k).strip().lower() for k in cap_cfg.get("academic_keywords", []) if str(k).strip()]
-        relatable_kws = [
-            str(k).strip().lower() for k in cap_cfg.get("everyday_relatable_keywords", []) if str(k).strip()
-        ]
-
-        is_academic = any(s in source_name for s in academic_sources) or any(k in title_text for k in academic_kws)
-        is_everyday_relatable = any(k in combined_text for k in relatable_kws)
-
-        if is_academic and not is_everyday_relatable and stars > max_stars:
-            stars = max_stars
-            academic_capped = True
+    stars, academic_capped = _recompute_stars_with_cap(final_score, article, kw_config)
 
     return stars, final_score, matched_categories, matched_keywords, academic_capped
 
@@ -734,15 +1286,6 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
     filtered_articles = [a for a in raw_articles if not is_excluded_article(a, kw_config)]
     excluded_count = len(raw_articles) - len(filtered_articles)
 
-    # 步驟 A：跨媒體同事件合併，挑選最吸引人且非農場誇大的標題
-    merged_articles = deduplicate_similar_stories(filtered_articles, kw_config)
-
-    # 步驟 B：偵測跨日後重覆話題（「後續最新進展」）並直接排除，避免舊題重複上榜
-    detect_followups_and_update_history(merged_articles, date_display, project_dir, kw_config)
-    followup_excluded_count = sum(1 for a in merged_articles if a.get("is_followup"))
-    fresh_articles = [a for a in merged_articles if not a.get("is_followup")]
-    excluded_count += followup_excluded_count
-
     # 讀取每 3 日從「已選題庫」學到的下週評分參考權重（若已進入生效日即套用）
     pref_path = project_dir / "data" / "learned_preferences.json"
     pref_state: Optional[Dict[str, Any]] = None
@@ -761,9 +1304,9 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
             pref_state = None
     pref_insights = get_preference_insights(pref_state, date_display)
 
-    scored_articles: List[Dict[str, Any]] = []
-
-    for article in fresh_articles:
+    # 步驟 A：先對所有過濾後新聞評分與推薦科別，確保同事件合併時永遠保留最高分報導
+    pre_scored_articles: List[Dict[str, Any]] = []
+    for article in filtered_articles:
         dept_id, dept_name = suggest_department(article, departments)
         stars, score, matched_cats, matched_kws, academic_capped = score_article(
             article,
@@ -773,7 +1316,7 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
             learned_weights=active_learned_weights,
         )
 
-        enriched = {k: v for k, v in article.items() if k != "_tokens"}
+        enriched = dict(article)
         enriched["stars"] = stars
         enriched["score"] = score
         enriched["matched_categories"] = matched_cats
@@ -781,14 +1324,30 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
         enriched["academic_capped"] = academic_capped
         enriched["suggested_department_id"] = dept_id
         enriched["suggested_department_name"] = dept_name
-        scored_articles.append(enriched)
+        pre_scored_articles.append(enriched)
 
-    # 依「星等 → 分數 → 發布時間」由高到低排序，並限制每日總數上限最多 300 則
-    scored_articles.sort(
-        key=lambda item: (item["stars"], item["score"], item.get("published_at", "")),
-        reverse=True,
+    # 步驟 B：三層去重 — 先執行 Tier 1（同主題正反兩說）與 Tier 2（同事件不同媒體合併）
+    clustered_articles, dedup_stats = cluster_articles_tier1_tier2(pre_scored_articles, kw_config)
+
+    # 步驟 C：偵測跨日後重複話題（「後續最新進展」）並排除（同日正反兩說保留）
+    detect_followups_and_update_history(clustered_articles, date_display, project_dir, kw_config)
+    followup_excluded_count = sum(
+        1 for a in clustered_articles if a.get("is_followup") and a.get("stance") != "pro_con"
     )
-    scored_articles = scored_articles[:MAX_DAILY_ARTICLES]
+    fresh_articles = [
+        a for a in clustered_articles if not a.get("is_followup") or a.get("stance") == "pro_con"
+    ]
+    excluded_count += followup_excluded_count
+
+    # 步驟 D：執行 Tier 3（同主題不同事件降排至後段，避免高排名相鄰洗版）
+    ranked_articles, same_topic_demoted = demote_same_topic_tier3(fresh_articles, kw_config)
+    dedup_stats["same_topic_demoted"] = same_topic_demoted
+
+    # 移除內部暫存欄位並限制每日總數上限最多 300 則
+    scored_articles: List[Dict[str, Any]] = [
+        {k: v for k, v in item.items() if not k.startswith("_")}
+        for item in ranked_articles[:MAX_DAILY_ARTICLES]
+    ]
 
     star_counts = {1: 0, 2: 0, 3: 0, 4: 0, 5: 0}
     for idx, item in enumerate(scored_articles, start=1):
@@ -798,6 +1357,8 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
     audio_path = docs_dir / "briefing.mp3"
     has_audio = audio_path.exists() and audio_path.stat().st_size > 0
     audio_top_n = 60
+
+    generated_at_iso = now_tw.isoformat(timespec="seconds")
 
     today_payload = {
         "date": date_display,
@@ -820,10 +1381,23 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
         "articles": scored_articles,
     }
 
-    # 輸出給 Android App 與語音簡報使用的 JSON
+    # 輸出給 Android App 與語音簡報使用的 JSON（維持既有欄位完全相容）
     today_json_path = docs_dir / "today.json"
     with today_json_path.open("w", encoding="utf-8") as f:
         json.dump(today_payload, f, ensure_ascii=False, indent=2)
+
+    # 輸出機器可讀 docs/latest.json 與 90 天歷史存檔 docs/archive/YYYY-MM-DD.json
+    latest_payload = build_latest_payload(date_display, generated_at_iso, scored_articles)
+    archive_result = write_latest_and_archive(docs_dir, latest_payload, retention_days=ARCHIVE_RETENTION_DAYS)
+
+    append_log(
+        log_path,
+        "INFO | 去重與存檔完成："
+        f"正反兩說合併 {dedup_stats['pro_con_merged']} 則、"
+        f"同事件合併 {dedup_stats['same_event_merged']} 則、"
+        f"同主題降排 {dedup_stats['same_topic_demoted']} 則、"
+        f"清理舊存檔 {archive_result['pruned_count']} 份",
+    )
 
     # 使用 Jinja2 套版產生手機版與電腦網頁
     env = Environment(
