@@ -2,6 +2,7 @@ package tw.health20.jarvisbriefing.ui
 
 import android.app.DatePickerDialog
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -36,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -316,10 +318,12 @@ fun HistoryScreen(
                             }
                         },
                         singleLine = true,
-                        shape = RoundedCornerShape(14.dp),
+                        shape = RoundedCornerShape(20.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = palette.primary,
-                            unfocusedBorderColor = palette.border,
+                            unfocusedBorderColor = palette.border.copy(alpha = 0.65f),
+                            focusedContainerColor = palette.card,
+                            unfocusedContainerColor = palette.surfaceSoft.copy(alpha = 0.55f),
                             focusedTextColor = palette.text,
                             unfocusedTextColor = palette.text,
                             cursorColor = palette.primary
@@ -377,6 +381,8 @@ fun HistoryScreen(
         }
         AlertDialog(
             onDismissRequest = { pendingCutoffDate = null },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = palette.card,
             title = {
                 Text(
                     text = if (matchCount > 0) "確認刪除舊收藏" else "無可刪除的舊收藏",
@@ -461,19 +467,36 @@ private fun SavedTopicCard(
         Column(modifier = Modifier.padding(16.dp)) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Text(
-                    text = "★".repeat(item.stars.coerceIn(1, 5)) + "  ${item.stars}星",
-                    color = palette.amber,
-                    fontSize = 15.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = "收錄日：${item.savedDate}",
-                    color = palette.textMuted,
-                    fontSize = 13.sp
-                )
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(palette.starPillBg)
+                        .border(1.dp, palette.clayRim.copy(alpha = if (palette.isLight) 0.85f else 0.25f), RoundedCornerShape(999.dp))
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                ) {
+                    Text(
+                        text = "★".repeat(item.stars.coerceIn(1, 5)) + "  ${item.stars}星",
+                        color = palette.amber,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(palette.pillBg)
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                ) {
+                    Text(
+                        text = "收錄日：${item.savedDate}",
+                        color = palette.textMuted,
+                        fontSize = 12.5.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
 
             Spacer(Modifier.height(8.dp))

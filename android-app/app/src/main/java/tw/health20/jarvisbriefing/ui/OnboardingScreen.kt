@@ -105,15 +105,15 @@ fun OnboardingScreen(
                 contentDescription = "健人晨報 LOGO",
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
-                    .size(64.dp)
+                    .size(66.dp)
                     .shadow(
-                        elevation = 6.dp,
-                        shape = RoundedCornerShape(14.dp),
-                        ambientColor = palette.shadowColor,
-                        spotColor = palette.shadowColor
+                        elevation = 10.dp,
+                        shape = RoundedCornerShape(20.dp),
+                        ambientColor = palette.clayOuterShadow.copy(alpha = 0.55f),
+                        spotColor = palette.clayOuterShadow.copy(alpha = 0.65f)
                     )
-                    .clip(RoundedCornerShape(14.dp))
-                    .border(1.5.dp, palette.primary.copy(alpha = 0.7f), RoundedCornerShape(14.dp))
+                    .clip(RoundedCornerShape(20.dp))
+                    .border(2.5.dp, palette.clayRim.copy(alpha = 0.90f), RoundedCornerShape(20.dp))
             )
             Spacer(Modifier.width(14.dp))
             Column {

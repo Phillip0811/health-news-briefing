@@ -226,10 +226,10 @@ private fun BriefingAppRoot(
                 // 播報中跨所有分頁常駐懸浮迷你控制列：滑到頁面最底也能一鍵暫停或停止
                 if (playbackState.isPlaying) {
                     Elevated3DCard(
-                        borderColor = palette.primary.copy(alpha = 0.78f),
-                        borderWidth = 1.5.dp,
-                        cornerRadius = 15.dp,
-                        elevation = 8.dp,
+                        borderColor = palette.primary.copy(alpha = 0.60f),
+                        borderWidth = 1.8.dp,
+                        cornerRadius = 24.dp,
+                        elevation = 10.dp,
                         gradientColors = listOf(palette.primaryDim, palette.card),
                         modifier = Modifier
                             .fillMaxWidth()
@@ -254,10 +254,10 @@ private fun BriefingAppRoot(
                             Gradient3DButton(
                                 onClick = { sendPlaybackAction(BriefingPlaybackService.ACTION_TOGGLE_PAUSE) },
                                 variant = Button3DVariant.PRIMARY,
-                                cornerRadius = 11.dp,
+                                cornerRadius = 18.dp,
                                 minHeight = 40.dp,
                                 depth = 3.dp,
-                                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp)
+                                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)
                             ) {
                                 Text(
                                     text = if (playbackState.isPaused) "▶ 繼續" else "⏸ 暫停",
@@ -269,7 +269,7 @@ private fun BriefingAppRoot(
                             Gradient3DButton(
                                 onClick = { sendPlaybackAction(BriefingPlaybackService.ACTION_STOP) },
                                 variant = Button3DVariant.DANGER,
-                                cornerRadius = 11.dp,
+                                cornerRadius = 18.dp,
                                 minHeight = 40.dp,
                                 depth = 3.dp,
                                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp)

@@ -265,10 +265,10 @@ private fun BriefingHeaderCard(
     val palette = LocalAppPalette.current
 
     Elevated3DCard(
-        borderColor = palette.primary.copy(alpha = 0.72f),
-        borderWidth = 1.5.dp,
-        cornerRadius = 18.dp,
-        elevation = 8.dp,
+        borderColor = palette.clayRim.copy(alpha = if (palette.isLight) 0.9f else 0.35f),
+        borderWidth = 2.dp,
+        cornerRadius = 28.dp,
+        elevation = 12.dp,
         modifier = Modifier.fillMaxWidth()
     ) {
         Column(modifier = Modifier.padding(16.dp)) {
@@ -286,15 +286,15 @@ private fun BriefingHeaderCard(
                         contentDescription = "健人晨報 LOGO",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .size(48.dp)
+                            .size(52.dp)
                             .shadow(
-                                elevation = 5.dp,
-                                shape = RoundedCornerShape(12.dp),
-                                ambientColor = palette.shadowColor,
-                                spotColor = palette.shadowColor
+                                elevation = 9.dp,
+                                shape = RoundedCornerShape(18.dp),
+                                ambientColor = palette.clayOuterShadow.copy(alpha = 0.55f),
+                                spotColor = palette.clayOuterShadow.copy(alpha = 0.65f)
                             )
-                            .clip(RoundedCornerShape(12.dp))
-                            .border(1.5.dp, palette.primary.copy(alpha = 0.65f), RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(18.dp))
+                            .border(2.5.dp, palette.clayRim.copy(alpha = 0.92f), RoundedCornerShape(18.dp))
                     )
                     Spacer(Modifier.width(12.dp))
                     Text(
@@ -372,8 +372,9 @@ private fun BriefingHeaderCard(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(1.dp)
-                    .background(palette.border)
+                    .height(2.dp)
+                    .clip(RoundedCornerShape(999.dp))
+                    .background(palette.border.copy(alpha = 0.55f))
             )
             Spacer(Modifier.height(12.dp))
 
@@ -467,18 +468,33 @@ fun NewsArticleCard(
             ) {
                 val starsStr = "★".repeat(article.stars.coerceIn(1, 5)) +
                     "☆".repeat((5 - article.stars).coerceIn(0, 5))
-                Text(
-                    text = "$starsStr  ${article.stars}星",
-                    color = palette.amber,
-                    fontSize = 16.sp,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = "#${article.rank}",
-                    color = palette.textMuted,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(palette.starPillBg)
+                        .border(1.dp, palette.clayRim.copy(alpha = if (palette.isLight) 0.85f else 0.25f), RoundedCornerShape(999.dp))
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                ) {
+                    Text(
+                        text = "$starsStr  ${article.stars}星",
+                        color = palette.amber,
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.ExtraBold
+                    )
+                }
+                Box(
+                    modifier = Modifier
+                        .clip(RoundedCornerShape(999.dp))
+                        .background(palette.pillBg)
+                        .padding(horizontal = 10.dp, vertical = 4.dp)
+                ) {
+                    Text(
+                        text = "#${article.rank}",
+                        color = palette.textMuted,
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                }
             }
 
             if (article.isFollowup || article.academicCapped) {

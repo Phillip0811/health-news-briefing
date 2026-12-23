@@ -36,6 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -59,7 +60,7 @@ import kotlin.math.roundToInt
  * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
  * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
- * - 底部「關於健人晨報」版本說明（v1.0.18）與版權宣告
+ * - 底部「關於健人晨報」版本說明（v1.0.19）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -173,7 +174,28 @@ fun SettingsScreen(
                     listOf(AppThemeMode.ROYAL_PURPLE_GOLD, AppThemeMode.RED_BLACK_PRO),
                     listOf(AppThemeMode.DARK, AppThemeMode.ESPORTS_TECH)
                 )
-                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    // 主打：Claymorphism 粉嫩黏土全寬膠囊按鈕
+                    val clayMode = AppThemeMode.CLAY_PASTEL
+                    val claySelected = themeMode == clayMode
+                    Gradient3DButton(
+                        onClick = { onSelectThemeMode(clayMode) },
+                        variant = if (claySelected) Button3DVariant.PRIMARY else Button3DVariant.SECONDARY,
+                        cornerRadius = 22.dp,
+                        minHeight = 52.dp,
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(14.dp)
+                                .clip(CircleShape)
+                                .background(Color(clayMode.previewColorHex))
+                                .border(1.5.dp, Color.White.copy(alpha = 0.9f), CircleShape)
+                        )
+                        Spacer(Modifier.width(8.dp))
+                        Text("${clayMode.label}（黏土擬態推薦）", fontSize = 15.sp, fontWeight = FontWeight.ExtraBold, maxLines = 1)
+                    }
                     themeRows.forEach { rowItems ->
                         Row(
                             modifier = Modifier.fillMaxWidth(),
@@ -294,6 +316,7 @@ fun SettingsScreen(
                     label = { Text("Google Apps Script 同步／備份網址") },
                     placeholder = { Text("https://script.google.com/macros/s/.../exec") },
                     singleLine = true,
+                    shape = RoundedCornerShape(18.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
 
@@ -391,6 +414,7 @@ fun SettingsScreen(
                     value = baseUrl,
                     onValueChange = { baseUrl = it },
                     singleLine = true,
+                    shape = RoundedCornerShape(18.dp),
                     modifier = Modifier.fillMaxWidth()
                 )
                 // 防止將 Google Apps Script 同步網址誤貼到此欄位
@@ -494,17 +518,29 @@ fun SettingsScreen(
             Spacer(Modifier.height(8.dp))
         }
 
-        // 底部常駐固定儲存列（永遠可見免往下捲動，並即時提醒未儲存變更）
+        // 底部常駐固定黏土儲存列（永遠可見免往下捲動，並即時提醒未儲存變更）
+        val saveBarShape = RoundedCornerShape(topStart = 26.dp, topEnd = 26.dp)
         Column(
             modifier = Modifier
                 .fillMaxWidth()
+                .shadow(
+                    elevation = 10.dp,
+                    shape = saveBarShape,
+                    ambientColor = palette.clayOuterShadow.copy(alpha = 0.4f),
+                    spotColor = palette.clayOuterShadow.copy(alpha = 0.5f)
+                )
+                .clip(saveBarShape)
                 .background(palette.card)
         ) {
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(1.5.dp)
-                    .background(if (hasUnsavedChanges) palette.orange else palette.border)
+                    .height(2.dp)
+                    .background(
+                        if (hasUnsavedChanges) palette.orange
+                        else if (palette.isLight) Color.White.copy(alpha = 0.9f)
+                        else palette.border
+                    )
             )
             Column(
                 modifier = Modifier
@@ -568,10 +604,15 @@ fun SettingsScreen(
     if (showReleaseDialog) {
         AlertDialog(
             onDismissRequest = { showReleaseDialog = false },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = palette.card,
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.18（目前版本）\n" +
+                    text = "● v1.0.19（目前版本）\n" +
+                        "・全介面全面升級為 Claymorphism（黏土擬態）3D 蓬鬆立體風格：卡片、按鈕、篩選膠囊與底部主功能表均具備圓潤大圓角、雙層內陰影高光與 Q 彈按壓回饋\n" +
+                        "・新增預設「🍬 粉嫩黏土」療癒色系，並同步為全系列配色套用溫潤柔和的黏土光澤與友善排版\n\n" +
+                        "● v1.0.18\n" +
                         "・「刪指定日前收藏」按鈕改名為「刪除過期收藏」，並調整與「全部題庫」按鈕等寬\n" +
                         "・將「深色模式」與「電競科技」配色按鈕移至配色列表最下方\n\n" +
                         "● v1.0.17\n" +
@@ -659,6 +700,8 @@ fun SettingsScreen(
     if (showCopyrightDialog) {
         AlertDialog(
             onDismissRequest = { showCopyrightDialog = false },
+            shape = RoundedCornerShape(28.dp),
+            containerColor = palette.card,
             title = { Text("版權聲明與免責宣告", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
@@ -732,7 +775,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.18）",
+                        text = "Release 版本說明（v1.0.19）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

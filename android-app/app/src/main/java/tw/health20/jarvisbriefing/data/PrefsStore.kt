@@ -54,12 +54,12 @@ class PrefsStore(context: Context) {
         get() = prefs.getBoolean(KEY_ONBOARDING_DONE, false)
         set(value) = prefs.edit().putBoolean(KEY_ONBOARDING_DONE, value).apply()
 
-    /** 介面配色模式：dark / warm_paper / soft_sage / esports_tech / royal_purple_gold / red_black_pro */
+    /** 介面配色模式：clay_pastel / soft_sage / warm_paper / royal_purple_gold / red_black_pro / dark / esports_tech */
     var themeModeKey: String
         get() {
             val stored = prefs.getString(KEY_THEME_MODE, null)
             if (!stored.isNullOrBlank()) return stored
-            return if (prefs.getBoolean(KEY_LIGHT_THEME, false)) "warm_paper" else "dark"
+            return if (prefs.getBoolean(KEY_LIGHT_THEME, false)) "warm_paper" else "clay_pastel"
         }
         set(value) = prefs.edit().putString(KEY_THEME_MODE, value).apply()
 
