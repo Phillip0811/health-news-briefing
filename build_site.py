@@ -353,12 +353,23 @@ def write_latest_and_archive(
     today_archive_path = archive_dir / f"{curr_date_str}.json"
     today_archive_path.write_text(serialized, encoding="utf-8")
 
-    # 自動清理超過 retention_days 天的最舊 JSON 存檔
+    # 自動清理超過 retention_days 天的最舊 JSON 與 timeline.json 存檔
     file_date_pattern = re.compile(r"^(\d{4}-\d{2}-\d{2})\.json$")
+    timeline_date_pattern = re.compile(r"^(\d{4}-\d{2}-\d{2})\.timeline\.json$")
     valid_archives: List[Tuple[Any, Path]] = []
     pruned_files: List[str] = []
 
     for candidate in archive_dir.glob("*.json"):
+        mt = timeline_date_pattern.match(candidate.name)
+        if mt:
+            try:
+                file_dt = datetime.strptime(mt.group(1), "%Y-%m-%d").date()
+                if (curr_date - file_dt).days >= retention_days:
+                    candidate.unlink(missing_ok=True)
+                    pruned_files.append(candidate.name)
+            except ValueError:
+                pass
+            continue
         m = file_date_pattern.match(candidate.name)
         if not m:
             continue
@@ -1360,6 +1371,25 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
 
     generated_at_iso = now_tw.isoformat(timespec="seconds")
 
+    # 若當日語音時間對照表已產出且日期一致，附加相容版本欄位供 App／網頁版驗證同版
+    timeline_path = docs_dir / "briefing_timeline.json"
+    timeline_file: Optional[str] = None
+    timeline_generated_at = ""
+    if timeline_path.exists():
+        try:
+            tl_data = json.loads(timeline_path.read_text(encoding="utf-8"))
+            if (
+                isinstance(tl_data, dict)
+                and str(tl_data.get("date") or "") == date_display
+                and isinstance(tl_data.get("segments"), list)
+                and len(tl_data.get("segments")) > 0
+            ):
+                timeline_file = "briefing_timeline.json"
+                timeline_generated_at = str(tl_data.get("generatedAt") or "")
+        except Exception:
+            timeline_file = None
+            timeline_generated_at = ""
+
     today_payload = {
         "date": date_display,
         "weekday": weekday_zh,
@@ -1375,6 +1405,8 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
         "has_audio": has_audio,
         "audio_file": "briefing.mp3" if has_audio else None,
         "audio_top_n": audio_top_n,
+        "timeline_file": timeline_file,
+        "timeline_generated_at": timeline_generated_at,
         "departments": departments_public,
         "preference_insights": pref_insights,
         "source_stats": raw_data.get("source_stats", []),
@@ -1416,6 +1448,7 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
         star_counts=star_counts,
         has_audio=has_audio,
         audio_top_n=audio_top_n,
+        timeline_generated_at=timeline_generated_at,
         departments=departments_public,
         preference_insights=pref_insights,
         articles=scored_articles,

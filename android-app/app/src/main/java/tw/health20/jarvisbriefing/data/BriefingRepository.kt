@@ -37,8 +37,16 @@ class BriefingRepository(private val context: Context) {
         return "${url}${sep}t=${System.currentTimeMillis()}"
     }
 
+    /** 音檔載入結果（含所屬日期與對應時間表版本標籤，確保音檔與時間表同版） */
+    data class AudioLoadResult(
+        val file: File?,
+        val isYesterdayFallback: Boolean,
+        val date: String = "",
+        val timelineGeneratedAt: String = ""
+    )
+
     /**
-     * 抓取最新雲端 today.json 並儲存到本機歷史資料夾；
+     * 抓取最新雲端 today.json（及同版 briefing_timeline.json）並儲存到本機歷史資料夾；
      * 若網路失敗或雲端異常，自動改讀最近一份本機快取（昨日備援）。
      */
     suspend fun loadTodayOrCached(forceNetwork: Boolean = true): DailyBriefing? =
@@ -49,7 +57,15 @@ class BriefingRepository(private val context: Context) {
                     val parsed = parseBriefingJson(remoteJson, isFallback = false)
                     if (parsed != null) {
                         saveHistoryJson(parsed.date, remoteJson)
-                        return@withContext parsed
+                        val remoteTimeline = downloadTimelineToCache(parsed.date, parsed.timelineGeneratedAt)
+                        val compatibleTimeline = if (
+                            isTimelineCompatible(
+                                remoteTimeline,
+                                parsed.date,
+                                parsed.timelineGeneratedAt
+                            )
+                        ) remoteTimeline else null
+                        return@withContext parsed.copy(timeline = compatibleTimeline)
                     }
                 }
             }
@@ -57,13 +73,16 @@ class BriefingRepository(private val context: Context) {
             val dates = listHistoryDates()
             for (d in dates) {
                 val fallback = loadHistoryByDate(d, isFallback = true)
-                if (fallback != null) return@withContext fallback
+                if (fallback != null) {
+                    val cachedTl = loadCachedTimeline(fallback.date, fallback.timelineGeneratedAt)
+                    return@withContext fallback.copy(timeline = cachedTl)
+                }
             }
             null
         }
 
     /**
-     * 清晨 07:10 預載流程：先下載 today.json 與 briefing.mp3 到手機快取
+     * 清晨預載流程：先下載 today.json、briefing_timeline.json 與 briefing.mp3 到手機快取
      */
     suspend fun preloadForMorning(): Boolean = withContext(Dispatchers.IO) {
         val jsonStr = downloadText(appendCacheBuster("${prefs.baseUrl}today.json")) ?: return@withContext false
@@ -71,6 +90,7 @@ class BriefingRepository(private val context: Context) {
         saveHistoryJson(parsed.date, jsonStr)
 
         if (parsed.hasAudio) {
+            downloadTimelineToCache(parsed.date, parsed.timelineGeneratedAt)
             val mp3Ok = downloadMp3ToCache(parsed.date)
             return@withContext mp3Ok
         }
@@ -78,10 +98,9 @@ class BriefingRepository(private val context: Context) {
     }
 
     /**
-     * 取得今日 MP3（若今日雲端還沒產出，自動嘗試下載或退回昨日快取 MP3）。
-     * 回傳 Pair(音檔, 是否為昨日備援)
+     * 取得今日 MP3 與版本資訊（若今日雲端還沒產出，自動嘗試下載或退回昨日快取 MP3）。
      */
-    suspend fun getAudioFileForTodayOrYesterday(): Pair<File?, Boolean> =
+    suspend fun getAudioLoadResultForTodayOrYesterday(): AudioLoadResult =
         withContext(Dispatchers.IO) {
             val todayStr = todayDateTaipei()
             val todayFile = File(cacheDir, "briefing_$todayStr.mp3")
@@ -95,8 +114,14 @@ class BriefingRepository(private val context: Context) {
                     if (parsed.hasAudio && downloadMp3ToCache(parsed.date)) {
                         val f = File(cacheDir, "briefing_${parsed.date}.mp3")
                         if (f.exists() && f.length() > 1024) {
+                            val tl = downloadTimelineToCache(parsed.date, parsed.timelineGeneratedAt)
                             val isYesterday = parsed.date != todayStr
-                            return@withContext Pair(f, isYesterday)
+                            return@withContext AudioLoadResult(
+                                file = f,
+                                isYesterdayFallback = isYesterday,
+                                date = parsed.date,
+                                timelineGeneratedAt = tl?.generatedAt ?: parsed.timelineGeneratedAt
+                            )
                         }
                     }
                 }
@@ -104,16 +129,37 @@ class BriefingRepository(private val context: Context) {
 
             // 若今天已經快取過直接使用
             if (todayFile.exists() && todayFile.length() > 1024) {
-                return@withContext Pair(todayFile, false)
+                val cachedTl = loadCachedTimeline(todayStr, "")
+                return@withContext AudioLoadResult(
+                    file = todayFile,
+                    isYesterdayFallback = false,
+                    date = todayStr,
+                    timelineGeneratedAt = cachedTl?.generatedAt.orEmpty()
+                )
             }
 
             // 最後退回最近一份快取 MP3（昨日簡報）
             val latestFile = File(cacheDir, "briefing_latest.mp3")
             if (latestFile.exists() && latestFile.length() > 1024) {
-                return@withContext Pair(latestFile, true)
+                val cachedTl = loadCachedTimeline("latest", "")
+                return@withContext AudioLoadResult(
+                    file = latestFile,
+                    isYesterdayFallback = true,
+                    date = cachedTl?.date.orEmpty(),
+                    timelineGeneratedAt = cachedTl?.generatedAt.orEmpty()
+                )
             }
-            Pair(null, false)
+            AudioLoadResult(file = null, isYesterdayFallback = false)
         }
+
+    /**
+     * 取得今日 MP3（保留既有呼叫介面相容）
+     * 回傳 Pair(音檔, 是否為昨日備援)
+     */
+    suspend fun getAudioFileForTodayOrYesterday(): Pair<File?, Boolean> {
+        val res = getAudioLoadResultForTodayOrYesterday()
+        return Pair(res.file, res.isYesterdayFallback)
+    }
 
     /** 列出本機所有歷史簡報日期（由新到舊） */
     fun listHistoryDates(): List<String> {
@@ -200,6 +246,35 @@ class BriefingRepository(private val context: Context) {
         } catch (_: Exception) {
             temp.delete()
             false
+        }
+    }
+
+    private fun downloadTimelineToCache(dateTag: String, expectedGeneratedAt: String): BriefingTimeline? {
+        return try {
+            val raw = downloadText(appendCacheBuster("${prefs.baseUrl}briefing_timeline.json")) ?: return loadCachedTimeline(dateTag, expectedGeneratedAt)
+            val parsed = parseBriefingTimeline(raw) ?: return null
+            if (!isTimelineCompatible(parsed, dateTag, expectedGeneratedAt)) return null
+
+            File(cacheDir, "timeline_$dateTag.json").writeText(raw, Charsets.UTF_8)
+            File(cacheDir, "timeline_latest.json").writeText(raw, Charsets.UTF_8)
+            cacheDir.listFiles { f ->
+                f.isFile && f.name.startsWith("timeline_20") && f.name.endsWith(".json")
+            }?.sortedByDescending { it.name }?.drop(5)?.forEach { it.delete() }
+            parsed
+        } catch (_: Exception) {
+            loadCachedTimeline(dateTag, expectedGeneratedAt)
+        }
+    }
+
+    private fun loadCachedTimeline(dateTag: String, expectedGeneratedAt: String): BriefingTimeline? {
+        val file = File(cacheDir, "timeline_$dateTag.json")
+        if (!file.exists()) return null
+        return try {
+            val parsed = parseBriefingTimeline(file.readText(Charsets.UTF_8)) ?: return null
+            if (dateTag == "latest") parsed
+            else if (isTimelineCompatible(parsed, dateTag, expectedGeneratedAt)) parsed else null
+        } catch (_: Exception) {
+            null
         }
     }
 
@@ -294,7 +369,9 @@ class BriefingRepository(private val context: Context) {
                 departments = departments,
                 articles = articles,
                 preferenceInsights = preferenceInsights,
-                isCachedFallback = isFallback
+                isCachedFallback = isFallback,
+                generatedAt = root.optString("generated_at", ""),
+                timelineGeneratedAt = root.optString("timeline_generated_at", "")
             )
         } catch (_: Exception) {
             null

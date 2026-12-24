@@ -50,6 +50,7 @@ def backup_to_gdrive(base_dir: Optional[Path] = None) -> bool:
 
     targets = [
         ("today.json", "application/json", docs_dir / "today.json"),
+        ("briefing_timeline.json", "application/json", docs_dir / "briefing_timeline.json"),
         ("briefing.txt", "text/plain", docs_dir / "briefing.txt"),
         ("briefing.mp3", "audio/mpeg", docs_dir / "briefing.mp3"),
     ]

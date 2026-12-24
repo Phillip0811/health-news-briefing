@@ -904,6 +904,82 @@
       color: var(--text-muted);
       line-height: 1.65;
     }
+
+    .news-card.is-now-playing {
+      border-color: var(--accent);
+      border-width: 2.5px;
+      background: linear-gradient(145deg, var(--accent-soft) 0%, var(--card) 100%);
+      box-shadow: var(--clay-accent-shadow);
+    }
+
+    .now-playing-badge {
+      display: none;
+      align-items: center;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(145deg, var(--accent-start) 0%, var(--accent-end) 100%);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .news-card.is-now-playing .now-playing-badge {
+      display: inline-flex;
+    }
+
+    .jump-play-btn {
+      border: 1.5px solid var(--card-border);
+      background: linear-gradient(145deg, var(--card) 0%, var(--btn-bg) 100%);
+      color: var(--accent);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: var(--clay-btn-shadow);
+      transition: transform 0.14s ease;
+    }
+
+    .jump-play-btn:active {
+      transform: scale(0.92);
+    }
+
+    .rank-tools {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sync-status-line {
+      margin-top: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      min-height: 20px;
+    }
+
+    .back-to-playing-btn {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      border: none;
+      border-radius: 999px;
+      padding: 11px 22px;
+      font-size: 15px;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(145deg, var(--accent-start) 0%, var(--accent-end) 100%);
+      box-shadow: var(--clay-accent-shadow);
+      cursor: pointer;
+      z-index: 950;
+      display: none;
+    }
+
+    .back-to-playing-btn:active {
+      transform: translateX(-50%) scale(0.95);
+    }
   </style>
 </head>
 <body>
@@ -938,6 +1014,7 @@
       <audio id="briefingAudio" controls preload="none" src="briefing.mp3">
         您的瀏覽器不支援語音播放，請直接下載 <a href="briefing.mp3">briefing.mp3</a>。
       </audio>
+      <div id="syncStatusBar" class="sync-status-line" aria-live="polite"></div>
     </section>
     {% endif %}
 
@@ -964,6 +1041,7 @@
         {% for item in articles %}
         <article
           class="news-card"
+          data-rank="{{ item.rank }}"
           data-stars="{{ item.stars }}"
           data-link="{{ item.link }}"
           data-title-zh="{{ item.title_zh }}"
@@ -980,8 +1058,12 @@
               {% if item.academic_capped %}
               <span class="cap-badge">學術研究（上限3星）</span>
               {% endif %}
+              <span class="now-playing-badge" aria-label="播報中">🔊 播報中</span>
             </div>
-            <span class="rank-badge">#{{ item.rank }}</span>
+            <div class="rank-tools">
+              <button class="jump-play-btn" type="button" data-jump-rank="{{ item.rank }}" title="跳轉至這則語音播報">🔊</button>
+              <span class="rank-badge">#{{ item.rank }}</span>
+            </div>
           </div>
 
           {% if item.stance == "pro_con" or item.is_followup or item.matched_categories %}
@@ -1117,6 +1199,7 @@
     </footer>
   </main>
 
+  <button class="back-to-playing-btn" id="backToPlayingBtn" type="button">🎯 回到播報中</button>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1127,6 +1210,7 @@
       const TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
       const TOPIC_RETENTION_MS = 365 * 24 * 60 * 60 * 1000;
       const TODAY_DATE = {{ date_display | tojson }};
+      const TIMELINE_GENERATED_AT = {{ (timeline_generated_at | default('')) | tojson }};
       const DEPARTMENTS = {{ departments | tojson }};
 
       const tabDailyBtn = document.getElementById('tabDailyBtn');
@@ -1827,19 +1911,212 @@
         reader.readAsText(file, 'utf-8');
       });
 
-      // 網頁版先播《神隱少女》開場音樂，結束後自動接續今日語音簡報
+      // 網頁版語音播報與新聞列表同步捲動（依真實時間對照表 briefing_timeline.json）
       const introAudioEl = document.getElementById('introAudio');
       const briefingAudioEl = document.getElementById('briefingAudio');
       const playWithIntroBtn = document.getElementById('playWithIntroBtn');
+      const syncStatusBar = document.getElementById('syncStatusBar');
+      const backToPlayingBtn = document.getElementById('backToPlayingBtn');
+
+      let timelineData = null;
+      let currentActiveRank = null;
+      let isPlayingIntroEl = false;
+      let manualScrollPaused = false;
+      let manualPauseTimer = null;
+      const rankCardMap = {};
+      document.querySelectorAll('.news-card[data-rank]').forEach(function (card) {
+        rankCardMap[Number(card.getAttribute('data-rank'))] = card;
+      });
+
+      function isValidTimeline(tl) {
+        if (!tl || tl.date !== TODAY_DATE) return false;
+        if (TIMELINE_GENERATED_AT && tl.generatedAt && tl.generatedAt !== TIMELINE_GENERATED_AT) return false;
+        if (!Array.isArray(tl.segments) || tl.segments.length === 0) return false;
+        return true;
+      }
+
+      function lookupTimelineRank(posMs) {
+        if (!timelineData || posMs < 0) return { phase: 'none', rank: null };
+        const segs = timelineData.segments;
+        if (posMs < segs[0].startMs) return { phase: 'intro', rank: null };
+        if (posMs >= segs[segs.length - 1].endMs) return { phase: 'outro', rank: null };
+        let lo = 0, hi = segs.length - 1, best = 0;
+        while (lo <= hi) {
+          const mid = (lo + hi) >> 1;
+          if (segs[mid].startMs <= posMs) {
+            best = mid;
+            lo = mid + 1;
+          } else {
+            hi = mid - 1;
+          }
+        }
+        const seg = segs[best];
+        return {
+          phase: posMs < seg.endMs ? 'segment' : 'pause',
+          rank: Number(seg.rank)
+        };
+      }
+
+      function findCardByRank(rank) {
+        return rank ? (rankCardMap[Number(rank)] || null) : null;
+      }
+
+      function isCardVisible(card) {
+        return !!card && card.style.display !== 'none' && dailyPanel.style.display !== 'none';
+      }
+
+      function updateBackBtn() {
+        if (!backToPlayingBtn) return;
+        const card = findCardByRank(currentActiveRank);
+        if (manualScrollPaused && currentActiveRank !== null && isCardVisible(card)) {
+          backToPlayingBtn.textContent = '🎯 回到播報中（第 ' + currentActiveRank + ' 則）';
+          backToPlayingBtn.style.display = 'block';
+        } else {
+          backToPlayingBtn.style.display = 'none';
+        }
+      }
+
+      function clearNowPlayingHighlight() {
+        if (currentActiveRank !== null) {
+          const prevCard = findCardByRank(currentActiveRank);
+          if (prevCard) prevCard.classList.remove('is-now-playing');
+          currentActiveRank = null;
+        }
+        updateBackBtn();
+      }
+
+      function syncToCurrentPosition(forceScroll) {
+        if (!briefingAudioEl) return;
+        if (isPlayingIntroEl) {
+          clearNowPlayingHighlight();
+          if (syncStatusBar) syncStatusBar.textContent = '🎵 開場音樂播放中';
+          return;
+        }
+        if (!timelineData) return;
+
+        const res = lookupTimelineRank(Math.round((briefingAudioEl.currentTime || 0) * 1000));
+        if (res.phase === 'intro') {
+          clearNowPlayingHighlight();
+          if (syncStatusBar) syncStatusBar.textContent = '🎵 開場問候播報中';
+          return;
+        }
+        if (res.phase === 'outro') {
+          clearNowPlayingHighlight();
+          if (syncStatusBar) syncStatusBar.textContent = '播報即將結束';
+          return;
+        }
+        const rank = res.rank;
+        if (rank === null) {
+          clearNowPlayingHighlight();
+          if (syncStatusBar) syncStatusBar.textContent = '';
+          return;
+        }
+
+        const changed = rank !== currentActiveRank;
+        if (changed) {
+          const prevCard = findCardByRank(currentActiveRank);
+          if (prevCard) prevCard.classList.remove('is-now-playing');
+          currentActiveRank = rank;
+        }
+        const activeCard = findCardByRank(rank);
+        if (activeCard) activeCard.classList.add('is-now-playing');
+
+        if (isCardVisible(activeCard)) {
+          if (syncStatusBar) syncStatusBar.textContent = '🔊 播報中：第 ' + rank + ' 則';
+          if ((changed || forceScroll) && !manualScrollPaused) {
+            activeCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        } else if (syncStatusBar) {
+          syncStatusBar.textContent = '🔊 播報中：第 ' + rank + ' 則（目前篩選未顯示此則）';
+        }
+        updateBackBtn();
+      }
+
+      function pauseAutoFollowTemporarily() {
+        if (currentActiveRank === null || !timelineData) return;
+        manualScrollPaused = true;
+        updateBackBtn();
+        if (manualPauseTimer) clearTimeout(manualPauseTimer);
+        manualPauseTimer = setTimeout(function () {
+          manualScrollPaused = false;
+          updateBackBtn();
+        }, 8000);
+      }
+
+      window.addEventListener('wheel', pauseAutoFollowTemporarily, { passive: true });
+      window.addEventListener('touchmove', pauseAutoFollowTemporarily, { passive: true });
+
+      if (backToPlayingBtn) {
+        backToPlayingBtn.addEventListener('click', function () {
+          manualScrollPaused = false;
+          if (manualPauseTimer) clearTimeout(manualPauseTimer);
+          syncToCurrentPosition(true);
+        });
+      }
+
+      // 載入今日時間對照表（失敗或版本不符時靜默降級為一般播放）
+      if (briefingAudioEl) {
+        fetch('briefing_timeline.json?t=' + Date.now(), { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (tl) {
+            if (isValidTimeline(tl)) timelineData = tl;
+          })
+          .catch(function () {});
+
+        ['timeupdate', 'seeked', 'play', 'ratechange'].forEach(function (evName) {
+          briefingAudioEl.addEventListener(evName, function () {
+            isPlayingIntroEl = false;
+            syncToCurrentPosition(false);
+          });
+        });
+        briefingAudioEl.addEventListener('ended', function () {
+          clearNowPlayingHighlight();
+          if (syncStatusBar) syncStatusBar.textContent = '播報結束';
+        });
+      }
+
+      // 單則跳播按鈕（不影響點擊標題開啟原文）
+      document.querySelectorAll('.jump-play-btn[data-jump-rank]').forEach(function (btn) {
+        btn.addEventListener('click', function (ev) {
+          ev.stopPropagation();
+          const rank = Number(btn.getAttribute('data-jump-rank'));
+          if (!timelineData || !briefingAudioEl) {
+            showToast('目前尚無今日同版時間對照表，暫無法跳轉至指定則數');
+            return;
+          }
+          const seg = timelineData.segments.find(function (s) { return Number(s.rank) === rank; });
+          if (!seg) {
+            showToast('第 ' + rank + ' 則不在今日語音播報範圍內');
+            return;
+          }
+          if (introAudioEl) introAudioEl.pause();
+          isPlayingIntroEl = false;
+          manualScrollPaused = false;
+          if (manualPauseTimer) clearTimeout(manualPauseTimer);
+          briefingAudioEl.currentTime = Math.max(0, seg.startMs / 1000);
+          briefingAudioEl.play().catch(function () {});
+          syncToCurrentPosition(true);
+        });
+      });
+
       if (playWithIntroBtn && introAudioEl && briefingAudioEl) {
+        introAudioEl.addEventListener('play', function () {
+          isPlayingIntroEl = true;
+          clearNowPlayingHighlight();
+          if (syncStatusBar) syncStatusBar.textContent = '🎵 開場音樂播放中';
+        });
         introAudioEl.addEventListener('ended', function () {
+          isPlayingIntroEl = false;
           briefingAudioEl.currentTime = 0;
           briefingAudioEl.play().catch(function () {});
         });
         playWithIntroBtn.addEventListener('click', function () {
           briefingAudioEl.pause();
+          isPlayingIntroEl = true;
+          clearNowPlayingHighlight();
           introAudioEl.currentTime = 0;
           introAudioEl.play().catch(function () {
+            isPlayingIntroEl = false;
             briefingAudioEl.play().catch(function () {});
           });
         });

@@ -67,6 +67,9 @@ jobs:
       - name: 5. 編譯並驗證 Release 正式版 APK
         working-directory: android-app
         run: |
+          echo "=== 執行單元測試 ==="
+          gradle testReleaseUnitTest --no-daemon
+
           echo "=== 開始編譯 Release APK ==="
           gradle assembleRelease --no-daemon
 

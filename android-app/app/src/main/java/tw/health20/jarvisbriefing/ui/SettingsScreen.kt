@@ -60,7 +60,7 @@ import kotlin.math.roundToInt
  * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
  * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
- * - 底部「關於健人晨報」版本說明（v1.0.19）與版權宣告
+ * - 底部「關於健人晨報」版本說明（v1.0.20）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -609,7 +609,12 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.19（目前版本）\n" +
+                    text = "● v1.0.20（目前版本）\n" +
+                        "・新增語音播報與新聞列表同步捲動：依真實語音時間對照表，播到哪一則自動亮起並平滑捲動到畫面中央\n" +
+                        "・新增播放進度條（支援拖曳跳轉）、前後 15 秒快退／快進與倍速切換，以及每則新聞卡片「🔊」單則跳播按鈕\n" +
+                        "・手動滑動列表自動暫停跟隨 8 秒並提供「回到播報中」懸浮按鈕；無時間表或篩選隱藏時自動安全降級與提醒\n" +
+                        "・同步支援無障礙（TalkBack）「播報中」狀態朗讀與焦點保護\n\n" +
+                        "● v1.0.19\n" +
                         "・全介面全面升級為 Claymorphism（黏土擬態）3D 蓬鬆立體風格：卡片、按鈕、篩選膠囊與底部主功能表均具備圓潤大圓角、雙層內陰影高光與 Q 彈按壓回饋\n" +
                         "・新增預設「🍬 粉嫩黏土」療癒色系，並同步為全系列配色套用溫潤柔和的黏土光澤與友善排版\n\n" +
                         "● v1.0.18\n" +
@@ -775,7 +780,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.19）",
+                        text = "Release 版本說明（v1.0.20）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

@@ -183,11 +183,14 @@ private fun BriefingAppRoot(
         }
     }
 
-    fun sendPlaybackAction(action: String) {
+    fun sendPlaybackAction(action: String, extras: (Intent.() -> Unit)? = null) {
         val intent = Intent(context, BriefingPlaybackService::class.java).apply {
             this.action = action
+            extras?.invoke(this)
         }
-        if (action == BriefingPlaybackService.ACTION_PLAY_MORNING) {
+        val needsForeground = action == BriefingPlaybackService.ACTION_PLAY_MORNING ||
+            (action == BriefingPlaybackService.ACTION_SEEK_TO_MS && !playbackState.isPlaying)
+        if (needsForeground) {
             ContextCompat.startForegroundService(context, intent)
         } else {
             context.startService(intent)
@@ -316,6 +319,18 @@ private fun BriefingAppRoot(
                     onPlayMorning = { sendPlaybackAction(BriefingPlaybackService.ACTION_PLAY_MORNING) },
                     onTogglePause = { sendPlaybackAction(BriefingPlaybackService.ACTION_TOGGLE_PAUSE) },
                     onStopPlayback = { sendPlaybackAction(BriefingPlaybackService.ACTION_STOP) },
+                    onSeekToMs = { targetMs ->
+                        sendPlaybackAction(BriefingPlaybackService.ACTION_SEEK_TO_MS) {
+                            putExtra(BriefingPlaybackService.EXTRA_SEEK_MS, targetMs)
+                        }
+                    },
+                    onSkipBackward = { sendPlaybackAction(BriefingPlaybackService.ACTION_SKIP_BACKWARD) },
+                    onSkipForward = { sendPlaybackAction(BriefingPlaybackService.ACTION_NEXT) },
+                    onChangeSpeed = { speed ->
+                        sendPlaybackAction(BriefingPlaybackService.ACTION_SET_SPEED) {
+                            putExtra(BriefingPlaybackService.EXTRA_SPEED, speed)
+                        }
+                    },
                     onToggleTopicBank = { art: NewsArticle, deptId: Int, deptName: String ->
                         savedTopicMap = prefs.toggleTopicBank(art, deptId, deptName)
                         syncTopicsWithCloud()

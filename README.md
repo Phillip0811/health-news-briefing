@@ -19,7 +19,7 @@
 | `docs/today.json` | 每日完整結構化資料（供 Android App 直接讀取） |
 | `docs/briefing.mp3` | 每日語音簡報檔 |
 | `docs/briefing.txt` | 每日語音講稿文字檔 |
-| `.github/workflows/daily_briefing.yml` | GitHub Actions 每天台灣時間 06:15（UTC `15 22 * * *`）自動更新＋手動按鈕 |
+| `.github/workflows/daily_briefing.yml` | GitHub Actions 每天台灣時間 05:40 排程觸發（UTC `40 21 * * *`，補償排隊延遲後約 06:15 前後完成）＋手動按鈕 |
 | `.github/workflows/keepalive.yml` | 每月 1 號保活心跳，防止超過 60 天無活動被停用排程 |
 
 ---
@@ -41,7 +41,7 @@
 ### 1. 早上打開網頁發現沒有更新
 - **檢查排程是否正常**：打開您的 GitHub 網頁 → 點上方 **「Actions」** 分頁 → 看最新一次執行是綠色勾勾 ✅ 還是紅色叉叉 ❌。
 - **手動補跑**：在 **Actions** → 左側點 **「每日健康新聞晨報」** → 右側點 **「Run workflow」** → 再按一次綠色的 **「Run workflow」**，等約 1–2 分鐘就會立刻更新完成。
-- **注意 GitHub 排程延遲**：GitHub 免費自動排程在整點前後可能會有 5–20 分鐘排隊延遲，屬正常現象。
+- **注意 GitHub 排程延遲**：GitHub 免費自動排程在清晨尖峰常有 20–40 分鐘排隊延遲；本專案已提前至台灣時間 05:40 排程觸發，預期約 06:15 前後產出完成（實際時間以當日 Actions 記錄為準）。
 
 ### 2. 某個媒體的新聞突然抓不到
 - 本程式設計為「單一來源失敗不影響其他來源」，您可以打開專案裡的 `log.txt` 查看哪個來源出現 `ERROR`。

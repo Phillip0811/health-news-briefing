@@ -100,7 +100,10 @@ data class DailyBriefing(
     val departments: List<DepartmentItem>,
     val articles: List<NewsArticle>,
     val preferenceInsights: PreferenceInsights? = null,
-    val isCachedFallback: Boolean = false
+    val isCachedFallback: Boolean = false,
+    val generatedAt: String = "",
+    val timelineGeneratedAt: String = "",
+    val timeline: BriefingTimeline? = null
 )
 
 /**
@@ -123,5 +126,11 @@ data class PlaybackUiState(
     val currentTitle: String = "",
     val statusNote: String = "待機中",
     val queueIndex: Int = 0,
-    val queueTotal: Int = 0
+    val queueTotal: Int = 0,
+    val positionMs: Long = 0L,
+    val durationMs: Long = 0L,
+    val speed: Float = 1.0f,
+    val isIntroPhase: Boolean = false,
+    val playingDate: String = "",
+    val playingTimelineGeneratedAt: String = ""
 )

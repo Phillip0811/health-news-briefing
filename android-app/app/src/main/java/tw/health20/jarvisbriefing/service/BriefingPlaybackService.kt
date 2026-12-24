@@ -31,6 +31,8 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.async
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -73,8 +75,11 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     private var ttsQueue: List<String> = emptyList()
     private var ttsIndex = 0
     private var loadJob: Job? = null
-    private var preloadedAudioDeferred: Deferred<Pair<File?, Boolean>>? = null
+    private var positionJob: Job? = null
+    private var preloadedAudioDeferred: Deferred<BriefingRepository.AudioLoadResult>? = null
     private var isPlayingIntroMusic = false
+    private var currentPlayingDate: String = ""
+    private var currentPlayingTimelineGenAt: String = ""
     private var albumArtBitmap: Bitmap? = null
 
     override fun onCreate() {
@@ -111,6 +116,10 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 override fun onSkipToNext() {
                     playNextOrSkipForward()
                 }
+
+                override fun onSeekTo(pos: Long) {
+                    seekToPositionMs(pos)
+                }
             })
             isActive = true
         }
@@ -142,6 +151,15 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
 
             ACTION_TOGGLE_PAUSE -> togglePauseResume()
             ACTION_NEXT -> playNextOrSkipForward()
+            ACTION_SKIP_BACKWARD -> skipBackward15Sec()
+            ACTION_SEEK_TO_MS -> {
+                val targetMs = intent.getLongExtra(EXTRA_SEEK_MS, 0L).coerceAtLeast(0L)
+                seekToPositionMs(targetMs)
+            }
+            ACTION_SET_SPEED -> {
+                val newSpeed = intent.getFloatExtra(EXTRA_SPEED, prefs.speechSpeed).coerceIn(0.8f, 1.6f)
+                applyPlaybackSpeed(newSpeed)
+            }
             ACTION_SNOOZE -> snoozeTenMinutes()
             ACTION_STOP -> stopAndExit(runBackup = false)
         }
@@ -202,19 +220,25 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         stopPlayersOnly()
         ensureContinuousAudioFocus()
 
-        // 在播放開場音樂的同時預先下載好今日 MP3，確保結束後零延遲接軌「飛哥早安」
+        // 在播放開場音樂的同時預先下載好今日 MP3 與時間表，確保結束後零延遲接軌「飛哥早安」
         preloadedAudioDeferred = serviceScope.async {
-            repository.getAudioFileForTodayOrYesterday()
+            repository.getAudioLoadResultForTodayOrYesterday()
         }
 
         if (playIntroMusic()) {
             isPlayingIntroMusic = true
+            currentPlayingDate = ""
+            currentPlayingTimelineGenAt = ""
             _playbackState.value = PlaybackUiState(
                 isPlaying = true,
                 isPaused = false,
                 mode = PlaybackMode.MP3,
                 currentTitle = "晨報開場音樂",
-                statusNote = "🎵 播放晨報開場音樂…"
+                statusNote = "🎵 播放晨報開場音樂…",
+                positionMs = 0L,
+                durationMs = 0L,
+                speed = prefs.speechSpeed,
+                isIntroPhase = true
             )
             updateNotification("健人晨報開場音樂", "晨報開場音樂播放中…")
             notifyExternalControllers()
@@ -227,7 +251,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     /** 播放內建 R.raw.briefing_intro，先清理舊版快取並寫入新檔後以實體路徑播放，維持滿音量不 Fade-in */
     private fun playIntroMusic(): Boolean {
         return try {
-            val targetName = "briefing_intro_v108.mp3"
+            val targetName = "briefing_intro_v120.mp3"
             cacheDir.listFiles { f ->
                 f.isFile && f.name.startsWith("briefing_intro_") && f.name != targetName
             }?.forEach { it.delete() }
@@ -277,7 +301,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     }
 
     /** 進場音樂結束（或跳過）後，立即以滿音量接續播放「飛哥早安…」新聞簡報 */
-    private fun startMainBriefingContent() {
+    private fun startMainBriefingContent(initialSeekMs: Long = 0L) {
         loadJob?.cancel()
         stopPlayersOnly()
         isPlayingIntroMusic = false
@@ -288,14 +312,25 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
             isPaused = false,
             mode = PlaybackMode.MP3,
             currentTitle = "正在載入今日晨報語音…",
-            statusNote = "準備播報中"
+            statusNote = "準備播報中",
+            speed = prefs.speechSpeed,
+            isIntroPhase = false
         )
 
         loadJob = serviceScope.launch {
-            val (mp3File, isYesterdayFallback) = preloadedAudioDeferred?.await()
-                ?: repository.getAudioFileForTodayOrYesterday()
+            val audioResult = preloadedAudioDeferred?.await()
+                ?: repository.getAudioLoadResultForTodayOrYesterday()
+            preloadedAudioDeferred = null
 
-            if (mp3File != null && playMp3File(mp3File)) {
+            val mp3File = audioResult.file
+            val isYesterdayFallback = audioResult.isYesterdayFallback
+
+            if (mp3File != null && playMp3File(mp3File, initialSeekMs = initialSeekMs)) {
+                currentPlayingDate = audioResult.date
+                currentPlayingTimelineGenAt = audioResult.timelineGeneratedAt
+                val mp = mediaPlayer
+                val durMs = runCatching { mp?.duration?.toLong() ?: 0L }.getOrDefault(0L).coerceAtLeast(0L)
+                val posMs = runCatching { mp?.currentPosition?.toLong() ?: 0L }.getOrDefault(0L).coerceAtLeast(0L)
                 val note = if (isYesterdayFallback) {
                     "今日尚未更新，改播昨日快取 MP3"
                 } else {
@@ -306,8 +341,15 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                     isPaused = false,
                     mode = PlaybackMode.MP3,
                     currentTitle = "《健人晨報》每日健康新聞",
-                    statusNote = note
+                    statusNote = note,
+                    positionMs = posMs,
+                    durationMs = durMs,
+                    speed = prefs.speechSpeed,
+                    isIntroPhase = false,
+                    playingDate = currentPlayingDate,
+                    playingTimelineGeneratedAt = currentPlayingTimelineGenAt
                 )
+                startPositionUpdates()
                 updateNotification("《健人晨報》播報中", note)
                 notifyExternalControllers()
                 return@launch
@@ -335,7 +377,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     }
 
     /** 播放晨報語音 MP3：採用 USAGE_MEDIA ＋ 滿音量，確保「飛哥早安」字正腔圓無 Fade-in */
-    private fun playMp3File(file: File): Boolean {
+    private fun playMp3File(file: File, initialSeekMs: Long = 0L): Boolean {
         return try {
             val mp = MediaPlayer().apply {
                 setWakeMode(applicationContext, PowerManager.PARTIAL_WAKE_LOCK)
@@ -348,6 +390,10 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
                 setDataSource(file.absolutePath)
                 prepare()
                 setVolume(1.0f, 1.0f)
+                if (initialSeekMs > 0L) {
+                    val clamped = initialSeekMs.coerceIn(0L, duration.toLong().coerceAtLeast(0L)).toInt()
+                    runCatching { seekTo(clamped) }
+                }
                 runCatching {
                     playbackParams = playbackParams.setSpeed(prefs.speechSpeed)
                 }
@@ -365,6 +411,127 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         } catch (_: Exception) {
             false
         }
+    }
+
+    /** 每 250ms 發布一次 MediaPlayer 真實播放位置，供 UI 查時間表同步亮起與捲動 */
+    private fun startPositionUpdates() {
+        positionJob?.cancel()
+        positionJob = serviceScope.launch {
+            while (isActive) {
+                val mp = mediaPlayer
+                val state = _playbackState.value
+                if (mp != null && state.isPlaying && state.mode == PlaybackMode.MP3 && !isPlayingIntroMusic) {
+                    val posMs = runCatching { mp.currentPosition.toLong() }.getOrDefault(state.positionMs).coerceAtLeast(0L)
+                    val durMs = runCatching { mp.duration.toLong() }.getOrDefault(state.durationMs).coerceAtLeast(0L)
+                    _playbackState.value = state.copy(
+                        positionMs = posMs,
+                        durationMs = durMs,
+                        speed = prefs.speechSpeed,
+                        isIntroPhase = false,
+                        playingDate = currentPlayingDate,
+                        playingTimelineGeneratedAt = currentPlayingTimelineGenAt
+                    )
+                }
+                delay(250L)
+            }
+        }
+    }
+
+    private fun stopPositionUpdates() {
+        positionJob?.cancel()
+        positionJob = null
+    }
+
+    private fun emitCurrentMp3Position(targetMsFallback: Long? = null) {
+        val mp = mediaPlayer ?: return
+        val state = _playbackState.value
+        val durMs = runCatching { mp.duration.toLong() }.getOrDefault(state.durationMs).coerceAtLeast(0L)
+        val rawPos = targetMsFallback ?: runCatching { mp.currentPosition.toLong() }.getOrDefault(state.positionMs)
+        val posMs = rawPos.coerceIn(0L, if (durMs > 0L) durMs else Long.MAX_VALUE)
+        _playbackState.value = state.copy(
+            positionMs = posMs,
+            durationMs = durMs,
+            speed = prefs.speechSpeed,
+            isIntroPhase = false,
+            playingDate = currentPlayingDate,
+            playingTimelineGeneratedAt = currentPlayingTimelineGenAt
+        )
+        syncMediaSessionPlaybackState()
+    }
+
+    private fun seekToPositionMs(targetMs: Long) {
+        val safeTarget = targetMs.coerceAtLeast(0L)
+        val state = _playbackState.value
+        if (state.mode == PlaybackMode.MP3 && !isPlayingIntroMusic && mediaPlayer != null) {
+            val mp = mediaPlayer ?: return
+            val durMs = runCatching { mp.duration.toLong() }.getOrDefault(0L).coerceAtLeast(0L)
+            val clamped = if (durMs > 0L) safeTarget.coerceIn(0L, durMs) else safeTarget
+            runCatching { mp.seekTo(clamped.toInt()) }
+            emitCurrentMp3Position(targetMsFallback = clamped)
+            return
+        }
+        // 若正在播開場音樂或處於待機，直接跳到 briefing.mp3 指定時間點開播
+        startForegroundWithNotification("《健人晨報》播報中", "正在跳轉至指定新聞…")
+        startMainBriefingContent(initialSeekMs = safeTarget)
+    }
+
+    private fun skipBackward15Sec() {
+        val state = _playbackState.value
+        if (isPlayingIntroMusic) {
+            mediaPlayer?.let { runCatching { it.seekTo(0) } }
+            return
+        }
+        if (state.mode == PlaybackMode.MP3) {
+            val mp = mediaPlayer ?: return
+            val target = (mp.currentPosition - 15_000).coerceAtLeast(0)
+            mp.seekTo(target)
+            emitCurrentMp3Position(targetMsFallback = target.toLong())
+        } else if (state.mode == PlaybackMode.TTS_QUEUE && ttsIndex > 0) {
+            tts?.stop()
+            ttsIndex -= 1
+            speakCurrentQueueItem()
+        }
+    }
+
+    private fun applyPlaybackSpeed(newSpeed: Float) {
+        prefs.speechSpeed = newSpeed
+        val state = _playbackState.value
+        if (state.mode == PlaybackMode.MP3 && !isPlayingIntroMusic) {
+            mediaPlayer?.let { mp ->
+                runCatching {
+                    val wasPlaying = mp.isPlaying
+                    mp.playbackParams = mp.playbackParams.setSpeed(newSpeed)
+                    if (!wasPlaying) mp.pause()
+                }
+            }
+            emitCurrentMp3Position()
+        } else {
+            tts?.setSpeechRate(newSpeed)
+            _playbackState.value = state.copy(speed = newSpeed)
+            syncMediaSessionPlaybackState()
+        }
+    }
+
+    private fun syncMediaSessionPlaybackState() {
+        val state = _playbackState.value
+        val playbackStateInt = when {
+            !state.isPlaying -> PlaybackStateCompat.STATE_STOPPED
+            state.isPaused -> PlaybackStateCompat.STATE_PAUSED
+            else -> PlaybackStateCompat.STATE_PLAYING
+        }
+        mediaSession.setPlaybackState(
+            PlaybackStateCompat.Builder()
+                .setActions(
+                    PlaybackStateCompat.ACTION_PLAY or
+                        PlaybackStateCompat.ACTION_PAUSE or
+                        PlaybackStateCompat.ACTION_PLAY_PAUSE or
+                        PlaybackStateCompat.ACTION_STOP or
+                        PlaybackStateCompat.ACTION_SKIP_TO_NEXT or
+                        PlaybackStateCompat.ACTION_SEEK_TO
+                )
+                .setState(playbackStateInt, state.positionMs, if (state.isPaused) 0f else prefs.speechSpeed)
+                .build()
+        )
     }
 
     private fun startTtsQueue(
@@ -480,13 +647,16 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
             val mp = mediaPlayer ?: return
             if (mp.isPlaying) {
                 mp.pause()
-                _playbackState.value = state.copy(isPaused = true, statusNote = "已暫停")
+                stopPositionUpdates()
+                val curPos = runCatching { mp.currentPosition.toLong() }.getOrDefault(state.positionMs).coerceAtLeast(0L)
+                _playbackState.value = state.copy(isPaused = true, positionMs = curPos, statusNote = "已暫停")
                 updateNotification("《健人晨報》（已暫停）", state.currentTitle)
                 notifyExternalControllers()
             } else {
                 mp.start()
                 val note = if (isPlayingIntroMusic) "🎵 播放晨報開場音樂…" else "繼續播報中"
                 _playbackState.value = state.copy(isPaused = false, statusNote = note)
+                if (!isPlayingIntroMusic) startPositionUpdates()
                 updateNotification("《健人晨報》播報中", state.currentTitle)
                 notifyExternalControllers()
             }
@@ -513,6 +683,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
             val mp = mediaPlayer ?: return
             val target = (mp.currentPosition + 15_000).coerceAtMost(mp.duration)
             mp.seekTo(target)
+            emitCurrentMp3Position(targetMsFallback = target.toLong())
         } else if (state.mode == PlaybackMode.TTS_QUEUE) {
             tts?.stop()
             ttsIndex += 1
@@ -531,6 +702,7 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     }
 
     private fun stopPlayersOnly() {
+        stopPositionUpdates()
         mediaPlayer?.run {
             runCatching { if (isPlaying) stop() }
             runCatching { release() }
@@ -542,6 +714,8 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     private fun stopAndExit(runBackup: Boolean) {
         loadJob?.cancel()
         isPlayingIntroMusic = false
+        currentPlayingDate = ""
+        currentPlayingTimelineGenAt = ""
         stopPlayersOnly()
         releaseAudioFocus()
 
@@ -606,28 +780,17 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
     }
 
     private fun buildMediaNotification(title: String, content: String): Notification {
-        val isPaused = _playbackState.value.isPaused
-        mediaSession.setPlaybackState(
-            PlaybackStateCompat.Builder()
-                .setActions(
-                    PlaybackStateCompat.ACTION_PLAY or
-                        PlaybackStateCompat.ACTION_PAUSE or
-                        PlaybackStateCompat.ACTION_PLAY_PAUSE or
-                        PlaybackStateCompat.ACTION_STOP or
-                        PlaybackStateCompat.ACTION_SKIP_TO_NEXT
-                )
-                .setState(
-                    if (isPaused) PlaybackStateCompat.STATE_PAUSED else PlaybackStateCompat.STATE_PLAYING,
-                    0L,
-                    prefs.speechSpeed
-                )
-                .build()
-        )
+        val state = _playbackState.value
+        val isPaused = state.isPaused
+        syncMediaSessionPlaybackState()
         mediaSession.setMetadata(
             MediaMetadataCompat.Builder()
                 .putString(MediaMetadataCompat.METADATA_KEY_TITLE, title)
                 .putString(MediaMetadataCompat.METADATA_KEY_ARTIST, "健人晨報")
                 .apply {
+                    if (state.durationMs > 0L) {
+                        putLong(MediaMetadataCompat.METADATA_KEY_DURATION, state.durationMs)
+                    }
                     albumArtBitmap?.let { putBitmap(MediaMetadataCompat.METADATA_KEY_ALBUM_ART, it) }
                 }
                 .build()
@@ -712,11 +875,16 @@ class BriefingPlaybackService : Service(), TextToSpeech.OnInitListener {
         const val ACTION_SPEAK_SINGLE = "tw.health20.jarvisbriefing.SPEAK_SINGLE"
         const val ACTION_TOGGLE_PAUSE = "tw.health20.jarvisbriefing.TOGGLE_PAUSE"
         const val ACTION_NEXT = "tw.health20.jarvisbriefing.NEXT"
+        const val ACTION_SKIP_BACKWARD = "tw.health20.jarvisbriefing.SKIP_BACKWARD"
+        const val ACTION_SEEK_TO_MS = "tw.health20.jarvisbriefing.SEEK_TO_MS"
+        const val ACTION_SET_SPEED = "tw.health20.jarvisbriefing.SET_SPEED"
         const val ACTION_SNOOZE = "tw.health20.jarvisbriefing.SNOOZE"
         const val ACTION_STOP = "tw.health20.jarvisbriefing.STOP"
 
         const val EXTRA_TITLE = "extra_title"
         const val EXTRA_SUMMARY = "extra_summary"
+        const val EXTRA_SEEK_MS = "extra_seek_ms"
+        const val EXTRA_SPEED = "extra_speed"
 
         private const val CHANNEL_ID = "jarvis_briefing_media_v2"
         private const val NOTIF_ID = 7015
