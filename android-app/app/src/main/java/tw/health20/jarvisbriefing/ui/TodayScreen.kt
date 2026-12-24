@@ -392,7 +392,7 @@ fun TodayScreen(
             }
 
             // 若目前播報中的則數不在篩選結果內，只提示不清空篩選、不強迫捲動
-            if (isActiveHiddenByFilter && activeRank != null) {
+            if (isActiveHiddenByFilter) {
                 item {
                     Elevated3DCard(
                         borderColor = palette.primary.copy(alpha = 0.7f),

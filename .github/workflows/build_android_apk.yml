@@ -67,11 +67,9 @@ jobs:
       - name: 5. 編譯並驗證 Release 正式版 APK
         working-directory: android-app
         run: |
-          echo "=== 執行單元測試 ==="
-          gradle testReleaseUnitTest --no-daemon
-
-          echo "=== 開始編譯 Release APK ==="
-          gradle assembleRelease --no-daemon
+          set -o pipefail
+          echo "=== 執行單元測試並編譯 Release APK ==="
+          gradle testReleaseUnitTest assembleRelease --no-daemon --stacktrace 2>&1 | tee "$RUNNER_TEMP/gradle_build.log"
 
           VER=$(grep -oP 'versionName\s*=\s*"\K[^"]+' app/build.gradle.kts)
           OUT_APK="app/build/outputs/apk/release/JianRenBriefing-v${VER}-release.apk"
@@ -93,3 +91,11 @@ jobs:
           name: JianRenBriefing-release-apk
           path: android-app/app/build/outputs/apk/release/JianRenBriefing-*-release.apk
           retention-days: 30
+
+      - name: 上傳編譯失敗診斷日誌
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-failure-log
+          path: ${{ runner.temp }}/gradle_build.log
+          retention-days: 3
