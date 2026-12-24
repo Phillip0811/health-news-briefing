@@ -76,7 +76,7 @@ export default function App({ briefing }) {
   });
   const { rank: activeRank, jumpTo } = audio;
 
-  useEffect(() => { sync.init(); }, [sync]);
+  useEffect(() => { sync.syncNow(false); }, [sync]);
   useEffect(() => { spinIn(themeIconRef.current); }, [theme]);
 
   useEffect(() => {

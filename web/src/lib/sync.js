@@ -2,7 +2,20 @@
 const SYNC_URL_KEY = 'health20_sync_url_v1';
 const isHttps = (url) => url.startsWith('https://');
 
+// 支援用 ?sync=<網址> 快速帶入設定，讀取後從網址列移除
+function importUrlFromLink() {
+  const params = new URLSearchParams(window.location.search);
+  const fromLink = (params.get('sync') || '').trim();
+  if (!isHttps(fromLink)) return;
+  localStorage.setItem(SYNC_URL_KEY, fromLink);
+  params.delete('sync');
+  const qs = params.toString();
+  window.history.replaceState({}, document.title, window.location.pathname + (qs ? `?${qs}` : ''));
+}
+
 export function createSync(store, onToast) {
+  // 必須在畫面產生前完成，設定欄位才會顯示帶入的網址
+  importUrlFromLink();
   const listeners = new Set();
   let status = { text: '尚未設定雲端同步', tone: 'idle' };
   let inFlight = false;
@@ -76,21 +89,7 @@ export function createSync(store, onToast) {
     syncNow(true);
   }
 
-  // 支援用 ?sync=<網址> 快速帶入設定，讀取後從網址列移除
-  function init() {
-    const params = new URLSearchParams(window.location.search);
-    const fromLink = (params.get('sync') || '').trim();
-    if (isHttps(fromLink)) {
-      localStorage.setItem(SYNC_URL_KEY, fromLink);
-      params.delete('sync');
-      const qs = params.toString();
-      window.history.replaceState({}, document.title, window.location.pathname + (qs ? `?${qs}` : ''));
-    }
-    syncNow(false);
-  }
-
   return {
-    init,
     syncNow,
     schedule,
     saveUrl,
