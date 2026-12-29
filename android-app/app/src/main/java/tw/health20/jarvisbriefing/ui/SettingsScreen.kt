@@ -60,7 +60,7 @@ import kotlin.math.roundToInt
  * - 四種護眼介面配色切換（深色／白天明亮／暖紙護眼風／靜謐鼠尾草綠）
  * - 每日播報時間、TTS 備援則數、語音速度、GitHub Pages 網址
  * - 每 3 日選題學習報告與 Google Drive 雙向同步＆每日備份設定
- * - 底部「關於健人晨報」版本說明（v1.0.20）與版權宣告
+ * - 底部「關於健人晨報」版本說明（v1.1.0）與版權宣告
  */
 @Composable
 fun SettingsScreen(
@@ -175,7 +175,7 @@ fun SettingsScreen(
                     listOf(AppThemeMode.DARK, AppThemeMode.ESPORTS_TECH)
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    // 主打：Claymorphism 粉嫩黏土全寬膠囊按鈕
+                    // 主打：晨光全寬膠囊按鈕
                     val clayMode = AppThemeMode.CLAY_PASTEL
                     val claySelected = themeMode == clayMode
                     Gradient3DButton(
@@ -609,7 +609,9 @@ fun SettingsScreen(
             title = { Text("Release 版本說明", fontWeight = FontWeight.Bold) },
             text = {
                 Text(
-                    text = "● v1.0.20（目前版本）\n" +
+                    text = "● v1.1.0（目前版本）\n" +
+                        "・「粉嫩黏土」改版為「☀️ 晨光」、「深色模式」改版為「🌙 深夜」，配色與新版網頁一致\n\n" +
+                        "● v1.0.20\n" +
                         "・新增語音播報與新聞列表同步捲動：依真實語音時間對照表，播到哪一則自動亮起並平滑捲動到畫面中央\n" +
                         "・新增播放進度條（支援拖曳跳轉）、前後 15 秒快退／快進與倍速切換，以及每則新聞卡片「🔊」單則跳播按鈕\n" +
                         "・手動滑動列表自動暫停跟隨 8 秒並提供「回到播報中」懸浮按鈕；無時間表或篩選隱藏時自動安全降級與提醒\n" +
@@ -780,7 +782,7 @@ private fun AboutSectionCard(
                 Spacer(Modifier.width(14.dp))
                 Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "Release 版本說明（v1.0.20）",
+                        text = "Release 版本說明（v1.1.0）",
                         color = palette.text,
                         fontSize = 17.sp,
                         fontWeight = FontWeight.Bold

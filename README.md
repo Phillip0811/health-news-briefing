@@ -15,7 +15,9 @@
 | `build_site.py` | 第 2 步：跨媒體同事件去重擇優、跨日後續發展偵測、話題評分、節氣天氣與網頁輸出 |
 | `generate_audio.py` | 第 3 步：產生含節氣與台北天氣的口語講稿（前 45 則、語速 `+8%`）與 `docs/briefing.mp3` |
 | `run_all.py` | 一鍵完整執行入口（依序執行上述三步驟） |
-| `docs/index.html` | GitHub Pages 晨報網頁（手機深色大字、支援打鉤留存與 8 大科別選題庫匯出 Excel） |
+| `docs/index.html` | GitHub Pages 晨報網頁（亮／暗兩色、語音播放、依科別收選題並匯出 Excel），每天自動產生，請勿手改 |
+| `web/` | 網頁介面原始碼（React＋anime.js） |
+| `templates/index.html` | 由 `web/` 打包出的版型，`build_site.py` 每天把當日資料填進去，請勿手改 |
 | `docs/today.json` | 每日完整結構化資料（供 Android App 直接讀取） |
 | `docs/briefing.mp3` | 每日語音簡報檔 |
 | `docs/briefing.txt` | 每日語音講稿文字檔 |
@@ -33,6 +35,11 @@
    - 男聲沉穩：`zh-TW-YunJheNeural`
    - 語速：`VOICE_RATE = "+8%"`
    - 則數：`TOP_N = 45`
+
+4. **修改網頁介面**（需要 Node.js 22 以上）：改 `web/src/` 裡的檔案，再執行下面指令並提交 `templates/index.html`。每日自動排程不需要 Node.js。
+   ```bash
+   cd web && npm ci && npm run build
+   ```
 
 ---
 

@@ -24,7 +24,6 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 import yaml
-from jinja2 import Environment, FileSystemLoader, select_autoescape
 
 from learn_preferences import get_preference_insights
 
@@ -40,6 +39,14 @@ MAX_DAILY_ARTICLES = 300
 
 # 歷史 JSON 存檔保留天數（超過自動刪除最舊的）
 ARCHIVE_RETENTION_DAYS = 90
+
+# 網頁版型的資料佔位符，以及網頁會用到的新聞欄位
+PAGE_DATA_TOKEN = "__BRIEFING_DATA__"
+PAGE_ARTICLE_FIELDS = (
+    "rank", "stars", "score", "title_zh", "title_original", "summary", "link", "source", "lang",
+    "published_display", "matched_categories", "academic_capped", "suggested_department_id",
+    "merged_sources", "other_sources", "stance", "is_followup", "previous_date", "previous_title",
+)
 
 # 中文星期對照表（Monday=0 ~ Sunday=6）
 WEEKDAYS_ZH = ["星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"]
@@ -1253,6 +1260,22 @@ def score_article(
     return stars, final_score, matched_categories, matched_keywords, academic_capped
 
 
+def render_index_html(payload: Dict[str, Any], templates_dir: Path, docs_dir: Path) -> Path:
+    """把當日資料嵌入 templates/index.html（由 web/ 打包產生），輸出 docs/index.html。"""
+    template = (templates_dir / "index.html").read_text(encoding="utf-8")
+    if template.count(PAGE_DATA_TOKEN) != 1:
+        raise ValueError(f"templates/index.html 必須剛好包含一個 {PAGE_DATA_TOKEN}，請到 web/ 重新執行 npm run build")
+
+    page_data = {k: v for k, v in payload.items() if k != "source_stats"}
+    page_data["articles"] = [{k: a[k] for k in PAGE_ARTICLE_FIELDS if k in a} for a in payload["articles"]]
+    # 跳脫 <，避免新聞標題含 </script> 時提早結束資料區塊
+    data_json = json.dumps(page_data, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+    index_html_path = docs_dir / "index.html"
+    index_html_path.write_text(template.replace(PAGE_DATA_TOKEN, data_json), encoding="utf-8")
+    return index_html_path
+
+
 def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
     """
     整合跨媒體去重擇優、跨日後續追蹤、話題評分、節氣天氣與網頁輸出。
@@ -1431,32 +1454,8 @@ def build_briefing_site(base_dir: Optional[Path] = None) -> Dict[str, Any]:
         f"清理舊存檔 {archive_result['pruned_count']} 份",
     )
 
-    # 使用 Jinja2 套版產生手機版與電腦網頁
-    env = Environment(
-        loader=FileSystemLoader(str(templates_dir)),
-        autoescape=select_autoescape(["html", "xml"]),
-    )
-    template = env.get_template("index.html")
-    rendered_html = template.render(
-        date_display=date_display,
-        weekday_zh=weekday_zh,
-        is_solar_term_today=is_solar_term_today,
-        solar_term=solar_term_display,
-        weather_summary=weather_summary,
-        updated_display=updated_display,
-        total_count=len(scored_articles),
-        star_counts=star_counts,
-        has_audio=has_audio,
-        audio_top_n=audio_top_n,
-        timeline_generated_at=timeline_generated_at,
-        departments=departments_public,
-        preference_insights=pref_insights,
-        articles=scored_articles,
-    )
-
-    index_html_path = docs_dir / "index.html"
-    with index_html_path.open("w", encoding="utf-8") as f:
-        f.write(rendered_html)
+    # 將當日資料填入網頁版型，產生手機版與電腦網頁
+    render_index_html(today_payload, templates_dir, docs_dir)
 
     return today_payload
 

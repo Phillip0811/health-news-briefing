@@ -27,3 +27,7 @@ android-app/.kotlin/
 *.jks
 *.keystore
 android-app/keystore.properties
+
+# 網頁前端套件與打包暫存（成品為 templates/index.html）
+web/node_modules/
+web/dist/
