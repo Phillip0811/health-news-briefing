@@ -338,3 +338,11 @@
 [2026-12-31 06:19:18] INFO | 語音簡報產生成功：briefing.mp3（3266928 bytes，語速 +8%，標記 103 筆）
 [2026-12-31 06:19:18] INFO | 時間對照表產生成功：briefing_timeline.json（總長 544488 ms，60 則）
 [2026-12-31 06:19:20] INFO | 去重與存檔完成：正反兩說合併 0 則、同事件合併 23 則、同主題降排 15 則、清理舊存檔 0 份
+[2027-01-01 10:06:15] ERROR | 來源「食藥署本署新聞」抓取失敗 (https://www.fda.gov.tw/TC/rssNews.ashx): TimeoutError: The read operation timed out
+[2027-01-01 10:06:30] ERROR | 來源「食藥署・食品消費紅綠燈」抓取失敗 (https://www.fda.gov.tw/TC/rssLight_Food.ashx): TimeoutError: The read operation timed out
+[2027-01-01 10:06:46] ERROR | 來源「食藥署・藥品消費紅綠燈」抓取失敗 (https://www.fda.gov.tw/TC/rssLight_Drug.ashx): TimeoutError: The read operation timed out
+[2027-01-01 10:07:36] INFO | 抓取完成：共保留過去 24 小時內 251 則不重複新聞。
+[2027-01-01 10:07:39] INFO | 去重與存檔完成：正反兩說合併 0 則、同事件合併 8 則、同主題降排 8 則、清理舊存檔 0 份
+[2027-01-01 10:09:05] INFO | 語音簡報產生成功：briefing.mp3（3110112 bytes，語速 +8%，標記 98 筆）
+[2027-01-01 10:09:05] INFO | 時間對照表產生成功：briefing_timeline.json（總長 518352 ms，60 則）
+[2027-01-01 10:09:08] INFO | 去重與存檔完成：正反兩說合併 0 則、同事件合併 8 則、同主題降排 8 則、清理舊存檔 0 份
